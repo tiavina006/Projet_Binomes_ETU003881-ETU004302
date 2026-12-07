@@ -1,107 +1,145 @@
-# TODO — Projet Taxi-brousse (Flight PHP + MySQL)
+# TODO — RideM'lamina (Flight PHP + SQLite)
 
-Principe : après une courte **étape commune**, chacun travaille sur **ses propres modules, de bout en bout** (base de données, PHP, vues, maquettes, recherche). Les fichiers sont séparés pour éviter les conflits Git.
+Chaque niveau est divisé en deux : **Membre 1** et **Membre 2**. Chacun travaille sur ses propres fichiers (modules, branches Git, vues) pour éviter les conflits.
 
-| | **Personne A** | **Personne B** |
+| | **Membre 1** | **Membre 2** |
 |---|---|---|
-| Modules | Authentification, rôles, voyageurs, profil, gestion des comptes | Catégories, trajets, réservations, tableau de bord |
-| Branches | `feature/auth`, `feature/voyageurs`, `feature/profil` | `feature/trajets`, `feature/reservations`, `feature/dashboard` |
-| Contrôleurs | `AuthController`, `CustomerController`, `ProfileController`, `AdminController` | `CategoryController`, `TripController`, `OrderController`, `DashboardController` |
-| Modèles | `User`, `Customer` | `Category`, `Product` (trajet), `Order`, `OrderLine` |
-| Vues | `views/auth/`, `views/customers/`, `views/profile/`, `views/admin/` | `views/categories/`, `views/trips/`, `views/orders/`, `views/dashboard/` |
+| Modules | Authentification, rôles, profil, comptes, catégories, trajets | Voyageurs, réservations, tableau de bord |
+| Branches | `feature/auth`, `feature/profil`, `feature/trajets` | `feature/voyageurs`, `feature/reservations`, `feature/dashboard` |
+| Contrôleurs | `AuthController`, `ProfileController`, `AdminController`, `CategoryController`, `TripController` | `CustomerController`, `OrderController`, `DashboardController` |
+| Modèles | `User`, `Category`, `Product` (trajet) | `Customer`, `Order`, `OrderLine` |
+| Vues | `views/auth/`, `views/profile/`, `views/admin/`, `views/categories/`, `views/trips/` | `views/customers/`, `views/orders/`, `views/dashboard/` |
 
 ---
 
-## Étape 0 : à faire ENSEMBLE (1 séance, avant de se séparer)
+## Étape 0 : Préparation et conception
+
+### Membre 1
 - [ ] Créer le dépôt Git, protéger `main`, convenir : une branche par module, merge via pull request relue par l'autre
-- [ ] Installer Flight (Composer) et MySQL, créer la structure des dossiers (`controllers`, `models`, `views`, `middleware`, `public`, `sql`)
-- [ ] Choisir le nom de l'application et les libellés
+- [ ] Ajouter `database/*.db` au `.gitignore`
+- [ ] Installer Flight (Composer), vérifier l'extension `pdo_sqlite`
+- [ ] Créer la structure des dossiers (`controllers`, `models`, `views`, `middleware`, `public`, `sql`, `database`, `scripts`)
 - [ ] Rédiger le **tableau des droits par rôle** (section 3 du cahier)
-- [ ] Écrire `schema.sql` complet (6 tables + contraintes) et le schéma du modèle de données
-- [ ] Créer le layout commun (`views/layout.php`) : en-tête, menu, zone de messages, pied de page
-- [ ] Fixer les conventions : noms de routes, noms de colonnes, format des messages flash, fonction `require_role(...)`
-- [ ] Créer le fichier de la note de recherche avec les pistes ci-dessous déjà réparties
-
-> Après cette étape, A et B ne dépendent plus l'un de l'autre pour avancer.
-
----
-
-# PERSONNE A — Authentification, rôles, voyageurs, profil, comptes
-
-## A1. Conception et recherche
+- [ ] Écrire les tables `User`, `Category`, `Product` dans `schema.sql` (syntaxe SQLite : `INTEGER PRIMARY KEY AUTOINCREMENT`, `CHECK`, pas d'`ENUM`)
+- [ ] Définir la signature de `require_role(...)` et les conventions de noms de routes
 - [ ] Personas et parcours utilisateur (guichetier, gestionnaire, administrateur)
 - [ ] Arborescence du menu selon le rôle (tri par cartes)
-- [ ] Maquettes : inscription, connexion, liste/fiche/formulaire voyageur, profil, gestion des comptes (avec états vide, chargement, erreur)
-- [ ] Recherche, pistes **fonctionnelles** : Authentification, Autorisation, Navigation, Formulaire, Suppression, Profil et paramètres
-- [ ] Recherche, pistes **design** : Comprendre l'utilisateur, Structurer l'information, Prototyper et tester
+- [ ] Recherche, pistes fonctionnelles : **Authentification, Autorisation, Navigation, Profil et paramètres**
+- [ ] Recherche, pistes design : **Comprendre l'utilisateur, Structurer l'information, Prototyper et tester**
 
-## A2. Niveau 1 : socle
-- [ ] Connexion PDO centralisée (requêtes préparées)
-- [ ] Inscription avec `password_hash`, connexion avec `password_verify`, déconnexion
-- [ ] Session sécurisée (régénération de l'identifiant, cookie `HttpOnly`)
-- [ ] **Middleware de rôle `require_role()`** (vérification côté serveur) → à livrer en premier, B en a besoin
-- [ ] Page 404 via `Flight::map('notFound', ...)` et page « accès refusé »
-- [ ] CRUD voyageurs : liste, fiche détail, formulaire création/modification avec validation serveur
-- [ ] Suppression d'un voyageur avec confirmation (et règle pour ses réservations existantes)
-- [ ] Vues : inscription, connexion, voyageurs, messages de succès/erreur, état vide
-
-## A3. Niveau 2
-- [ ] Liste des voyageurs : pagination côté serveur, tri, recherche, filtres
-- [ ] Protection contre le double envoi des formulaires de son périmètre
-- [ ] Profil : modification des informations et du mot de passe (ancien mot de passe demandé)
-- [ ] Gestion des comptes (Administrateur) : liste, changement de rôle, désactivation
-- [ ] Seed : comptes de test (un par rôle) et 20 voyageurs → `sql/seed_users_customers.sql`
-
-## A4. Niveau 3 : si le temps le permet
-- [ ] Mot de passe oublié par e-mail (jeton à durée limitée)
-- [ ] Suppression logique des voyageurs (`deleted_at`) et corbeille
-- [ ] Journal des actions (`AuditLog`) : connexions, changements de rôle
+### Membre 2
+- [ ] Écrire les tables `Customer`, `Order`, `OrderLine` dans `schema.sql` (clés étrangères, contraintes)
+- [ ] Schéma du modèle de données (MCD/MLD) pour les 6 entités
+- [ ] Écrire `scripts/init_db.php` (création de la base à partir de `schema.sql` et des seeds)
+- [ ] Créer le layout commun (`views/layout.php`) : en-tête, menu, zone de messages, pied de page
+- [ ] Définir le format des messages flash (succès, erreur)
+- [ ] Créer le fichier de la note de recherche (une entrée par piste, 3 à 5 lignes, au moins une source fiable)
+- [ ] Charte graphique : couleurs, typographie, grille, échelle d'espacement
+- [ ] Composants cohérents (design system minimal) : boutons, champs, tableaux, alertes, avec leurs états
+- [ ] Recherche, pistes fonctionnelles : **Liste, Détail, Formulaire, Suppression, Tableau de bord, Retour utilisateur**
+- [ ] Recherche, pistes design : **Identité visuelle, Mise en forme, Couleur et accessibilité, Composants cohérents, Retour visuel et états**
 
 ---
 
-# PERSONNE B — Trajets, réservations, tableau de bord
+## Niveau 1 : socle
+*Inscription, connexion, rôles, gestion des clients (voyageurs)*
 
-## B1. Conception et recherche
-- [ ] Charte graphique : couleurs, typographie, grille, échelle d'espacement
-- [ ] Composants cohérents (design system minimal) : boutons, champs, tableaux, alertes, avec leurs états
-- [ ] Maquettes : catégories, liste/fiche/formulaire trajet, liste/fiche/formulaire réservation, tableau de bord
-- [ ] Recherche, pistes **fonctionnelles** : Liste, Détail, Tableau de bord, Retour utilisateur
-- [ ] Recherche, pistes **design** : Identité visuelle, Mise en forme, Couleur et accessibilité, Composants cohérents, Retour visuel et états
+### Membre 1 : authentification et rôles
+- [ ] Connexion PDO SQLite centralisée (requêtes préparées) avec `PRAGMA foreign_keys = ON`
+- [ ] Inscription avec `password_hash`, connexion avec `password_verify`, déconnexion
+- [ ] Message d'erreur de connexion identique pour « e-mail inconnu » et « mauvais mot de passe »
+- [ ] Limite de tentatives de connexion
+- [ ] Session sécurisée (régénération de l'identifiant, cookie `HttpOnly`, durée d'expiration)
+- [ ] **Middleware `require_role()`** (vérification côté serveur, rôle jamais envoyé par le client) → à livrer en premier
+- [ ] Page 404 via `Flight::map('notFound', ...)` et page « accès refusé »
+- [ ] Menu selon le rôle
 
-## B2. Niveau 2 : complet
+- [ ] Vues : inscription, connexion
+- [ ] Seed : un compte de test par rôle → `sql/seed_users.sql`
+
+### Membre 2 : gestion des voyageurs
+- [ ] CRUD voyageurs : requêtes PDO, validation côté serveur
+- [ ] Liste des voyageurs (affichage simple)
+- [ ] Fiche détail avec ses réservations ; identifiant inexistant → 404
+- [ ] Formulaire création/modification : valeurs conservées après une erreur, messages d'erreur précis
+- [ ] Suppression avec confirmation (et décision sur les réservations existantes du voyageur)
+- [ ] Messages de succès/erreur sans détail technique, état « liste vide »
+
+- [ ] Vues : `views/customers/`
+- [ ] Seed : 20 voyageurs → `sql/seed_customers.sql`
+- [ ] En attendant `require_role()` : utiliser un faux utilisateur codé en dur
+
+---
+
+## Niveau 2 : complet
+*Trajets et réservations, tri, recherche, filtres, tableau de bord, profil*
+
+### Membre 1 : trajets, profil, comptes
 - [ ] CRUD catégories (axes RN7, RN4, etc.)
-- [ ] CRUD trajets : origine, destination, date/heure, prix, places totales
-- [ ] Liste des trajets : pagination côté serveur, tri, recherche, filtres (destination, date)
-- [ ] Fiche trajet avec ses réservations (éviter le problème N+1 : jointures)
-- [ ] Réservation avec lignes, dans une **transaction SQL**
-- [ ] Contrôle des places disponibles (jamais sous 0) et mise à jour du stock
-- [ ] Liste des réservations : pagination, tri, recherche, filtres (statut, date)
-- [ ] Fiche réservation, comportement pour un identifiant inexistant (404)
-- [ ] Protection contre le double envoi des formulaires de son périmètre
-- [ ] Suppression/annulation avec confirmation (et décision : les places sont-elles rendues ?)
-- [ ] Tableau de bord (Gestionnaire/Admin) : réservations du jour, taux de remplissage, recettes + un graphique (Chart.js)
-- [ ] Seed : catégories, 15 trajets (villes malgaches), 30 réservations → `sql/seed_trips_orders.sql`
+- [ ] CRUD trajets : origine, destination, date/heure, prix, places totales (`CHECK` places ≥ 0)
+- [ ] Liste des trajets : pagination côté serveur (`LIMIT/OFFSET`), tri sur toutes les pages, recherche, filtres (destination, date)
+- [ ] Fiche trajet avec ses réservations (jointures, pas de N+1) ; identifiant inexistant → 404
+- [ ] Protection contre le double envoi de ses formulaires
+- [ ] Profil : modification des informations ; le rôle n'est **pas** modifiable depuis le profil
+- [ ] Changement de mot de passe avec demande de l'ancien
+- [ ] Changement d'e-mail avec vérification supplémentaire (ou point ouvert signalé)
+- [ ] Gestion des comptes (Administrateur) : liste, changement de rôle, désactivation
 
-## B3. Niveau 3 : si le temps le permet
-- [ ] Suppression logique des trajets et réservations (`deleted_at`), corbeille avec restauration
+- [ ] Seed : catégories et 15 trajets (villes malgaches) → `sql/seed_trips.sql`
+
+### Membre 2 : voyageurs avancés, réservations, tableau de bord
+- [ ] Liste des voyageurs : pagination côté serveur, tri, recherche, filtres conservés au retour
+- [ ] Création de réservation avec plusieurs lignes, dans une **transaction SQL**
+- [ ] Contrôle des places disponibles (jamais sous 0) et mise à jour du stock de places
+- [ ] Liste des réservations : pagination, tri, recherche, filtres (statut, date)
+- [ ] Fiche réservation ; identifiant inexistant → 404
+- [ ] Annulation/suppression avec confirmation
+- [ ] Protection contre le double envoi de ses formulaires
+- [ ] Tableau de bord (Gestionnaire/Admin) : réservations du jour, taux de remplissage, recettes + un graphique (Chart.js), avec date de calcul
+- [ ] Totaux du tableau de bord identiques à ceux des listes
+
+- [ ] Seed : 30 réservations → `sql/seed_orders.sql`
+
+---
+
+## Niveau 3 : avancé (si le temps le permet)
+
+### Membre 1
+- [ ] Mot de passe oublié par e-mail (jeton à durée limitée, usage unique)
+- [ ] Journal des actions (`AuditLog`) : connexions, changements de rôle, suppressions
+- [ ] Vérification de l'adresse e-mail à l'inscription (facultatif)
+
+### Membre 2
+- [ ] Suppression logique (`deleted_at`) des voyageurs et réservations
+- [ ] Corbeille avec restauration
 - [ ] Historique d'une réservation (changements de statut)
 
 ---
 
-## Points de synchronisation (courts, 15 min)
-- [ ] **Sync 1** : A livre `require_role()` et la connexion → B peut protéger ses routes. En attendant, B utilise un faux utilisateur codé en dur
-- [ ] **Sync 2** : A livre le modèle `Customer` → B branche le choix du voyageur dans le formulaire de réservation. En attendant, B utilise les voyageurs du seed
-- [ ] **Sync 3** : fusion des deux seeds sur une base vide, vérification que tout s'importe
+## Synchronisation (15 min chacune)
+- [ ] **Sync 1** : Membre 1 livre `require_role()` et la connexion → Membre 2 retire son faux utilisateur
+- [ ] **Sync 2** : Membre 2 livre le modèle `Customer` → Membre 1 l'utilise pour la fiche trajet
+- [ ] **Sync 3** : fusion des seeds sur une base vide, vérification que tout s'importe
 - [ ] **Sync 4** : chacun relit le code de l'autre (chacun doit savoir présenter l'ensemble)
 
 ---
 
-## Étape finale : à faire ENSEMBLE
+## Étape finale : livrables et démonstration
+
+### Membre 1
 - [ ] Fusionner les branches dans `main`, corriger les conflits
 - [ ] Vérifier que `schema.sql` + seeds s'importent sur une base vide
-- [ ] README : installation, comptes de test, choix techniques justifiés
-- [ ] Note de recherche : 3 à 5 lignes par piste, au moins une source fiable, points non résolus signalés
-- [ ] Vérifier que chaque valeur chiffrée (contraste, taille tactile, durée de session) cite une source
-- [ ] Maquettes exportées et ajoutées au dépôt
-- [ ] Répéter la démo : s'inscrire → créer un voyageur et une réservation → filtrer une liste → tenter une action interdite → supprimer avec confirmation → consulter le tableau de bord
-- [ ] Décider : session ou jeton (justifier le choix)
+- [ ] README : installation, comptes de test, choix techniques
+- [ ] Décider et justifier : session ou jeton
+- [ ] Justifier le choix de SQLite (source) et noter ses limites
+- [ ] Note de recherche : compléter ses pistes (3 à 5 lignes, au moins une source fiable, points non résolus signalés)
+- [ ] Vérifier que chaque valeur chiffrée de ses pistes cite une source
+
+### Membre 2
+- [ ] Exporter les maquettes et les ajouter au dépôt
+- [ ] Décider : annulation d'une réservation, les places sont-elles rendues ?
+- [ ] Décider : une réservation peut-elle contenir plusieurs trajets (aller-retour) ?
+- [ ] Note de recherche : compléter ses pistes (3 à 5 lignes, au moins une source fiable, points non résolus signalés)
+- [ ] Vérifier que chaque valeur chiffrée de ses pistes cite une source (contraste, taille tactile)
+- [ ] Contrôler le retour utilisateur : aucune erreur technique affichée telle quelle, aucun état signalé par la couleur seule
+- [ ] Préparer et répéter la démo : s'inscrire → créer un voyageur et une réservation → filtrer une liste → tenter une action interdite → supprimer avec confirmation → consulter le tableau de bord
