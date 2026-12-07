@@ -29,16 +29,16 @@ Chaque membre travaille sur ses propres fichiers et branches Git afin de limiter
 
 ## Luciano — Base de données et conception graphique
 
-- [ ] Écrire les tables `Customer`, `Order` et `OrderLine` dans `schema.sql` (clés étrangères et contraintes).
-- [ ] Réaliser le schéma du modèle de données (MCD/MLD) pour les 6 entités.
-- [ ] Créer `scripts/init_db.php` pour initialiser la base à partir de `schema.sql` et des seeds.
-- [ ] Créer le layout commun `views/layout.php` : en-tête, menu, zone de messages et pied de page.
-- [ ] Définir le format des messages flash (succès et erreur).
-- [ ] Créer le fichier de notes de recherche (une entrée par piste, 3 à 5 lignes, avec au moins une source fiable).
-- [ ] Définir la charte graphique : couleurs, typographie, grille et échelle d'espacement.
-- [ ] Créer un design system minimal : boutons, champs, tableaux et alertes avec leurs différents états.
-- [ ] Rechercher les pistes fonctionnelles : liste, détail, formulaire, suppression, tableau de bord et retour utilisateur.
-- [ ] Rechercher les pistes design : identité visuelle, mise en forme, couleur et accessibilité, composants cohérents, retour visuel et états.
+- [X] Écrire les tables `Customer`, `Order` et `OrderLine` dans `schema.sql` (clés étrangères et contraintes).
+- [X] Réaliser le schéma du modèle de données (MCD/MLD) pour les 6 entités.
+- [X] Créer `scripts/init_db.php` pour initialiser la base à partir de `schema.sql` et des seeds.
+- [X] Créer le layout commun `views/layout.php` : en-tête, menu, zone de messages et pied de page.
+- [X] Définir le format des messages flash (succès et erreur).
+- [X] Créer le fichier de notes de recherche (une entrée par piste, 3 à 5 lignes, avec au moins une source fiable).
+- [X] Définir la charte graphique : couleurs, typographie, grille et échelle d'espacement.
+- [X] Créer un design system minimal : boutons, champs, tableaux et alertes avec leurs différents états.
+- [X] Rechercher les pistes fonctionnelles : liste, détail, formulaire, suppression, tableau de bord et retour utilisateur.
+- [X] Rechercher les pistes design : identité visuelle, mise en forme, couleur et accessibilité, composants cohérents, retour visuel et états.
 
 --- 
 
