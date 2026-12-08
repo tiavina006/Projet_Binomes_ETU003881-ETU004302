@@ -48,20 +48,20 @@ Chaque membre travaille sur ses propres fichiers et branches Git afin de limiter
 
 ## Ismael — Authentification et gestion des rôles
 
-- [ ] Mettre en place la connexion PDO SQLite centralisée avec requêtes préparées.
-- [ ] Activer `PRAGMA foreign_keys = ON`.
-- [ ] Développer l'inscription avec `password_hash()`.
-- [ ] Développer la connexion avec `password_verify()`.
-- [ ] Développer la déconnexion.
-- [ ] Afficher un message d'erreur identique pour un e-mail inconnu et un mauvais mot de passe.
-- [ ] Mettre en place une limite de tentatives de connexion.
-- [ ] Sécuriser les sessions : régénération de l'identifiant, cookie `HttpOnly` et durée d'expiration.
-- [ ] Développer le middleware `require_role()` (vérification côté serveur, rôle jamais envoyé par le client). **À livrer en premier.**
-- [ ] Créer une page 404 avec `Flight::map('notFound', ...)`.
-- [ ] Créer une page « Accès refusé ».
-- [ ] Développer le menu selon le rôle de l'utilisateur.
-- [ ] Créer les vues d'inscription et de connexion.
-- [ ] Créer un compte de test par rôle dans `sql/seed_users.sql`.
+- [x] Mettre en place la connexion PDO SQLite centralisée avec requêtes préparées.
+- [x] Activer `PRAGMA foreign_keys = ON`.
+- [x] Développer l'inscription avec `password_hash()`.
+- [x] Développer la connexion avec `password_verify()`.
+- [x] Développer la déconnexion.
+- [x] Afficher un message d'erreur identique pour un e-mail inconnu et un mauvais mot de passe.
+- [x] Mettre en place une limite de tentatives de connexion.
+- [x] Sécuriser les sessions : régénération de l'identifiant, cookie `HttpOnly` et durée d'expiration.
+- [x] Développer le middleware `require_role()` (vérification côté serveur, rôle jamais envoyé par le client). **À livrer en premier.**
+- [x] Créer une page 404 avec `Flight::map('notFound', ...)`.
+- [x] Créer une page « Accès refusé ».
+- [x] Développer le menu selon le rôle de l'utilisateur.
+- [x] Créer les vues d'inscription et de connexion.
+- [x] Créer un compte de test par rôle dans `sql/seed_users.sql`.
 
 ## Luciano — Gestion des voyageurs
 

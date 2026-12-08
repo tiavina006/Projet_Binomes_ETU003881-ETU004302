@@ -99,7 +99,18 @@
             </div>
             <nav class="main-nav" aria-label="Navigation principale">
                 <a href="{{ base_url }}">Accueil</a>
-                <a href="{{ base_url }}posts">Posts (demo)</a>
+                {% if auth is defined and auth.authenticated %}
+                    <a href="{{ base_url }}posts">Voyageurs / Démo</a>
+                    {% if auth.role == 'administrateur' %}<a href="{{ base_url }}api/posts">API</a>{% endif %}
+                    <span class="muted">{{ auth.name }} ({{ auth.role }})</span>
+                    <form method="post" action="{{ base_url }}logout" style="display:inline">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token|default('') }}">
+                        <button class="btn btn-secondary" type="submit">Déconnexion</button>
+                    </form>
+                {% else %}
+                    <a href="{{ base_url }}login">Connexion</a>
+                    <a href="{{ base_url }}register">Inscription</a>
+                {% endif %}
                 {% block nav_extra %}{% endblock %}
             </nav>
         </div>

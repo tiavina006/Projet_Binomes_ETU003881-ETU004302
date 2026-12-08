@@ -106,8 +106,36 @@ if ($savePath !== null && $savePath !== '') {
 // Defer session start on CLI
 if (PHP_SAPI === 'cli') {
     $sessionOptions['start_session'] = false;
+} else {
+    $sessionLifetime = (int) $config->get('session.lifetime', 7200);
+    $sessionLifetime = $sessionLifetime > 0 ? $sessionLifetime : 7200;
+    $secureCookie = $config->get('session.cookie_secure', false) === true;
+    session_set_cookie_params([
+        'lifetime' => $sessionLifetime,
+        'path' => $config->baseUrl(),
+        'secure' => $secureCookie,
+        'httponly' => true,
+        'samesite' => 'Lax',
+    ]);
 }
+
 $session = new Session($sessionOptions);
+$twig->addGlobal('auth', [
+    'authenticated' => $session->get('auth.user_id') !== null,
+    'name' => (string) $session->get('auth.name', ''),
+    'role' => (string) $session->get('auth.role', ''),
+]);
+$flash = $session->get('flash');
+$twig->addGlobal('flash', is_array($flash) ? $flash : null);
+if ($flash !== null) {
+    $session->delete('flash');
+}
+$csrfToken = (string) $session->get('csrf_token', '');
+if ($csrfToken === '') {
+    $csrfToken = bin2hex(random_bytes(32));
+    $session->set('csrf_token', $csrfToken);
+}
+$twig->addGlobal('csrf_token', $csrfToken);
 
 // ---------------------------------------------------------------------------
 // Dice + Engine substitutions (required — see Flight DI docs)
