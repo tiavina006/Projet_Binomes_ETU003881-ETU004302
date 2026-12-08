@@ -1,10 +1,23 @@
+<?php
+$e = function ($value): string {
+    return htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+};
+$titleText = isset($title) ? (string) $title : "RideM'lamina";
+$base = isset($base_url) ? (string) $base_url : '/';
+$nonce = isset($csp_nonce) ? (string) $csp_nonce : '';
+$envName = isset($app_env) ? (string) $app_env : 'n/a';
+$authData = (isset($auth) && is_array($auth)) ? $auth : ['authenticated' => false];
+$csrf = isset($csrf_token) ? (string) $csrf_token : '';
+$contentHtml = isset($content) ? (string) $content : '';
+$flashData = (isset($flash) && is_array($flash)) ? $flash : null;
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}RideM'lamina{% endblock %}</title>
-    <style nonce="{{ csp_nonce }}">
+    <title><?= $e($titleText) ?></title>
+    <style nonce="<?= $e($nonce) ?>">
         :root {
             --bg: #f5f7fb;
             --surface: #ffffff;
@@ -88,45 +101,56 @@
         .site-footer .container { display: flex; justify-content: space-between; gap: var(--space-2); flex-wrap: wrap; }
         code { background: #f0f4f8; padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.92em; }
     </style>
-    {% block head %}{% endblock %}
 </head>
 <body>
     <header class="site-header">
         <div class="container">
             <div class="brand">
-                <a href="{{ base_url }}">RideM'lamina</a>
+                <a href="<?= $e($base) ?>">RideM'lamina</a>
                 <small>Reservation de taxi-brousse</small>
             </div>
             <nav class="main-nav" aria-label="Navigation principale">
-                <a href="{{ base_url }}">Accueil</a>
-                {% if auth is defined and auth.authenticated %}
-                    <a href="{{ base_url }}posts">Voyageurs / Démo</a>
-                    {% if auth.role == 'administrateur' %}<a href="{{ base_url }}api/posts">API</a>{% endif %}
-                    <span class="muted">{{ auth.name }} ({{ auth.role }})</span>
-                    <form method="post" action="{{ base_url }}logout" style="display:inline">
-                        <input type="hidden" name="csrf_token" value="{{ csrf_token|default('') }}">
+                <a href="<?= $e($base) ?>">Accueil</a>
+                <a href="<?= $e($base) ?>voyageurs">Voyageurs</a>
+                <?php if (!empty($authData['authenticated'])): ?>
+                    <a href="<?= $e($base) ?>posts">Démo posts</a>
+                    <?php if (($authData['role'] ?? '') === 'administrateur'): ?><a href="<?= $e($base) ?>api/posts">API</a><?php endif; ?>
+                    <span class="muted"><?= $e($authData['name'] ?? '') ?> (<?= $e($authData['role'] ?? '') ?>)</span>
+                    <form method="post" action="<?= $e($base) ?>logout" style="display:inline">
+                        <input type="hidden" name="csrf_token" value="<?= $e($csrf) ?>">
                         <button class="btn btn-secondary" type="submit">Déconnexion</button>
                     </form>
-                {% else %}
-                    <a href="{{ base_url }}login">Connexion</a>
-                    <a href="{{ base_url }}register">Inscription</a>
-                {% endif %}
-                {% block nav_extra %}{% endblock %}
+                <?php else: ?>
+                    <a href="<?= $e($base) ?>login">Connexion</a>
+                    <a href="<?= $e($base) ?>register">Inscription</a>
+                <?php endif; ?>
             </nav>
         </div>
     </header>
 
     <main>
         <div class="container">
-            {% include '_flash.twig' ignore missing %}
-            {% block body %}{% endblock %}
+            <?php if ($flashData !== null): ?>
+                <?php
+                    $flashType = isset($flashData['type']) ? (string) $flashData['type'] : 'error';
+                    $flashMessage = isset($flashData['message']) ? (string) $flashData['message'] : '';
+                    $isSuccess = $flashType === 'success';
+                ?>
+                <?php if ($flashMessage !== ''): ?>
+                    <div class="flash <?= $isSuccess ? 'flash-success' : 'flash-error' ?>" role="<?= $isSuccess ? 'status' : 'alert' ?>" aria-live="polite">
+                        <span class="flash-title"><?= $isSuccess ? 'Succès :' : 'Erreur :' ?></span>
+                        <span class="flash-message"><?= $e($flashMessage) ?></span>
+                    </div>
+                <?php endif; ?>
+            <?php endif; ?>
+            <?= $contentHtml ?>
         </div>
     </main>
 
     <footer class="site-footer">
         <div class="container">
             <span>RideM'lamina &middot; Projet binome ETU003881-ETU004302</span>
-            <span class="muted">Environnement : {{ app_env|default('n/a') }}</span>
+            <span class="muted">Environnement : <?= $e($envName) ?></span>
         </div>
     </footer>
 </body>

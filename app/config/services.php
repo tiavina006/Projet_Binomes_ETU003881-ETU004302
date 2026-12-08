@@ -22,8 +22,6 @@ use flight\debug\tracy\TracyExtensionLoader;
 use flight\Engine;
 use flight\Session;
 use Tracy\Debugger;
-use Twig\Environment;
-use Twig\Loader\FilesystemLoader;
 
 // Runway loads config.php then services.php for config:get/set. No Engine yet.
 if (!isset($app) || !($app instanceof Engine) || !($config instanceof Config)) {
@@ -63,36 +61,6 @@ if (DatabaseFactory::isEnabled($config)) {
 }
 
 // ---------------------------------------------------------------------------
-// Twig
-// ---------------------------------------------------------------------------
-$viewsPath = $projectRoot . $ds . 'app' . $ds . 'views';
-$twigCache = $projectRoot . $ds . 'app' . $ds . 'cache' . $ds . 'twig';
-if (!is_dir($twigCache)) {
-    mkdir($twigCache, 0775, true);
-}
-
-$loader = new FilesystemLoader($viewsPath);
-$twig = new Environment($loader, [
-    'cache' => $config->isDebug() ? false : $twigCache,
-    'debug' => $config->isDebug(),
-    'auto_reload' => $config->isDebug(),
-]);
-
-$twig->addGlobal('csp_nonce', $nonce);
-$twig->addGlobal('app_env', $config->env());
-// Always trailing slash so {{ base_url }}posts joins correctly under subpaths
-$twig->addGlobal('base_url', $config->baseUrl());
-
-// Map Flight render → Twig (single documented view path)
-$app->map('render', function (string $template, array $data = []) use ($app, $twig) {
-    // Allow "welcome" or "welcome.twig"
-    if (substr($template, -5) !== '.twig') {
-        $template .= '.twig';
-    }
-    $app->response()->write($twig->render($template, $data));
-});
-
-// ---------------------------------------------------------------------------
 // Session (flightphp/session)
 // ---------------------------------------------------------------------------
 $sessionOptions = [
@@ -120,13 +88,14 @@ if (PHP_SAPI === 'cli') {
 }
 
 $session = new Session($sessionOptions);
-$twig->addGlobal('auth', [
+
+$auth = [
     'authenticated' => $session->get('auth.user_id') !== null,
     'name' => (string) $session->get('auth.name', ''),
     'role' => (string) $session->get('auth.role', ''),
-]);
+];
 $flash = $session->get('flash');
-$twig->addGlobal('flash', is_array($flash) ? $flash : null);
+$flash = is_array($flash) ? $flash : null;
 if ($flash !== null) {
     $session->delete('flash');
 }
@@ -135,7 +104,34 @@ if ($csrfToken === '') {
     $csrfToken = bin2hex(random_bytes(32));
     $session->set('csrf_token', $csrfToken);
 }
-$twig->addGlobal('csrf_token', $csrfToken);
+
+// ---------------------------------------------------------------------------
+// Native PHP views (Flight View) + layout wrapper
+// ---------------------------------------------------------------------------
+$app->view()->set('csp_nonce', $nonce);
+$app->view()->set('app_env', $config->env());
+$app->view()->set('base_url', $config->baseUrl());
+$app->view()->set('auth', $auth);
+$app->view()->set('flash', $flash);
+$app->view()->set('csrf_token', $csrfToken);
+
+// Map Flight render → PHP template rendered inside layout.php.
+// Use ['layout' => false] to render a bare template (e.g. partials).
+$app->map('render', function (string $template, array $data = []) use ($app) {
+    $useLayout = true;
+    if (array_key_exists('layout', $data)) {
+        $useLayout = $data['layout'] !== false;
+        unset($data['layout']);
+    }
+
+    if ($useLayout) {
+        $content = $app->view()->fetch($template, $data);
+        $app->view()->render('layout', array_merge($data, ['content' => $content]));
+        return;
+    }
+
+    $app->view()->render($template, $data);
+});
 
 // ---------------------------------------------------------------------------
 // Dice + Engine substitutions (required — see Flight DI docs)
@@ -146,7 +142,6 @@ $container = new Dice();
 $substitutions = [
     Engine::class => $app,
     Config::class => $config,
-    Environment::class => $twig,
     Session::class => $session,
 ];
 
@@ -160,7 +155,6 @@ $container = $container->addRule('*', [
 
 // Shared rules for classes resolved by name (belt + suspenders)
 $container = $container->addRule(Config::class, ['shared' => true]);
-$container = $container->addRule(Environment::class, ['shared' => true]);
 $container = $container->addRule(Session::class, ['shared' => true]);
 if ($db instanceof SimplePdo) {
     $container = $container->addRule(SimplePdo::class, ['shared' => true]);
