@@ -11,7 +11,9 @@ Chaque membre travaille sur ses propres fichiers et branches Git afin de limiter
 ---
 
 # Étape 0 : Préparation et conception
-
+ pour les 6 entités.
+- [X] Créer `scripts/init_db.php` pour initialiser la base à partir de `schema.sql` et des seeds.
+- [X] Créer le layout commun `views/layout
 ## Ismael — Configuration et conception technique
 
 - [X] Créer le dépôt Git et protéger la branche `main`.
@@ -30,9 +32,9 @@ Chaque membre travaille sur ses propres fichiers et branches Git afin de limiter
 ## Luciano — Base de données et conception graphique
 
 - [X] Écrire les tables `Customer`, `Order` et `OrderLine` dans `schema.sql` (clés étrangères et contraintes).
-- [X] Réaliser le schéma du modèle de données (MCD/MLD) pour les 6 entités.
-- [X] Créer `scripts/init_db.php` pour initialiser la base à partir de `schema.sql` et des seeds.
-- [X] Créer le layout commun `views/layout.php` : en-tête, menu, zone de messages et pied de page.
+- [X] Réaliser le schéma du modèle de données (MCD/MLD).php` : la base à partir de `schema.sql` et des seeds.
+- [X] Créer le layout commun `views/layout.php` : en-tê la base à partir de `schema.sql` et des seeds.
+- [X] Créer le layout commun `views/layout.php` : en-tê en-tête, menu, zone de messages et pied de page.
 - [X] Définir le format des messages flash (succès et erreur).
 - [X] Créer le fichier de notes de recherche (une entrée par piste, 3 à 5 lignes, avec au moins une source fiable).
 - [X] Définir la charte graphique : couleurs, typographie, grille et échelle d'espacement.
@@ -54,7 +56,7 @@ Chaque membre travaille sur ses propres fichiers et branches Git afin de limiter
 - [x] Développer la connexion avec `password_verify()`.
 - [x] Développer la déconnexion.
 - [x] Afficher un message d'erreur identique pour un e-mail inconnu et un mauvais mot de passe.
-- [x] Mettre en place une limite de tentatives de connexion.
+- [x] Mettre en place une lime d'erreur identique pour un e-mail inconnu et un mauvais mot e d'erreur identique pour un e-mail inconnu et un mauvais mot e d'erreur identique pour un e-mail inconnu et un mauvais mot ite de tentatives de connexion.
 - [x] Sécuriser les sessions : régénération de l'identifiant, cookie `HttpOnly` et durée d'expiration.
 - [x] Développer le middleware `require_role()` (vérification côté serveur, rôle jamais envoyé par le client). **À livrer en premier.**
 - [x] Créer une page 404 avec `Flight::map('notFound', ...)`.
@@ -88,22 +90,22 @@ Chaque membre travaille sur ses propres fichiers et branches Git afin de limiter
 
 ## Ismael — Trajets, catégories, profils et comptes
 
-- [ ] Développer le CRUD des catégories (axes RN7, RN4, etc.).
-- [ ] Développer le CRUD des trajets : origine, destination, date/heure, prix et nombre total de places.
-- [ ] Ajouter une contrainte `CHECK` pour garantir que le nombre de places est supérieur ou égal à 0.
-- [ ] Développer la liste des trajets avec pagination côté serveur (`LIMIT/OFFSET`).
-- [ ] Ajouter le tri sur toutes les pages.
-- [ ] Ajouter la recherche et les filtres par destination et date.
-- [ ] Créer la fiche détaillée d'un trajet avec ses réservations.
-- [ ] Utiliser des jointures pour éviter le problème N+1.
-- [ ] Gérer le cas d'un identifiant de trajet inexistant avec une erreur 404.
-- [ ] Protéger les formulaires contre le double envoi.
-- [ ] Développer la modification des informations du profil.
-- [ ] Empêcher la modification du rôle depuis le profil.
-- [ ] Développer le changement de mot de passe avec vérification de l'ancien mot de passe.
-- [ ] Développer le changement d'e-mail avec vérification supplémentaire ou signaler ce point comme ouvert.
-- [ ] Développer la gestion des comptes par l'administrateur : liste, changement de rôle et désactivation.
-- [ ] Créer les catégories et 15 trajets de test (villes malgaches) dans `sql/seed_trips.sql`.
+- [x] Développer le CRUD des catégories (axes RN7, RN4, etc.).
+- [x] Développer le CRUD des trajets : origine, destination, date/heure, prix et nombre total de places.
+- [x] Ajouter une contrainte `CHECK` pour garantir que le nombre de places est supérieur ou égal à 0.
+- [x] Développer la liste des trajets avec pagination côté serveur (`LIMIT/OFFSET`).
+- [x] Ajouter le tri sur toutes les pages.
+- [x] Ajouter la recherche et les filtres par destination et date.
+- [x] Créer la fiche détaillée d'un trajet avec ses réservations.
+- [x] Utiliser des jointures pour éviter le problème N+1.
+- [x] Gérer le cas d'un identifiant de trajet inexistant avec une erreur 404.
+- [x] Protéger les formulaires contre le double envoi.
+- [x] Développer la modification des informations du profil.
+- [x] Empêcher la modification du rôle depuis le profil.
+- [x] Développer le changement de mot de passe avec vérification de l'ancien mot de passe.
+- [x] Développer le changement d'e-mail avec vérification supplémentaire ou signaler ce point comme ouvert.
+- [x] Développer la gestion des comptes par l'administrateur : liste, changement de rôle et désactivation.
+- [x] Créer les catégories et 15 trajets de test (villes malgaches) dans `sql/seed_trips.sql`.
 
 ## Luciano — Voyageurs avancés, réservations et tableau de bord
 

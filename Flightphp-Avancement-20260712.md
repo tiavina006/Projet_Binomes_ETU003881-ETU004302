@@ -1,181 +1,207 @@
-# Suivi d'avancement du binôme
+# Suivi d'avancement du binome
 
 > Fichier à remplir au fil du projet et à rendre au format Markdown.
 > Garder la structure telle quelle : remplacer uniquement les champs `…` et cocher les cases `[x]`.
 
-## Identité du binôme
+## Identite du binome
 
 | Champ | Valeur |
 |---|---|
-| Membre 1 (nom, prénom) | tiavina006 |
-| ETU 1 (numéro étudiant du membre 1) | ETU004302 |
-| Membre 2 (nom, prénom) | luciano4534 |
-| ETU 2 (numéro étudiant du membre 2) | ETU003881 |
+| Membre 1 (nom, prenom) | tiavina006 |
+| ETU 1 (numero etudiant du membre 1) | ETU004302 |
+| Membre 2 (nom, prenom) | luciano4534 |
+| ETU 2 (numero etudiant du membre 2) | ETU003881 |
 | Contexte choisi (gargote, papeterie, autre) | autre |
 | Nom du projet | RideM'lamina |
-| Adresse du dépôt Git | https://github.com/tiavina006/Projet_Binomes_ETU003881-ETU004302 |
+| Adresse du depot Git | https://github.com/tiavina006/Projet_Binomes_ETU003881-ETU004302 |
 
-**Légende des statuts :** `À faire` · `En cours` · `Terminé` · `Bloqué`
+**Legende des statuts :** `À faire` · `En cours` · `Termine` · `Bloque`
 
 ---
 
 ## Vue d'ensemble
 
-| # | Étape | Statut | Date de fin |
+| # | etape | Statut | Date de fin |
 |---|---|---|---|
-| 1 | Organisation du binôme | À faire | … |
-| 2 | Environnement installé | À faire | … |
-| 3 | Premier « Hello » avec Flight | À faire | … |
-| 4 | Cahier des charges lu et note de recherche commencée | À faire | … |
-| 5 | Modèle de données et base SQLite | À faire | … |
-| 6 | Première entité de bout en bout (clients) | À faire | … |
-| 7 | Authentification et rôles | À faire | … |
+| 1 | Organisation du binome | Termine | 07/12/27 |
+| 2 | Environnement installe | Termine | 07/12/27 |
+| 3 | Premier « Hello » avec Flight | Termine | 08/12/27 |
+| 4 | Cahier des charges lu et note de recherche commencee | Termine | 07/12/27 |
+| 5 | Modele de donnees et base SQLite | Termine | 08/12/27 |
+| 6 | Premiere entite de bout en bout (clients) |  |  |
+| 7 | Authentification et roles | À faire | … |
 | 8 | Maquettes et retours visuels | À faire | … |
-| 9 | Jalon de fin de séance | À faire | … |
+| 9 | Jalon de fin de seance | À faire | … |
 
 ---
 
-## Étape 1 : Organisation du binôme
+## etape 1 : Organisation du binome
 
 - [x] Contexte et nom du projet choisis
-- [x] Dépôt Git partagé créé, les deux membres y ont accès
+- [x] Depot Git partage cree, les deux membres y ont acces
 - [x] `.gitignore` en place (au minimum `vendor/`)
-- [x] Règles de travail écrites (branches, messages de commit)
+- [x] Regles de travail ecrites (branches, messages de commit)
 
-**Répartition du travail pour cette étape :** …
+**Repartition du travail pour cette etape :** …
 
-**Difficultés rencontrées :** …
-
----
-
-## Étape 2 : Environnement
-
-- [x] PHP installé (version :PHP version 8.3.6 )
-- [x] Composer installé (version :Composer version 2.11.3)
-- [ ] Extension `pdo_sqlite` présente (vérifiée avec `php -m`)
-- [ ] Environnement identique ou comparable chez les deux membres
-
-**Difficultés rencontrées et solutions trouvées :** …
+**Difficultes rencontrees :** …
 
 ---
 
-## Étape 3 : Premier « Hello » avec Flight
+## etape 2 : Environnement
 
-- [ ] FlightPHP installé
-- [ ] Une première route répond dans le navigateur
-- [ ] Choix de départ : minimal / squelette (barrer la mention inutile)
-- [ ] Le rôle de chaque dossier ou fichier principal est compris
+- [x] PHP installe (version :PHP version 8.3.6 )
+- [x] Composer installe (version :Composer version 2.11.3)
+- [x] Extension `pdo_sqlite` presente (verifiee avec `php -m`)
+- [x] Environnement identique ou comparable chez les deux membres
 
-**Explication, en 3 lignes, du chemin parcouru par une requête (navigateur, route, réponse) :**
+**Difficultes rencontrees et solutions trouvees :** …
+
+---
+
+## etape 3 : Premier « Hello » avec Flight
+
+- [x] FlightPHP installe
+- [x] Une premiere route repond dans le navigateur
+- [x] Choix de depart : minimal / squelette (barrer la mention inutile)
+- [x] Le role de chaque dossier ou fichier principal est compris
+
+**Explication, en 3 lignes, du chemin parcouru par une requête (navigateur, route, reponse) :**
+Le navigateur envoie une requête HTTP au serveur web en demandant une page ou une ressource.
+
+FlightPHP reçoit la requête et cherche la route correspondante pour executer la fonction associee.
+
+La fonction traite la demande et renvoie une reponse (HTML, JSON ou texte) que le navigateur affiche.
 
 …
 
 ---
 
-## Étape 4 : Cahier des charges et note de recherche
+## etape 4 : Cahier des charges et note de recherche
 
-- [ ] Cahier des charges lu par les deux membres
-- [ ] Rôles et droits de chaque rôle définis (tableau ci-dessous)
-- [ ] Réponses aux pistes de recherche commencées
+- [x] Cahier des charges lu par les deux membres
+- [x] Roles et droits de chaque role definis (tableau ci-dessous)
+- [x] Reponses aux pistes de recherche commencees
 
-**Droits par rôle :**
+**Droits par role :**
 
-| Action | Visiteur | Utilisateur | Gestionnaire | Administrateur |
+| Action | Visiteur | Utilisateur (guichetier) | Gestionnaire | Administrateur |
 |---|---|---|---|---|
-| … | … | … | … | … |
+| Voir la page d'accueil | Oui | Oui | Oui | Oui |
+| S'inscrire / se connecter | Oui | Non necessaire | Non necessaire | Non necessaire |
+| Se deconnecter | Non | Oui | Oui | Oui |
+| Consulter les voyageurs | Non | Oui | Oui | Oui |
+| Creer ou modifier un voyageur | Non | Oui | Oui | Oui |
+| Supprimer un voyageur | Non | Selon regle metier | Selon regle metier | Oui |
+| Consulter et creer des reservations | Non | Oui | Oui | Oui |
+| Annuler ou supprimer une reservation | Non | Oui | Oui | Oui |
+| Consulter les trajets | Non | Oui | Oui | Oui |
+| Gerer les trajets et les categories | Non | Non | Oui | Oui |
+| Consulter le tableau de bord | Non | Non | Oui | Oui |
+| Gerer les comptes et les roles | Non | Non | Non | Oui |
 
-**Pistes de recherche traitées :**
+**Pistes de recherche traitees :**
 
-| Piste | Réponse en 3 à 5 lignes | Source consultée |
+| Piste | Reponse en 3 à 5 lignes | Source consultee |
 |---|---|---|
-| … | … | … |
+| Hachage des mots de passe | Les mots de passe sont haches avec PHP. | https://www.php.net/manual/en/function.password-hash.php |
+| Protection des sessions | Nous protegeons la session avec `HttpOnly` et une duree limitee. | https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html |
+| Autorisation par role | Les droits sont verifies cote serveur. | https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html |
+| Requêtes SQLite | PDO utilise des requêtes preparees. | https://www.php.net/manual/en/pdo.prepared-statements.php |
+| Protection des formulaires | Les formulaires utilisent un jeton CSRF. | https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html |
+| Accessibilite | Les messages indiquent clairement succes ou erreur. | https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html |
 
 ---
 
-## Étape 5 : Modèle de données et base SQLite
+## etape 5 : Modele de donnees et base SQLite
 
-- [ ] Attributs, types, clés et contraintes définis pour chaque entité
-- [ ] Schéma du modèle dessiné (image ou fichier ajouté au dépôt)
-- [ ] Fichier `schema.sql` écrit
-- [ ] Fichier `seed.sql` avec des données de démonstration
-- [ ] Base SQLite créée à partir des scripts
-- [ ] Connexion PDO fonctionnelle
+- [x] Attributs, types, cles et contraintes definis pour chaque entite
+- [x] Schema du modele dessine (image ou fichier ajoute au depot)
+- [x] Fichier `schema.sql` ecrit
+- [x] Fichier `seed.sql` avec des donnees de demonstration
+- [x] Base SQLite creee à partir des scripts
+- [x] Connexion PDO fonctionnelle
 
-**Entités retenues et choix importants (clés, contraintes, suppression logique ou non) :**
+**Entites retenues et choix importants (cles, contraintes, suppression logique ou non) :**
 
-…
+Nous avons retenu les utilisateurs, catégories, trajets, clients, réservations et lignes de réservation.
+Les identifiants sont des clés primaires. Les relations utilisent des clés étrangères et des contraintes `CHECK`.
+Les clients avec des réservations ne sont pas supprimés automatiquement ; nous conservons l'historique.
 
-**Difficultés rencontrées :** …
+**Difficultes rencontrees :**
+
+Certaines tables et clés étrangères ont été ajoutées progressivement.
+Nous avons dû vérifier les scripts SQLite pour éviter les erreurs d'importation et conserver des données cohérentes.
 
 ---
 
-## Étape 6 : Première entité de bout en bout (clients)
+## etape 6 : Premiere entite de bout en bout (clients)
 
-| Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
+| Fonction | Fait | Date | Realise par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
 | Liste | [ ] | … | … |
 | Pagination | [ ] | … | … |
-| Détail | [ ] | … | … |
+| Detail | [ ] | … | … |
 | Page 404 pour un identifiant inexistant | [ ] | … | … |
-| Formulaire de création avec validation côté serveur | [ ] | … | … |
+| Formulaire de creation avec validation cote serveur | [ ] | … | … |
 | Modification | [ ] | … | … |
 | Suppression avec confirmation | [ ] | … | … |
 
-**Choix techniques justifiés (organisation du code, gestion des erreurs, validation) :**
+**Choix techniques justifies (organisation du code, gestion des erreurs, validation) :**
 
 …
 
 ---
 
-## Étape 7 : Authentification et rôles
+## etape 7 : Authentification et roles
 
-| Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
+| Fonction | Fait | Date | Realise par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
 | Inscription | [ ] | … | … |
-| Connexion avec mot de passe haché | [ ] | … | … |
-| Déconnexion | [ ] | … | … |
-| Protection des pages selon le rôle | [ ] | … | … |
-| Contrôle des droits sur chaque route | [ ] | … | … |
+| Connexion avec mot de passe hache | [ ] | … | … |
+| Deconnexion | [ ] | … | … |
+| Protection des pages selon le role | [ ] | … | … |
+| Controle des droits sur chaque route | [ ] | … | … |
 
-**Test de sécurité réalisé (exemple : changer l'identifiant dans l'adresse) et résultat :**
+**Test de securite realise (exemple : changer l'identifiant dans l'adresse) et resultat :**
 
 …
 
 ---
 
-## Étape 8 : Maquettes et retours visuels
+## etape 8 : Maquettes et retours visuels
 
-- [ ] Croquis ou maquettes des écrans principaux ajoutés au dépôt
-- [ ] Messages de succès et d'erreur présents
-- [ ] État « liste vide » présent
-- [ ] Indicateur de chargement ou retour après une action
+- [ ] Croquis ou maquettes des ecrans principaux ajoutes au depot
+- [ ] Messages de succes et d'erreur presents
+- [ ] etat « liste vide » present
+- [ ] Indicateur de chargement ou retour apres une action
 
-**Décisions de design prises (couleurs, polices, composants) :** …
+**Decisions de design prises (couleurs, polices, composants) :** …
 
 ---
 
-## Étape 9 : Jalon de fin de séance
+## etape 9 : Jalon de fin de seance
 
-- [ ] Dépôt Git propre, avec un historique de commits lisible
+- [ ] Depot Git propre, avec un historique de commits lisible
 - [ ] `README` expliquant comment installer et lancer le projet
-- [ ] Base SQLite créée par script
-- [ ] Liste des clients affichée depuis la base
+- [ ] Base SQLite creee par script
+- [ ] Liste des clients affichee depuis la base
 
 **Adresse du dernier commit : …**
 
 ---
 
-## Journal de séance
+## Journal de seance
 
-Une ligne par séance de travail.
+Une ligne par seance de travail.
 
-| Date | Durée | Réalisé | Reste à faire | Blocages |
+| Date | Duree | Realise | Reste à faire | Blocages |
 |---|---|---|---|---|
 | … | … | … | … | … |
 
 ---
 
-## Répartition globale du travail
+## Repartition globale du travail
 
 | Membre | Principales contributions |
 |---|---|
@@ -184,12 +210,12 @@ Une ligne par séance de travail.
 
 ---
 
-## Bilan du binôme
+## Bilan du binome
 
-**Points réussis :** …
+**Points reussis :** …
 
-**Difficultés principales du projet :** …
+**Difficultes principales du projet :** …
 
-**Notions apprises sur les fondamentaux du web (routes, données envoyées, accès à la base) :** …
+**Notions apprises sur les fondamentaux du web (routes, donnees envoyees, acces à la base) :** …
 
 **Points à reprendre avec l'enseignant :** …
