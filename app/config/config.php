@@ -36,6 +36,8 @@ return [
         'prefix' => 'flight_sess_',
         // null = system temp /flight_sessions (see flightphp/session docs)
         'save_path' => null,
+        'lifetime' => 7200,
+        'cookie_secure' => false,
     ],
     'runway' => [
         'index_root' => 'public/index.php',
