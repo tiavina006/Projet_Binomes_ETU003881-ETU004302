@@ -1,0 +1,22 @@
+-- 20 voyageurs de test (RideM'lamina)
+INSERT INTO clients (prenom, nom, telephone, courriel, adresse, cree_le, modifie_le) VALUES
+('Hery', 'Rakoto', '0340100001', 'hery.rakoto@example.mg', 'Antananarivo', datetime('now'), datetime('now')),
+('Miora', 'Rasoa', '0340100002', 'miora.rasoa@example.mg', 'Antsirabe', datetime('now'), datetime('now')),
+('Tiana', 'Andria', '0340100003', 'tiana.andria@example.mg', 'Fianarantsoa', datetime('now'), datetime('now')),
+('Fanja', 'Rabe', '0340100004', 'fanja.rabe@example.mg', 'Toamasina', datetime('now'), datetime('now')),
+('Lova', 'Randria', '0340100005', 'lova.randria@example.mg', 'Mahajanga', datetime('now'), datetime('now')),
+('Noro', 'Rahari', '0340100006', 'noro.rahari@example.mg', 'Toliara', datetime('now'), datetime('now')),
+('Koto', 'Rajaona', '0340100007', 'koto.rajaona@example.mg', 'Antsiranana', datetime('now'), datetime('now')),
+('Soa', 'Rakotobe', '0340100008', 'soa.rakotobe@example.mg', 'Moramanga', datetime('now'), datetime('now')),
+('Bema', 'Ando', '0340100009', 'bema.ando@example.mg', 'Ambatondrazaka', datetime('now'), datetime('now')),
+('Rija', 'Solo', '0340100010', 'rija.solo@example.mg', 'Brickaville', datetime('now'), datetime('now')),
+('Aina', 'Lalao', '0340100011', 'aina.lalao@example.mg', 'Antananarivo', datetime('now'), datetime('now')),
+('Tahina', 'Nirina', '0340100012', 'tahina.nirina@example.mg', 'Fenoarivo', datetime('now'), datetime('now')),
+('Mamy', 'Toky', '0340100013', 'mamy.toky@example.mg', 'Arivonimamo', datetime('now'), datetime('now')),
+('Sariaka', 'Vony', '0340100014', 'sariaka.vony@example.mg', 'Miarinarivo', datetime('now'), datetime('now')),
+('Hasina', 'Fetra', '0340100015', 'hasina.fetra@example.mg', 'Ambositra', datetime('now'), datetime('now')),
+('Nomena', 'Tovo', '0340100016', 'nomena.tovo@example.mg', 'Ihosy', datetime('now'), datetime('now')),
+('Malala', 'Kely', '0340100017', 'malala.kely@example.mg', 'Ambalavao', datetime('now'), datetime('now')),
+('Diary', 'Haja', '0340100018', 'diary.haja@example.mg', 'Manakara', datetime('now'), datetime('now')),
+('Ony', 'Zo', '0340100019', 'ony.zo@example.mg', 'Farafangana', datetime('now'), datetime('now')),
+('Voahirana', 'Mika', '0340100020', 'voahirana.mika@example.mg', 'Sambava', datetime('now'), datetime('now'));

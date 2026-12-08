@@ -1,0 +1,10 @@
+{% if flash is defined and flash %}
+    {% set flash_type = flash.type|default('error') %}
+    {% set flash_message = flash.message|default('') %}
+    {% if flash_message %}
+        <div class="flash flash-{{ flash_type == 'success' ? 'success' : 'error' }}" role="{{ flash_type == 'error' ? 'alert' : 'status' }}" aria-live="polite">
+            <span class="flash-title">{{ flash_type == 'success' ? 'Succès :' : 'Erreur :' }}</span>
+            <span class="flash-message">{{ flash_message }}</span>
+        </div>
+    {% endif %}
+{% endif %}

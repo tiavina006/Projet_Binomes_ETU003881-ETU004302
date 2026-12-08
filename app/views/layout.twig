@@ -1,72 +1,122 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}FlightPHP Skeleton{% endblock %}</title>
+    <title>{% block title %}RideM'lamina{% endblock %}</title>
     <style nonce="{{ csp_nonce }}">
         :root {
-            --bg: #0f1419;
-            --panel: #1a2332;
-            --text: #e7ecf3;
-            --muted: #8b9bb4;
-            --accent: #3d8bfd;
-            --border: #2a3548;
+            --bg: #f5f7fb;
+            --surface: #ffffff;
+            --surface-alt: #eef3f8;
+            --text: #18212b;
+            --muted: #5f6f82;
+            --primary: #1f6f5c;
+            --primary-strong: #165243;
+            --danger: #b23a48;
+            --danger-bg: #fdebec;
+            --success: #1f7a4d;
+            --success-bg: #eaf7f0;
+            --border: #d7e1ea;
+            --focus: #0f5bd8;
+            --radius: 10px;
+            --space-1: 4px;
+            --space-2: 8px;
+            --space-3: 16px;
+            --space-4: 24px;
+            --space-5: 32px;
+            --max-width: 1100px;
+            --shadow: 0 2px 8px rgba(24, 33, 43, 0.06);
+            font-family: "Segoe UI", "Noto Sans", Arial, sans-serif;
         }
         * { box-sizing: border-box; }
-        body {
-            margin: 0;
-            font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.5;
-            min-height: 100vh;
-        }
-        a { color: var(--accent); text-decoration: none; }
+        body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; min-height: 100vh; display: flex; flex-direction: column; }
+        a { color: var(--primary); text-decoration: none; }
         a:hover { text-decoration: underline; }
-        header {
-            border-bottom: 1px solid var(--border);
-            padding: 1rem 1.5rem;
-            display: flex;
-            gap: 1.5rem;
-            align-items: center;
-            background: var(--panel);
+        a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+            outline: 3px solid var(--focus);
+            outline-offset: 2px;
         }
-        header .brand { font-weight: 700; letter-spacing: 0.02em; }
-        header nav { display: flex; gap: 1rem; font-size: 0.95rem; }
-        main { max-width: 720px; margin: 2rem auto; padding: 0 1.5rem; }
-        .card {
-            background: var(--panel);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 1.5rem;
-            margin-bottom: 1rem;
+        .container { width: min(100% - 2rem, var(--max-width)); margin-inline: auto; }
+        .site-header { background: var(--surface); border-bottom: 1px solid var(--border); }
+        .site-header .container { display: flex; gap: var(--space-4); align-items: center; justify-content: space-between; padding: var(--space-3) 0; flex-wrap: wrap; }
+        .brand { font-weight: 700; font-size: 1.25rem; color: var(--primary-strong); letter-spacing: 0.01em; }
+        .brand small { display: block; font-size: 0.8rem; color: var(--muted); font-weight: 500; }
+        .main-nav { display: flex; gap: var(--space-3); align-items: center; flex-wrap: wrap; }
+        .main-nav a { color: var(--text); font-weight: 500; padding: 0.35rem 0.25rem; }
+        .main-nav a:hover { color: var(--primary); text-decoration: none; }
+        main { flex: 1; padding: var(--space-5) 0; }
+        .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--space-4); margin-bottom: var(--space-3); box-shadow: var(--shadow); }
+        h1, h2, h3 { line-height: 1.2; margin-top: 0; }
+        h1 { font-size: 1.8rem; margin-bottom: var(--space-3); }
+        h2 { font-size: 1.3rem; margin-bottom: var(--space-2); }
+        .muted { color: var(--muted); }
+        .stack > * + * { margin-top: var(--space-3); }
+
+        .flash { padding: 0.9rem 1rem; border-radius: var(--radius); border: 1px solid transparent; margin-bottom: var(--space-3); }
+        .flash-success { background: var(--success-bg); border-color: #b9dfc9; color: #155b39; }
+        .flash-error { background: var(--danger-bg); border-color: #efc2c7; color: #8d2431; }
+        .flash-title { font-weight: 700; margin-right: 0.35rem; }
+
+        .btn { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.65rem 1rem; border-radius: 8px; border: 1px solid transparent; font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; }
+        .btn:hover { text-decoration: none; }
+        .btn-primary { background: var(--primary); color: #fff; }
+        .btn-primary:hover { background: var(--primary-strong); }
+        .btn-secondary { background: var(--surface-alt); color: var(--text); border-color: var(--border); }
+        .btn-danger { background: var(--danger); color: #fff; }
+        .btn[disabled], .btn.is-disabled { opacity: 0.55; cursor: not-allowed; pointer-events: none; }
+        .actions { display: flex; gap: var(--space-2); flex-wrap: wrap; align-items: center; }
+
+        .field { margin-bottom: var(--space-3); }
+        .field label { display: block; font-weight: 600; margin-bottom: 0.35rem; }
+        .field input, .field select, .field textarea {
+            width: 100%; padding: 0.7rem 0.8rem; border: 1px solid #b9c7d6; border-radius: 8px; font: inherit; color: var(--text); background: #fff;
         }
-        h1 { margin-top: 0; font-size: 1.75rem; }
-        .muted { color: var(--muted); font-size: 0.9rem; }
-        ul.posts { list-style: none; padding: 0; margin: 0; }
-        ul.posts li { padding: 0.75rem 0; border-bottom: 1px solid var(--border); }
-        ul.posts li:last-child { border-bottom: none; }
-        code {
-            background: #0b1018;
-            padding: 0.15rem 0.4rem;
-            border-radius: 4px;
-            font-size: 0.9em;
-        }
+        .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--focus); }
+        .field-hint { color: var(--muted); font-size: 0.9rem; margin-top: 0.3rem; }
+        .field-error { color: #8d2431; font-size: 0.9rem; margin-top: 0.3rem; }
+        .field.has-error input, .field.has-error select, .field.has-error textarea { border-color: var(--danger); background: #fffafa; }
+
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; background: var(--surface); }
+        th, td { padding: 0.75rem 0.8rem; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+        th { background: var(--surface-alt); font-size: 0.9rem; color: #334455; }
+        tr:hover td { background: #fafcfe; }
+        .empty-state { padding: var(--space-4); text-align: center; color: var(--muted); border: 1px dashed var(--border); border-radius: var(--radius); background: #fcfdff; }
+
+        .site-footer { border-top: 1px solid var(--border); background: var(--surface); color: var(--muted); padding: var(--space-3) 0; font-size: 0.9rem; }
+        .site-footer .container { display: flex; justify-content: space-between; gap: var(--space-2); flex-wrap: wrap; }
+        code { background: #f0f4f8; padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.92em; }
     </style>
     {% block head %}{% endblock %}
 </head>
 <body>
-    <header>
-        <div class="brand">FlightPHP</div>
-        <nav>
-            <a href="{{ base_url }}">Home</a>
-            <a href="{{ base_url }}posts">Posts</a>
-            <a href="{{ base_url }}api/posts">API</a>
-        </nav>
+    <header class="site-header">
+        <div class="container">
+            <div class="brand">
+                <a href="{{ base_url }}">RideM'lamina</a>
+                <small>Reservation de taxi-brousse</small>
+            </div>
+            <nav class="main-nav" aria-label="Navigation principale">
+                <a href="{{ base_url }}">Accueil</a>
+                <a href="{{ base_url }}posts">Posts (demo)</a>
+                {% block nav_extra %}{% endblock %}
+            </nav>
+        </div>
     </header>
+
     <main>
-        {% block body %}{% endblock %}
+        <div class="container">
+            {% include '_flash.twig' ignore missing %}
+            {% block body %}{% endblock %}
+        </div>
     </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <span>RideM'lamina &middot; Projet binome ETU003881-ETU004302</span>
+            <span class="muted">Environnement : {{ app_env|default('n/a') }}</span>
+        </div>
+    </footer>
 </body>
 </html>
