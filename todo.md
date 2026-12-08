@@ -65,20 +65,20 @@ Chaque membre travaille sur ses propres fichiers et branches Git afin de limiter
 
 ## Luciano — Gestion des voyageurs
 
-- [ ] Développer le CRUD des voyageurs avec requêtes PDO et validation côté serveur.
-- [ ] Créer la liste des voyageurs avec affichage simple.
-- [ ] Créer la fiche détaillée d'un voyageur avec ses réservations.
-- [ ] Gérer le cas d'un identifiant inexistant avec une erreur 404.
-- [ ] Créer les formulaires de création et de modification.
-- [ ] Conserver les valeurs saisies après une erreur de validation.
-- [ ] Afficher des messages d'erreur précis.
-- [ ] Développer la suppression d'un voyageur avec confirmation.
-- [ ] Définir le comportement des réservations existantes lors de la suppression d'un voyageur.
-- [ ] Ajouter les messages de succès et d'erreur sans afficher de détails techniques.
-- [ ] Gérer l'état « Liste vide ».
-- [ ] Créer les vues dans `views/customers/`.
-- [ ] Créer 20 voyageurs de test dans `sql/seed_customers.sql`.
-- [ ] En attendant la livraison de `require_role()`, utiliser un faux utilisateur codé en dur.
+- [X] Développer le CRUD des voyageurs avec requêtes PDO et validation côté serveur.
+- [X] Créer la liste des voyageurs avec affichage simple.
+- [X] Créer la fiche détaillée d'un voyageur avec ses réservations.
+- [X] Gérer le cas d'un identifiant inexistant avec une erreur 404.
+- [X] Créer les formulaires de création et de modification.
+- [X] Conserver les valeurs saisies après une erreur de validation.
+- [X] Afficher des messages d'erreur précis.
+- [X] Développer la suppression d'un voyageur avec confirmation.
+- [X] Définir le comportement des réservations existantes lors de la suppression d'un voyageur.
+- [X] Ajouter les messages de succès et d'erreur sans afficher de détails techniques.
+- [X] Gérer l'état « Liste vide ».
+- [X] Créer les vues dans `views/customers/`.
+- [X] Créer 20 voyageurs de test dans `sql/seed_customers.sql`.
+- [X] En attendant la livraison de `require_role()`, utiliser un faux utilisateur codé en dur.
 
 ---
 

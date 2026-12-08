@@ -44,7 +44,7 @@ public/index.php
       → $config = new App\Utils\Config($merged)
       → apply flight.* + timezone + CSP nonce from Config
       → app/config/services.php
-          Tracy, SimplePdo, Twig, Session,
+          Tracy, SimplePdo, Session,
           Dice + Engine substitutions + shared services,
           registerContainerHandler
       → app/config/routes.php
@@ -61,7 +61,7 @@ public/index.php
 4. **No `$_ENV` / superglobals** outside bootstrap + `App\Utils\Env` / `Config::mergeEnv`. Controllers use `Config` and `$app->request()`.
 5. **Namespaces are `App\…`** — `App\Controller`, `App\Middleware`, `App\Model`, `App\Utils`, `App\Command`.
 6. **Data path** — **ActiveRecord** for models; **SimplePdo** for connection, migrations, raw SQL.
-7. **Views** — **Twig only** under `app/views/`. `$app->render('name', $data)` maps to Twig.
+7. **Views** — **native PHP templates only** under `app/views/` (`.php`). `$app->render('name', $data)` renders via Flight View and wraps in `layout.php`. Escape all dynamic output.
 8. **Docs teach APIs; this repo teaches layout** — adapt one-file `Flight::` demos into this tree (see README “Flight docs ↔ this skeleton”).
 9. **Security is explicit** — see SECURITY.md; do not weaken headers, leak secrets, or trust client input.
 
@@ -76,7 +76,7 @@ public/index.php
 | Models | `App\Model\…` → `app/Model/` |
 | Utils classes | `App\Utils\…` → `app/Utils/` |
 | CLI commands | `App\Command\…` → `app/commands/` (Runway scans this path) |
-| Views | `app/views/*.twig` (not PHP classes) |
+| Views | `app/views/*.php` (PHP templates) |
 | Framework | `flight\…` (unchanged) |
 
 Composer PSR-4: `"App\\": "app/"`. Directory names **must** match case on Linux.
@@ -95,7 +95,7 @@ Composer PSR-4: `"App\\": "app/"`. Directory names **must** match case on Linux.
 | Model | `app/Model/` | Extend `flight\ActiveRecord`; pass SimplePdo |
 | Migration | `migrations/` | SQLite: `YYYYMMDDHHMMSS_description.sql`; MySQL: `…_description.mysql.sql`; then `php runway migrate` |
 | Config key | sample + ENV_MAP + Config | Literals in `config.php`; secrets in `.env` |
-| View | `app/views/` | Twig; extend `layout.twig` when HTML |
+| View | `app/views/` | Native PHP templates; wrapped by `layout.php` when HTML |
 | Command | `app/commands/` | Extend Runway `AbstractBaseCommand` |
 
 ---

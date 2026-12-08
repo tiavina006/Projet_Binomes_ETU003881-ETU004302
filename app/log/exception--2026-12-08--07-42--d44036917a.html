@@ -1,0 +1,1371 @@
+<!DOCTYPE html><!-- "' --></textarea></script></style></pre></xmp></a></iframe></noembed></noframes></noscript></option></select></template></title></table></p></code>
+
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="robots" content="noindex">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="generator" content="Tracy by Nette Framework">
+
+	<title>Fatal Error: Uncaught Exception: Template file not found: /home/luciano/Documents/S5/mr_ROJO/binome/Projet_Binomes_ETU003881-ETU004302/app/config/../views/welcome.twig. in /home/luciano/Documents/S5/mr_ROJO/binome/Projet_Binomes_ETU003881-ETU004302/vendor/flightphp/core/flight/template/View.php:123
+Stack trace:
+#0 /home/luciano/Documents/S5/mr_ROJO/binome/Projet_Binomes_ETU003881-ETU004302/vendor/flightphp/core/flight/template/View.php(155): flight\template\View-&gt;render(&apos;...&apos;, Array)
+#1 /home/luciano/Documents/S5/mr_ROJO/binome/Projet_Binomes_ETU003881-ETU004302/app/config/services.php(128): flight\template\View-&gt;fetch(&apos;...&apos;, Array)
+#2 /home/luciano/Documents/S5/mr_ROJO/binome/Projet_Binomes_ETU003881-ETU004302/vendor/flightphp/core/flight/core/FilteredCallable.php(52): {closure}(&apos;...&apos;, Array)
+#3 /home/luciano/Documents/S5/mr_ROJO/binome/Projet_Binomes_ETU003881-ETU004302/vendor/flightphp/core/flight/core/Dispatcher.php(105): flight\core\FilteredCallable-&gt;__invoke(&apos;...&apos;, Array)
+#4 /home/luciano/Documents/S5/mr_ROJO/binome/Projet_Binomes_ETU003881-ETU004302/vendor/flightphp/core/flight/Engine.php(149): flight\core\Dispatcher-&gt;run(&apos;...&apos;, Array)
+#5 /home/luciano/Documents/S5/mr_ROJO/binome/Projet_Binomes_ETU003881-ETU004302/app/Controller/HomeController.php(34): flight\Engine-&gt;__call(&apos;...&apos;, Array)
+#6 /home/luciano/Documents/S5/mr_ROJO/binome/Projet_Binomes_ETU003881-ETU004302/vendor/flightphp/core/flight/core/Dispatcher.php(344): App\Controller\HomeController-&gt;index()
+#7 /home/luciano/Documents/S5/mr_ROJO/binome/Projet_Binomes_ETU003881-ETU004302/vendor/flightphp/core/flight/Engine.php(659): flight\core\Dispatcher-&gt;execute(Array, Array)
+#8 /home/luciano/Documents/S5/mr_ROJO/binome/Projet_Binomes_ETU003881-ETU004302/vendor/flightphp/core/flight/core/FilteredCallable.php(52): flight\Engine-&gt;_start()
+#9 /home/luciano/Documents/S5/mr_ROJO/binome/Projet_Binomes_ETU003881-ETU004302/vendor/flightphp/core/flight/core/Dispatcher.php(105): flight\core\FilteredCallable-&gt;__invoke()
+#10 /home/luciano/Documents/S5/mr_ROJO/binome/Projet_Binomes_ETU003881-ETU004302/vendor/flightphp/core/flight/Engine.php(149): flight\core\Dispatcher-&gt;run(&apos;...&apos;, Array)
+#11 /home/luciano/Documents/S5/mr_ROJO/binome/Projet_Binomes_ETU003881-ETU004302/app/config/bootstrap.php(87): flight\Engine-&gt;__call(&apos;...&apos;, Array)
+#12 /home/luciano/Documents/S5/mr_ROJO/binome/Projet_Binomes_ETU003881-ETU004302/public/index.php(28): require(&apos;...&apos;)
+#13 Command line code(6): require(&apos;...&apos;)
+#14 {main}
+  thrown</title>
+	<!-- in /home/luciano/Documents/S5/mr_ROJO/binome/Projet_Binomes_ETU003881-ETU004302/vendor/flightphp/core/flight/template/View.php:123 -->
+	<!-- CLI (PID: 43738): &apos;Standard input code&apos; -->
+
+	<style class="tracy-debug">:root{--tracy-space: 16px}@media (max-width: 600px){:root{--tracy-space: 8px}}tracy-div:not(a b),tracy-div:not(a b) *{font: inherit;line-height: inherit;color: inherit;background: transparent;margin: 0;padding: 0;border: none;text-align: inherit;list-style: inherit;opacity: 1;border-radius: 0;box-shadow: none;text-shadow: none;box-sizing: border-box;text-decoration: none;text-transform: inherit;white-space: inherit;float: none;clear: none;max-width: initial;min-width: initial;max-height: initial;min-height: initial}tracy-div:not(a b) *:hover{color: inherit;background: transparent}tracy-div:not(a b) *:not(svg):not(img):not(table){width: initial;height: initial}tracy-div:not(a b):before,tracy-div:not(a b):after,tracy-div:not(a b) *:before,tracy-div:not(a b) *:after{all: unset}tracy-div:not(a b) b,tracy-div:not(a b) strong{font-weight: bold}tracy-div:not(a b) small{font-size: smaller}tracy-div:not(a b) i,tracy-div:not(a b) em{font-style: italic}tracy-div:not(a b) big{font-size: larger}tracy-div:not(a b) small,tracy-div:not(a b) sub,tracy-div:not(a b) sup{font-size: smaller}tracy-div:not(a b) ins{text-decoration: underline}tracy-div:not(a b) del{text-decoration: line-through}tracy-div:not(a b) table{border-collapse: collapse}tracy-div:not(a b) pre{font-family: monospace;white-space: pre}tracy-div:not(a b) code,tracy-div:not(a b) kbd,tracy-div:not(a b) samp{font-family: monospace}tracy-div:not(a b) input{background-color: white;padding: 1px;border: 1px solid}tracy-div:not(a b) textarea{background-color: white;border: 1px solid;padding: 2px;white-space: pre-wrap}tracy-div:not(a b) select{border: 1px solid;white-space: pre}tracy-div:not(a b) article,tracy-div:not(a b) aside,tracy-div:not(a b) details,tracy-div:not(a b) div,tracy-div:not(a b) figcaption,tracy-div:not(a b) footer,tracy-div:not(a b) form,tracy-div:not(a b) header,tracy-div:not(a b) hgroup,tracy-div:not(a b) main,tracy-div:not(a b) nav,tracy-div:not(a b) section,tracy-div:not(a b) summary,tracy-div:not(a b) pre,tracy-div:not(a b) p,tracy-div:not(a b) dl,tracy-div:not(a b) dd,tracy-div:not(a b) dt,tracy-div:not(a b) blockquote,tracy-div:not(a b) figure,tracy-div:not(a b) address,tracy-div:not(a b) h1,tracy-div:not(a b) h2,tracy-div:not(a b) h3,tracy-div:not(a b) h4,tracy-div:not(a b) h5,tracy-div:not(a b) h6,tracy-div:not(a b) ul,tracy-div:not(a b) ol,tracy-div:not(a b) li,tracy-div:not(a b) hr{display: block}tracy-div:not(a b) a,tracy-div:not(a b) b,tracy-div:not(a b) big,tracy-div:not(a b) code,tracy-div:not(a b) em,tracy-div:not(a b) i,tracy-div:not(a b) small,tracy-div:not(a b) span,tracy-div:not(a b) strong{display: inline}tracy-div:not(a b) table{display: table}tracy-div:not(a b) tr{display: table-row}tracy-div:not(a b) col{display: table-column}tracy-div:not(a b) colgroup{display: table-column-group}tracy-div:not(a b) tbody{display: table-row-group}tracy-div:not(a b) thead{display: table-header-group}tracy-div:not(a b) tfoot{display: table-footer-group}tracy-div:not(a b) td{display: table-cell}tracy-div:not(a b) th{display: table-cell}tracy-div:not(a b) .tracy-sortable>:first-child>tr:first-child>*{position: relative}tracy-div:not(a b) .tracy-sortable>:first-child>tr:first-child>*:hover:before{position: absolute;right: .3em;content:"\21C5";opacity: .4;font-weight: normal}tracy-div:not(a b) .tracy-dump div{padding-left: 3ex}tracy-div:not(a b) .tracy-dump div div{border-left: 1px solid rgba(0,0,0,.1);margin-left: .5ex}tracy-div:not(a b) .tracy-dump div div:hover{border-left-color: rgba(0,0,0,.25)}tracy-div:not(a b) .tracy-dump{background: #FDF5CE;padding: .4em .7em;border: 1px dotted silver;overflow: auto}tracy-div:not(a b) table .tracy-dump.tracy-dump{padding: 0;margin: 0;border: none}tracy-div:not(a b) .tracy-dump-location{color: gray;font-size: 80%;text-decoration: none;background: none;opacity: .5;float: right;cursor: pointer}tracy-div:not(a b) .tracy-dump-location:hover,tracy-div:not(a b) .tracy-dump-location:focus{color: gray;background: none;opacity: 1}tracy-div:not(a b) .tracy-dump-array,tracy-div:not(a b) .tracy-dump-object{color: #C22}tracy-div:not(a b) .tracy-dump-string{color: #35D;white-space: break-spaces}tracy-div:not(a b) div.tracy-dump-string{position: relative;padding-left: 3.5ex}tracy-div:not(a b) .tracy-dump-lq{margin-left: calc(-1ex - 1px)}tracy-div:not(a b) div.tracy-dump-string:before{content:'';position: absolute;left: calc(3ex - 1px);top: 1.5em;bottom: 0;border-left: 1px solid rgba(0,0,0,.1)}tracy-div:not(a b) .tracy-dump-virtual span,tracy-div:not(a b) .tracy-dump-dynamic span,tracy-div:not(a b) .tracy-dump-string span{color: rgba(0,0,0,0.5)}tracy-div:not(a b) .tracy-dump-virtual i,tracy-div:not(a b) .tracy-dump-dynamic i,tracy-div:not(a b) .tracy-dump-string i{font-size: 80%;font-style: normal;color: rgba(0,0,0,0.5);user-select: none}tracy-div:not(a b) .tracy-dump-number{color: #090}tracy-div:not(a b) .tracy-dump-null,tracy-div:not(a b) .tracy-dump-bool{color: #850}tracy-div:not(a b) .tracy-dump-virtual{font-style: italic}tracy-div:not(a b) .tracy-dump-public::after{content:' pub'}tracy-div:not(a b) .tracy-dump-protected::after{content:' pro'}tracy-div:not(a b) .tracy-dump-private::after{content:' pri'}tracy-div:not(a b) .tracy-dump-public::after,tracy-div:not(a b) .tracy-dump-protected::after,tracy-div:not(a b) .tracy-dump-private::after,tracy-div:not(a b) .tracy-dump-hash{font-size: 85%;color: rgba(0,0,0,0.5)}tracy-div:not(a b) .tracy-dump-indent{display: none}tracy-div:not(a b) .tracy-dump-highlight{background: #C22;color: white;border-radius: 2px;padding: 0 2px;margin: 0 -2px}tracy-div:not(a b) span[data-tracy-href]{border-bottom: 1px dotted rgba(0,0,0,.2)}tracy-div:not(a b) .tracy-toggle:after{content:'';display: inline-block;vertical-align: middle;line-height: 0;border-top: .6ex solid;border-right: .6ex solid transparent;border-left: .6ex solid transparent;transform: scale(1,1.5);margin: 0 .2ex 0 .7ex;transition: .1s transform;opacity: .5}tracy-div:not(a b) .tracy-toggle.tracy-collapsed:after{transform: rotate(-90deg) scale(1,1.5) translate(.1ex,0)}tracy-div:not(a b) .tracy-tab-label{user-select: none}tracy-div:not(a b) .tracy-tab-panel:not(.tracy-active){display: none}html.tracy-bs-visible,html.tracy-bs-visible body{display: block;overflow: auto;position: static}#tracy-bs{font: 9pt/1.5 Verdana,sans-serif;background: white;color: #333;position: absolute;z-index: 20000;left: 0;top: 0;width: 100%;text-align: left}#tracy-bs a{text-decoration: none;color: #328ADC;padding: 0 4px;margin: 0 -4px}#tracy-bs a+a{margin-left: 0}#tracy-bs a:hover,#tracy-bs a:focus{color: #085AA3}#tracy-bs-toggle{position: absolute;right: .5em;top: .5em;text-decoration: none;background: #CD1818;color: white!important;padding: 3px}#tracy-bs-toggle.tracy-collapsed{position: fixed}.tracy-bs-main{display: flex;flex-direction: column;padding-bottom: 80vh}.tracy-bs-main.tracy-collapsed{display: none}#tracy-bs :where(:is( h1,h2,h3,h4,h5,h6,p,ol,ul,dl,pre,table,hr,.tracy-section-panel,.tracy-pane ):not(:first-child)){margin-top: var(--tracy-space)}#tracy-bs h1{font-size: 15pt;font-weight: normal;text-shadow: 1px 1px 2px rgba(0,0,0,.3)}#tracy-bs h1 span{white-space: pre-wrap}#tracy-bs h2{font-size: 14pt;font-weight: normal}#tracy-bs h3{font-size: 10pt;font-weight: bold}#tracy-bs pre,#tracy-bs code,#tracy-bs table{font: 9pt/1.5 Consolas,monospace!important}#tracy-bs pre,#tracy-bs table{background: #FDF5CE;padding: .4em .7em;border: 2px solid #ffffffa6;box-shadow: 1px 2px 6px #00000005;overflow: auto}#tracy-bs table pre{padding: 0;margin: 0;border: none;box-shadow: none}#tracy-bs table{border-collapse: collapse;width: 100%}#tracy-bs td,#tracy-bs th{vertical-align: top;text-align: left;padding: 2px 6px;border: 1px solid #e6dfbf}#tracy-bs th{font-weight: bold}#tracy-bs tr>:first-child{width: 20%}#tracy-bs tr:nth-child(2n),#tracy-bs tr:nth-child(2n) pre{background-color: #F7F0CB}#tracy-bs .tracy-footer--sticky{position: fixed;width: 100%;bottom: 0}#tracy-bs footer ul{font-size: 7pt;padding: var(--tracy-space);margin: var(--tracy-space) 0 0;color: #777;background: #F6F5F3;border-top: 1px solid #DDD;list-style: none}#tracy-bs .tracy-footer-logo{position: relative}#tracy-bs .tracy-footer-logo a{position: absolute;bottom: 0;right: 0;width: 100px;height: 50px;background: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFoAAAAUBAMAAAD/1DctAAAAMFBMVEWupZzj39rEvbTy8O3X0sz9/PvGwLu8tavQysHq6OS0rKP5+Pbd2dT29fPMxbzPx8DKErMJAAAACXBIWXMAAAsTAAALEwEAmpwYAAACGUlEQVQoFX3TQWgTQRQA0MWLIJJDYehBTykhG5ERTx56K1u8eEhCYtomE7x5L4iLh0ViF7egewuFFqSIYE6hIHsIYQ6CQSg9CDKn4QsNCRlB59C74J/ZNHW1+An5+bOPyf6/s46oz2P+A0yIeZZ2ieEHi6TOnLKTxvWq+b52mxlVO3xnM1s7xLX1504XQH65OnW2dBqn7cCkYsFsfYsWpyY/2salmFTpEyzeR8zosYqMdiPDXdyU52K1wgEa/SjGpdEwUAxqvRfckQCDOyFearsEHe2grvkh/cFAHKvdtI3lcVceKQIOFpv+FOZaNPQBwJZLPp+hfrvT5JZXaUFsR8zqQc9qSgAharkfS5M/5F6nGJJAtXq/eLr3ucZpHccSxOOIPaQhtHohpCH2Xu6rLmQ0djnr4/+J3C6v+AW8/XWYxwYNdlhWj/P5fPSTQwVr0T9lGxdaBCqErNZaqYnEwbkjEB3NasGF3lPdrHa1nnxNOMgj0+neePUPjd2v/qVvUv29ifvc19huQ48qwXShy/9o8o3OSk0cs37mOFd0Ydgvsf/oZEnPVtggfd66lORn9mDyyzXU13SRtH2L6aR5T/snGAcZPfAXz5J1YlJWBEuxdMYqQecpBrlM49xAbmqyHA+xlA1FxBtqT2xmJoNXZlIt74ZBLeJ9ZGDqByNI7p543idzJ23vXEv7IgnsxiS+eNtwNbFdLq7+Bi4wQ0I4SVb9AAAAAElFTkSuQmCC') no-repeat;opacity: .6;padding: 0;margin: 0}#tracy-bs .tracy-footer-logo a:hover,#tracy-bs .tracy-footer-logo a:focus{opacity: 1;transition: opacity 0.1s}#tracy-bs .tracy-section{padding: var(--tracy-space)}#tracy-bs .tracy-section-panel{background: #5040200E;padding: var(--tracy-space);border-radius: 8px;box-shadow: inset 1px 1px 0px 0 #00000005;overflow: hidden}#tracy-bs .outer,#tracy-bs .tracy-pane{overflow: auto}#tracy-bs.tracy-mac .tracy-pane{padding-bottom: 12px}#tracy-bs .tracy-section--error{background: #CD1818;color: white}#tracy-bs .tracy-section--error p,#tracy-bs .tracy-section--error h1{font-size: 13pt;color: white}#tracy-bs .tracy-section--error::selection,#tracy-bs .tracy-section--error ::selection{color: black!important;background: #FDF5CE!important}#tracy-bs .tracy-section--error h1 a{color: #ffefa1!important}#tracy-bs .tracy-section--error span span{font-size: 80%;color: rgba(255,255,255,0.5);text-shadow: none}#tracy-bs .tracy-section--error a.tracy-action{color: white!important;opacity: 0;font-size: .7em;border-bottom: none!important}#tracy-bs .tracy-section--error:hover a.tracy-action{opacity: .6}#tracy-bs .tracy-section--error a.tracy-action:hover{opacity: 1}#tracy-bs .tracy-section--error i{color: #ffefa1;font-style: normal}#tracy-bs .tracy-section--error:has(.tracy-caused){border-radius: 0 0 0 8px;overflow: hidden}#tracy-bs .tracy-caused{margin: var(--tracy-space) calc(-1 * var(--tracy-space)) calc(-1 * var(--tracy-space));padding: .3em var(--tracy-space);background: #df8075;white-space: nowrap}#tracy-bs .tracy-caused a{color: white}#tracy-bs pre.tracy-code>div{min-width: fit-content;white-space: pre}#tracy-bs .tracy-code-comment{color: rgba(0,0,0,0.5);font-style: italic}#tracy-bs .tracy-code-keyword{color: #D24;font-weight: bold}#tracy-bs .tracy-code-var{font-weight: bold}#tracy-bs .tracy-line-highlight{background: #CD1818;color: white;font-weight: bold;font-style: normal;display: block;padding: 0 1ch;margin: 0 -1ch -1lh}#tracy-bs .tracy-column-highlight{display: inline-block;backdrop-filter: grayscale(1);margin: 0 -1px;padding: 0 1px}#tracy-bs .tracy-line{color: #9F9C7F;font-weight: normal;font-style: normal}#tracy-bs a.tracy-editor{color: inherit;border-bottom: 1px dotted rgba(0,0,0,.3);border-radius: 3px}#tracy-bs a.tracy-editor:hover{background: #0001}#tracy-bs span[data-tracy-href]{border-bottom: 1px dotted rgba(0,0,0,.3)}#tracy-bs .tracy-dump-whitespace{color: #0003}#tracy-bs .tracy-callstack{display: grid;overflow: auto;grid-template-columns: max-content 1fr;row-gap: calc(.5 * var(--tracy-space))}#tracy-bs .tracy-callstack-file{text-align: right;padding-right: var(--tracy-space);white-space: nowrap}#tracy-bs .tracy-callstack-callee{white-space: nowrap}#tracy-bs .tracy-callstack-additional{grid-column-start: 1;grid-column-end: 3}#tracy-bs .tracy-callstack-args tr:first-child>*{position: relative}#tracy-bs .tracy-callstack-args tr:first-child td:before{position: absolute;right: .3em;content:'may not be true';opacity: .4}#tracy-bs .tracy-panel-fadein{animation: tracy-panel-fadein .12s ease}@keyframes tracy-panel-fadein{0%{opacity: 0}}#tracy-bs .tracy-section--causedby{flex-direction: column;padding: 0}#tracy-bs .tracy-section--causedby:not(.tracy-collapsed){display: flex}#tracy-bs .tracy-section--causedby .tracy-section--error{background: #cd1818a6}#tracy-bs .tracy-section--error+.tracy-section--stack{margin-top: calc(1.5 * var(--tracy-space))}#tracy-bs .tracy-tab-bar{display: flex;list-style: none;padding-left: 0;margin: 0;width: 100%;font-size: 110%;column-gap: var(--tracy-space)}#tracy-bs .tracy-tab-bar a{display: block;padding: calc(.5 * var(--tracy-space)) var(--tracy-space);margin: 0;height: 100%;box-sizing: border-box;border-radius: 5px 5px 0 0;text-decoration: none;transition: all 0.1s}#tracy-bs .tracy-tab-bar>.tracy-active a{background: white}#tracy-bs .tracy-tab-panel{border-top: 2px solid white;padding-top: var(--tracy-space);overflow: auto}.tracy-collapsed{display: none}.tracy-toggle.tracy-collapsed{display: inline}.tracy-toggle{cursor: pointer;user-select: none;white-space: nowrap}.tracy-toggle:after{content:'';display: inline-block;vertical-align: middle;line-height: 0;border-top: .6ex solid;border-right: .6ex solid transparent;border-left: .6ex solid transparent;transform: scale(1,1.5);margin: 0 .2ex 0 .7ex;transition: .1s transform;opacity: .5}.tracy-toggle.tracy-collapsed:after{transform: rotate(-90deg) scale(1,1.5) translate(.1ex,0)}.tracy-sortable>:first-child>tr:first-child>*{position: relative}.tracy-sortable>:first-child>tr:first-child>*:hover:before{position: absolute;right: .3em;content:"\21C5";opacity: .4;font-weight: normal}.tracy-tab-label{user-select: none}.tracy-tab-panel:not(.tracy-active){display: none}.tracy-dump.tracy-light{text-align: left;color: #444;background: #fdf9e2;border-radius: 4px;padding: var(--tracy-space);margin: var(--tracy-space) 0;word-break: break-all;white-space: pre-wrap}.tracy-dump.tracy-light div{padding-left: 2.5ex}.tracy-dump.tracy-light div div{border-left: 1px solid rgba(0,0,0,.1);margin-left: .5ex}.tracy-dump.tracy-light div div:hover{border-left-color: rgba(0,0,0,.25)}.tracy-light .tracy-dump-location{color: gray;font-size: 80%;text-decoration: none;background: none;opacity: .5;float: right;cursor: pointer}.tracy-light .tracy-dump-location:hover,.tracy-light .tracy-dump-location:focus{opacity: 1}.tracy-light .tracy-dump-array,.tracy-light .tracy-dump-object{color: #C22;user-select: text}.tracy-light .tracy-dump-string{color: #35D;white-space: break-spaces}.tracy-light div.tracy-dump-string{position: relative;padding-left: 3.5ex}.tracy-light .tracy-dump-lq{margin-left: calc(-1ex - 1px)}.tracy-light div.tracy-dump-string:before{content:'';position: absolute;left: calc(3ex - 1px);top: 1.5em;bottom: 0;border-left: 1px solid rgba(0,0,0,.1)}.tracy-light .tracy-dump-virtual span,.tracy-light .tracy-dump-dynamic span,.tracy-light .tracy-dump-string span{color: rgba(0,0,0,0.5)}.tracy-light .tracy-dump-virtual i,.tracy-light .tracy-dump-dynamic i,.tracy-light .tracy-dump-string i{font-size: 80%;font-style: normal;color: rgba(0,0,0,0.5);user-select: none}.tracy-light .tracy-dump-number{color: #090}.tracy-light .tracy-dump-null,.tracy-light .tracy-dump-bool{color: #850}.tracy-light .tracy-dump-virtual{font-style: italic}.tracy-light .tracy-dump-public::after{content:' pub'}.tracy-light .tracy-dump-protected::after{content:' pro'}.tracy-light .tracy-dump-private::after{content:' pri'}.tracy-light .tracy-dump-public::after,.tracy-light .tracy-dump-protected::after,.tracy-light .tracy-dump-private::after,.tracy-light .tracy-dump-hash{font-size: 85%;color: rgba(0,0,0,0.35)}.tracy-light .tracy-dump-indent{display: none}.tracy-light .tracy-dump-highlight{background: #C22;color: white;border-radius: 2px;padding: 0 2px;margin: 0 -2px}span[data-tracy-href]{border-bottom: 1px dotted rgba(0,0,0,.2)}.tracy-light .tracy-dump-flash{animation: tracy-dump-flash .2s ease}@keyframes tracy-dump-flash{0%{background: #c0c0c033}}</style>
+</head>
+
+
+<body>
+<tracy-div id="tracy-bs" itemscope>
+	<a id="tracy-bs-toggle" href="#" class="tracy-toggle">&#xfeff;</a>
+
+	<div class="tracy-bs-main">
+
+
+
+
+<section class="tracy-section tracy-section--error">
+	<p>Fatal Error</p>
+
+	<h1>
+		<span>Uncaught Exception: Template file not found: /home/luciano/Documents/S5/mr_ROJO/binome/Projet_Binomes_ETU003881-ETU004302/app/config/../views/welcome.twig. in <a href="editor://open/?file=%2Fhome%2Fluciano%2FDocuments%2FS5%2Fmr_ROJO%2Fbinome%2FProjet_Binomes_ETU003881-ETU004302%2Fvendor%2Fflightphp%2Fcore%2Fflight%2Ftemplate%2FView.php&amp;line=123&amp;search=&amp;replace=" class="tracy-editor">/home/luciano/Documents/S5/mr_ROJO/binome/Projet_Binomes_ETU003881-ETU004302/vendor/flightphp/core/flight/template/View.php:123</a>
+Stack trace:
+#0 <a href="editor://open/?file=%2Fhome%2Fluciano%2FDocuments%2FS5%2Fmr_ROJO%2Fbinome%2FProjet_Binomes_ETU003881-ETU004302%2Fvendor%2Fflightphp%2Fcore%2Fflight%2Ftemplate%2FView.php&amp;line=1&amp;search=&amp;replace=" class="tracy-editor">/home/luciano/Documents/S5/mr_ROJO/binome/Projet_Binomes_ETU003881-ETU004302/vendor/flightphp/core/flight/template/View.php</a>(155): <a href="editor://open/?file=%2Fhome%2Fluciano%2FDocuments%2FS5%2Fmr_ROJO%2Fbinome%2FProjet_Binomes_ETU003881-ETU004302%2Fvendor%2Fflightphp%2Fcore%2Fflight%2Ftemplate%2FView.php&amp;line=15&amp;search=&amp;replace=" class="tracy-editor">flight\template\View</a>->render(<i>'...'</i>, Array)
+#1 <a href="editor://open/?file=%2Fhome%2Fluciano%2FDocuments%2FS5%2Fmr_ROJO%2Fbinome%2FProjet_Binomes_ETU003881-ETU004302%2Fapp%2Fconfig%2Fservices.php&amp;line=1&amp;search=&amp;replace=" class="tracy-editor">/home/luciano/Documents/S5/mr_ROJO/binome/Projet_Binomes_ETU003881-ETU004302/app/config/services.php</a>(128): <a href="editor://open/?file=%2Fhome%2Fluciano%2FDocuments%2FS5%2Fmr_ROJO%2Fbinome%2FProjet_Binomes_ETU003881-ETU004302%2Fvendor%2Fflightphp%2Fcore%2Fflight%2Ftemplate%2FView.php&amp;line=15&amp;search=&amp;replace=" class="tracy-editor">flight\template\View</a>->fetch(<i>'...'</i>, Array)
+#2 <a href="editor://open/?file=%2Fhome%2Fluciano%2FDocuments%2FS5%2Fmr_ROJO%2Fbinome%2FProjet_Binomes_ETU003881-ETU004302%2Fvendor%2Fflightphp%2Fcore%2Fflight%2Fcore%2FFilteredCallable.php&amp;line=1&amp;search=&amp;replace=" class="tracy-editor">/home/luciano/Documents/S5/mr_ROJO/binome/Projet_Binomes_ETU003881-ETU004302/vendor/flightphp/core/flight/core/FilteredCallable.php</a>(52): {closure}(<i>'...'</i>, Array)
+#3 <a href="editor://open/?file=%2Fhome%2Fluciano%2FDocuments%2FS5%2Fmr_ROJO%2Fbinome%2FProjet_Binomes_ETU003881-ETU004302%2Fvendor%2Fflightphp%2Fcore%2Fflight%2Fcore%2FDispatcher.php&amp;line=1&amp;search=&amp;replace=" class="tracy-editor">/home/luciano/Documents/S5/mr_ROJO/binome/Projet_Binomes_ETU003881-ETU004302/vendor/flightphp/core/flight/core/Dispatcher.php</a>(105): <a href="editor://open/?file=%2Fhome%2Fluciano%2FDocuments%2FS5%2Fmr_ROJO%2Fbinome%2FProjet_Binomes_ETU003881-ETU004302%2Fvendor%2Fflightphp%2Fcore%2Fflight%2Fcore%2FFilteredCallable.php&amp;line=15&amp;search=&amp;replace=" class="tracy-editor">flight\core\FilteredCallable</a>->__invoke(<i>'...'</i>, Array)
+#4 <a href="editor://open/?file=%2Fhome%2Fluciano%2FDocuments%2FS5%2Fmr_ROJO%2Fbinome%2FProjet_Binomes_ETU003881-ETU004302%2Fvendor%2Fflightphp%2Fcore%2Fflight%2FEngine.php&amp;line=1&amp;search=&amp;replace=" class="tracy-editor">/home/luciano/Documents/S5/mr_ROJO/binome/Projet_Binomes_ETU003881-ETU004302/vendor/flightphp/core/flight/Engine.php</a>(149): <a href="editor://open/?file=%2Fhome%2Fluciano%2FDocuments%2FS5%2Fmr_ROJO%2Fbinome%2FProjet_Binomes_ETU003881-ETU004302%2Fvendor%2Fflightphp%2Fcore%2Fflight%2Fcore%2FDispatcher.php&amp;line=27&amp;search=&amp;replace=" class="tracy-editor">flight\core\Dispatcher</a>->run(<i>'...'</i>, Array)
+#5 <a href="editor://open/?file=%2Fhome%2Fluciano%2FDocuments%2FS5%2Fmr_ROJO%2Fbinome%2FProjet_Binomes_ETU003881-ETU004302%2Fapp%2FController%2FHomeController.php&amp;line=1&amp;search=&amp;replace=" class="tracy-editor">/home/luciano/Documents/S5/mr_ROJO/binome/Projet_Binomes_ETU003881-ETU004302/app/Controller/HomeController.php</a>(34): <a href="editor://open/?file=%2Fhome%2Fluciano%2FDocuments%2FS5%2Fmr_ROJO%2Fbinome%2FProjet_Binomes_ETU003881-ETU004302%2Fvendor%2Fflightphp%2Fcore%2Fflight%2FEngine.php&amp;line=78&amp;search=&amp;replace=" class="tracy-editor">flight\Engine</a>->__call(<i>'...'</i>, Array)
+#6 <a href="editor://open/?file=%2Fhome%2Fluciano%2FDocuments%2FS5%2Fmr_ROJO%2Fbinome%2FProjet_Binomes_ETU003881-ETU004302%2Fvendor%2Fflightphp%2Fcore%2Fflight%2Fcore%2FDispatcher.php&amp;line=1&amp;search=&amp;replace=" class="tracy-editor">/home/luciano/Documents/S5/mr_ROJO/binome/Projet_Binomes_ETU003881-ETU004302/vendor/flightphp/core/flight/core/Dispatcher.php</a>(344): <a href="editor://open/?file=%2Fhome%2Fluciano%2FDocuments%2FS5%2Fmr_ROJO%2Fbinome%2FProjet_Binomes_ETU003881-ETU004302%2Fapp%2FController%2FHomeController.php&amp;line=15&amp;search=&amp;replace=" class="tracy-editor">App\Controller\HomeController</a>->index()
+#7 <a href="editor://open/?file=%2Fhome%2Fluciano%2FDocuments%2FS5%2Fmr_ROJO%2Fbinome%2FProjet_Binomes_ETU003881-ETU004302%2Fvendor%2Fflightphp%2Fcore%2Fflight%2FEngine.php&amp;line=1&amp;search=&amp;replace=" class="tracy-editor">/home/luciano/Documents/S5/mr_ROJO/binome/Projet_Binomes_ETU003881-ETU004302/vendor/flightphp/core/flight/Engine.php</a>(659): <a href="editor://open/?file=%2Fhome%2Fluciano%2FDocuments%2FS5%2Fmr_ROJO%2Fbinome%2FProjet_Binomes_ETU003881-ETU004302%2Fvendor%2Fflightphp%2Fcore%2Fflight%2Fcore%2FDispatcher.php&amp;line=27&amp;search=&amp;replace=" class="tracy-editor">flight\core\Dispatcher</a>->execute(Array, Array)
+#8 <a href="editor://open/?file=%2Fhome%2Fluciano%2FDocuments%2FS5%2Fmr_ROJO%2Fbinome%2FProjet_Binomes_ETU003881-ETU004302%2Fvendor%2Fflightphp%2Fcore%2Fflight%2Fcore%2FFilteredCallable.php&amp;line=1&amp;search=&amp;replace=" class="tracy-editor">/home/luciano/Documents/S5/mr_ROJO/binome/Projet_Binomes_ETU003881-ETU004302/vendor/flightphp/core/flight/core/FilteredCallable.php</a>(52): <a href="editor://open/?file=%2Fhome%2Fluciano%2FDocuments%2FS5%2Fmr_ROJO%2Fbinome%2FProjet_Binomes_ETU003881-ETU004302%2Fvendor%2Fflightphp%2Fcore%2Fflight%2FEngine.php&amp;line=78&amp;search=&amp;replace=" class="tracy-editor">flight\Engine</a>->_start()
+#9 <a href="editor://open/?file=%2Fhome%2Fluciano%2FDocuments%2FS5%2Fmr_ROJO%2Fbinome%2FProjet_Binomes_ETU003881-ETU004302%2Fvendor%2Fflightphp%2Fcore%2Fflight%2Fcore%2FDispatcher.php&amp;line=1&amp;search=&amp;replace=" class="tracy-editor">/home/luciano/Documents/S5/mr_ROJO/binome/Projet_Binomes_ETU003881-ETU004302/vendor/flightphp/core/flight/core/Dispatcher.php</a>(105): <a href="editor://open/?file=%2Fhome%2Fluciano%2FDocuments%2FS5%2Fmr_ROJO%2Fbinome%2FProjet_Binomes_ETU003881-ETU004302%2Fvendor%2Fflightphp%2Fcore%2Fflight%2Fcore%2FFilteredCallable.php&amp;line=15&amp;search=&amp;replace=" class="tracy-editor">flight\core\FilteredCallable</a>->__invoke()
+#10 /home/l <span>…</span> }
+  thrown</span>
+	</h1>
+
+</section>
+
+
+
+
+<section class="tracy-section">
+	<h2 class="tracy-section-label">
+		<a href="#" data-tracy-ref="^+" class="tracy-toggle">Source file</a>
+	</h2>
+
+	<div class="tracy-section-panel">
+		<p><b>File:</b> <a href="editor://open/?file=%2Fhome%2Fluciano%2FDocuments%2FS5%2Fmr_ROJO%2Fbinome%2FProjet_Binomes_ETU003881-ETU004302%2Fvendor%2Fflightphp%2Fcore%2Fflight%2Ftemplate%2FView.php&amp;line=123&amp;search=&amp;replace=" title="/home/luciano/Documents/S5/mr_ROJO/binome/Projet_Binomes_ETU003881-ETU004302/vendor/flightphp/core/flight/template/View.php:123" class="tracy-editor">.../Projet_Binomes_ETU003881-ETU004302/vendor/flightphp/core/flight/template/<b>View.php</b>:123</a></p>
+		<pre title="Ctrl-Click to open in editor" data-tracy-href="editor://open/?file=%2Fhome%2Fluciano%2FDocuments%2FS5%2Fmr_ROJO%2Fbinome%2FProjet_Binomes_ETU003881-ETU004302%2Fvendor%2Fflightphp%2Fcore%2Fflight%2Ftemplate%2FView.php&amp;line=123&amp;search=&amp;replace=" class='tracy-code'><div><code><span class='tracy-code-comment'><span class='tracy-line'>113:</span>         * @param ?array&lt;string, mixed&gt; $templateData Template data
+<span class='tracy-line'>114:</span>         *
+<span class='tracy-line'>115:</span>         * @throws \Exception If template not found
+<span class='tracy-line'>116:</span>         */
+<span class='tracy-line'>117:</span>        </span><span class='tracy-code-keyword'>public function </span>render<span class='tracy-code-keyword'>(</span>string <span class='tracy-code-var'>$file</span><span class='tracy-code-keyword'>, ?array </span><span class='tracy-code-var'>$templateData </span><span class='tracy-code-keyword'>= </span>null<span class='tracy-code-keyword'>): </span>void
+<span class='tracy-line'>118:</span>        <span class='tracy-code-keyword'>{
+<span class='tracy-line'>119:</span>            </span><span class='tracy-code-var'>$this</span><span class='tracy-code-keyword'>-&gt;</span>template <span class='tracy-code-keyword'>= </span><span class='tracy-code-var'>$this</span><span class='tracy-code-keyword'>-&gt;</span>getTemplate<span class='tracy-code-keyword'>(</span><span class='tracy-code-var'>$file</span><span class='tracy-code-keyword'>);
+<span class='tracy-line'>120:</span>    
+<span class='tracy-line'>121:</span>            if (!</span>\file_exists<span class='tracy-code-keyword'>(</span><span class='tracy-code-var'>$this</span><span class='tracy-code-keyword'>-&gt;</span>template<span class='tracy-code-keyword'>)) {
+<span class='tracy-line'>122:</span>                </span><span class='tracy-code-var'>$normalized_path </span><span class='tracy-code-keyword'>= </span>self<span class='tracy-code-keyword'>::</span>normalizePath<span class='tracy-code-keyword'>(</span><span class='tracy-code-var'>$this</span><span class='tracy-code-keyword'>-&gt;</span>template<span class='tracy-code-keyword'>);
+</span><span class='tracy-line-highlight'>123:                throw new \Exception("Template file not found: {$normalized_path}.");</span>
+<span class='tracy-code-keyword'><span class='tracy-line'>124:</span>            }
+<span class='tracy-line'>125:</span>    
+<span class='tracy-line'>126:</span>            if (!</span><span class='tracy-code-var'>$this</span><span class='tracy-code-keyword'>-&gt;</span>isInsidePath<span class='tracy-code-keyword'>(</span><span class='tracy-code-var'>$this</span><span class='tracy-code-keyword'>-&gt;</span>template<span class='tracy-code-keyword'>)) {
+<span class='tracy-line'>127:</span>                throw new </span>\Exception<span class='tracy-code-keyword'>(</span><span class='tracy-dump-string'>'Template file is outside the views path.'</span><span class='tracy-code-keyword'>);
+</span></code></div></pre>
+	</div>
+</section>
+
+
+
+<section class="tracy-section">
+	<h2 class="tracy-section-label">
+		<a href="#" data-tracy-ref="^+" class="tracy-toggle tracy-collapsed">Exception</a>
+	</h2>
+
+	<div class="tracy-section-panel tracy-collapsed">
+		<pre class="tracy-dump tracy-light" data-tracy-dump='{"ref":110}'></pre>
+
+	</div>
+</section>
+
+
+
+
+
+
+<section class="tracy-section">
+	<h2 class="tracy-section-label">
+		<a href="#" data-tracy-ref="^+" class="tracy-toggle tracy-collapsed">Environment</a>
+	</h2>
+
+	<div class="tracy-section-panel tracy-collapsed">
+		<div class="tracy-tabs">
+			<ul class="tracy-tab-bar">
+				<li class="tracy-tab-label tracy-active"><a href="#">$_SERVER</a></li>
+				<li class="tracy-tab-label"><a href="#">Configuration</a></li>
+				<li class="tracy-tab-label"><a href="#">Output buffers</a></li>
+			</ul>
+
+			<div>
+				<div class="tracy-tab-panel tracy-pane tracy-active">
+					<table class="tracy-sortable">
+						<tr>
+							<th>SHELL</th>
+							<td><pre class="tracy-dump tracy-light"><span class="tracy-dump-string" title="9 characters"><span>'</span>/bin/bash<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>SESSION_MANAGER</th>
+							<td><pre class="tracy-dump tracy-light"
+><span class="tracy-dump-string" title="139 characters"><span>'</span>local/luciano-ASUS-TUF-Gaming-F15-FX506LI-FX506LI:@/tmp/.ICE-unix/3070,unix/luciano-ASUS-TUF-Gaming-F15-FX506LI-FX506LI:/tmp/.ICE-unix/3070<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>QT_ACCESSIBILITY</th>
+							<td><pre class="tracy-dump tracy-light"><span class="tracy-dump-string"><span>'</span>1<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>COLORTERM</th>
+							<td><pre class="tracy-dump tracy-light"><span class="tracy-dump-string" title="9 characters"><span>'</span>truecolor<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>XDG_CONFIG_DIRS</th>
+							<td><pre class="tracy-dump tracy-light"
+><span class="tracy-dump-string" title="28 characters"><span>'</span>/etc/xdg/xdg-ubuntu:/etc/xdg<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>NVM_INC</th>
+							<td><pre class="tracy-dump tracy-light"
+><span class="tracy-dump-string" title="54 characters"><span>'</span>/home/luciano/.nvm/versions/node/v22.23.3/include/node<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>XDG_MENU_PREFIX</th>
+							<td><pre class="tracy-dump tracy-light"><span class="tracy-dump-string" title="6 characters"><span>'</span>gnome-<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>TERM_PROGRAM_VERSION</th>
+							<td><pre class="tracy-dump tracy-light"><span class="tracy-dump-string" title="7 characters"><span>'</span>1.149.0<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>GNOME_DESKTOP_SESSION_ID</th>
+							<td><pre class="tracy-dump tracy-light"
+><span class="tracy-dump-string" title="18 characters"><span>'</span>this-is-deprecated<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>COPILOT_DEBUG_NONCE</th>
+							<td><pre class="tracy-dump tracy-light"
+><span class="tracy-dump-string" title="32 characters"><span>'</span>089ef5475ceac3b69080a90bf12eb00c<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>FONTCONFIG_PATH</th>
+							<td><pre class="tracy-dump tracy-light"><span class="tracy-dump-string" title="10 characters"><span>'</span>/etc/fonts<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>JAVA_HOME</th>
+							<td><pre class="tracy-dump tracy-light"
+><span class="tracy-dump-string" title="34 characters"><span>'</span>/usr/lib/jvm/java-17-openjdk-amd64<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>GNOME_SHELL_SESSION_MODE</th>
+							<td><pre class="tracy-dump tracy-light"><span class="tracy-dump-string" title="6 characters"><span>'</span>ubuntu<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>SSH_AUTH_SOCK</th>
+							<td><pre class="tracy-dump tracy-light"
+><span class="tracy-dump-string" title="26 characters"><span>'</span>/run/user/1000/keyring/ssh<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>AGENT</th>
+							<td><pre class="tracy-dump tracy-light"><span class="tracy-dump-string"><span>'</span>1<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>MEMORY_PRESSURE_WRITE</th>
+							<td><pre class="tracy-dump tracy-light"
+><span class="tracy-dump-string" title="28 characters"><span>'</span>c29tZSAyMDAwMDAgMjAwMDAwMAA=<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>XMODIFIERS</th>
+							<td><pre class="tracy-dump tracy-light"><span class="tracy-dump-string" title="8 characters"><span>'</span>@im=ibus<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>DESKTOP_SESSION</th>
+							<td><pre class="tracy-dump tracy-light"><span class="tracy-dump-string" title="6 characters"><span>'</span>ubuntu<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>GTK_MODULES</th>
+							<td><pre class="tracy-dump tracy-light"
+><span class="tracy-dump-string" title="15 characters"><span>'</span>gail:atk-bridge<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>PWD</th>
+							<td><pre class="tracy-dump tracy-light" data-tracy-dump='{"text":"***** (string)"}'></pre>
+</td>
+						</tr>
+						<tr>
+							<th>XDG_SESSION_DESKTOP</th>
+							<td><pre class="tracy-dump tracy-light"><span class="tracy-dump-string" title="6 characters"><span>'</span>ubuntu<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>LOGNAME</th>
+							<td><pre class="tracy-dump tracy-light"><span class="tracy-dump-string" title="7 characters"><span>'</span>luciano<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>XDG_SESSION_TYPE</th>
+							<td><pre class="tracy-dump tracy-light"><span class="tracy-dump-string" title="7 characters"><span>'</span>wayland<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>SYSTEMD_EXEC_PID</th>
+							<td><pre class="tracy-dump tracy-light"><span class="tracy-dump-string" title="4 characters"><span>'</span>3114<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>XAUTHORITY</th>
+							<td><pre class="tracy-dump tracy-light"
+><span class="tracy-dump-string" title="42 characters"><span>'</span>/run/user/1000/.mutter-Xwaylandauth.TWZ6Z3<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>VSCODE_GIT_ASKPASS_NODE</th>
+							<td><pre class="tracy-dump tracy-light"
+><span class="tracy-dump-string" title="34 characters"><span>'</span>/snap/code/283/usr/share/code/code<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>IM_CONFIG_CHECK_ENV</th>
+							<td><pre class="tracy-dump tracy-light"><span class="tracy-dump-string"><span>'</span>1<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>GJS_DEBUG_TOPICS</th>
+							<td><pre class="tracy-dump tracy-light"
+><span class="tracy-dump-string" title="15 characters"><span>'</span>JS ERROR;JS LOG<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>OPENCODE_PID</th>
+							<td><pre class="tracy-dump tracy-light"><span class="tracy-dump-string" title="5 characters"><span>'</span>26296<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>HOME</th>
+							<td><pre class="tracy-dump tracy-light"
+><span class="tracy-dump-string" title="13 characters"><span>'</span>/home/luciano<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>USERNAME</th>
+							<td><pre class="tracy-dump tracy-light"><span class="tracy-dump-string" title="7 characters"><span>'</span>luciano<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>OPENCODE</th>
+							<td><pre class="tracy-dump tracy-light"><span class="tracy-dump-string"><span>'</span>1<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>IM_CONFIG_PHASE</th>
+							<td><pre class="tracy-dump tracy-light"><span class="tracy-dump-string"><span>'</span>1<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>LANG</th>
+							<td><pre class="tracy-dump tracy-light"><span class="tracy-dump-string" title="11 characters"><span>'</span>fr_FR.UTF-8<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>LS_COLORS</th>
+							<td><pre class="tracy-dump tracy-light" data-tracy-dump='{"string":"rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=00:tw=30;42:ow=34;42:st=37;44:e <span>…</span> old=00;90:","length":1806}'></pre>
+</td>
+						</tr>
+						<tr>
+							<th>XDG_CURRENT_DESKTOP</th>
+							<td><pre class="tracy-dump tracy-light"
+><span class="tracy-dump-string" title="12 characters"><span>'</span>ubuntu:GNOME<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>MEMORY_PRESSURE_WATCH</th>
+							<td><pre class="tracy-dump tracy-light"
+><span class="tracy-dump-string" title="121 characters"><span>'</span>/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/session.slice/org.gnome.Shell@wayland.service/memory.pressure<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>WAYLAND_DISPLAY</th>
+							<td><pre class="tracy-dump tracy-light"><span class="tracy-dump-string" title="9 characters"><span>'</span>wayland-0<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>GIT_ASKPASS</th>
+							<td><pre class="tracy-dump tracy-light"
+><span class="tracy-dump-string" title="74 characters"><span>'</span>/snap/code/283/usr/share/code/resources/app/extensions/git/dist/askpass.sh<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>INVOCATION_ID</th>
+							<td><pre class="tracy-dump tracy-light"
+><span class="tracy-dump-string" title="32 characters"><span>'</span>5f781ca8ac4442c2b9ea151c2bc80395<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>MANAGERPID</th>
+							<td><pre class="tracy-dump tracy-light"><span class="tracy-dump-string" title="4 characters"><span>'</span>2837<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>CHROME_DESKTOP</th>
+							<td><pre class="tracy-dump tracy-light"
+><span class="tracy-dump-string" title="17 characters"><span>'</span>code_code.desktop<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>EGL_PLATFORM</th>
+							<td><pre class="tracy-dump tracy-light"><span class="tracy-dump-string" title="7 characters"><span>'</span>wayland<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>GJS_DEBUG_OUTPUT</th>
+							<td><pre class="tracy-dump tracy-light"><span class="tracy-dump-string" title="6 characters"><span>'</span>stderr<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>NVM_DIR</th>
+							<td><pre class="tracy-dump tracy-light"
+><span class="tracy-dump-string" title="18 characters"><span>'</span>/home/luciano/.nvm<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>VSCODE_GIT_ASKPASS_EXTRA_ARGS</th>
+							<td><pre class="tracy-dump tracy-light"><span class="tracy-dump-string"><span>'</span><span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>GNOME_SETUP_DISPLAY</th>
+							<td><pre class="tracy-dump tracy-light"><span class="tracy-dump-string" title="2 characters"><span>'</span>:1<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>VSCODE_PYTHON_AUTOACTIVATE_GUARD</th>
+							<td><pre class="tracy-dump tracy-light"><span class="tracy-dump-string"><span>'</span>1<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>LESSCLOSE</th>
+							<td><pre class="tracy-dump tracy-light"
+><span class="tracy-dump-string" title="23 characters"><span>'</span>/usr/bin/lesspipe %s %s<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>XDG_SESSION_CLASS</th>
+							<td><pre class="tracy-dump tracy-light"><span class="tracy-dump-string" title="4 characters"><span>'</span>user<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>ANDROID_HOME</th>
+							<td><pre class="tracy-dump tracy-light"
+><span class="tracy-dump-string" title="25 characters"><span>'</span>/home/luciano/Android/Sdk<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>TERM</th>
+							<td><pre class="tracy-dump tracy-light"
+><span class="tracy-dump-string" title="14 characters"><span>'</span>xterm-256color<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>LESSOPEN</th>
+							<td><pre class="tracy-dump tracy-light"
+><span class="tracy-dump-string" title="22 characters"><span>'</span>| /usr/bin/lesspipe %s<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>USER</th>
+							<td><pre class="tracy-dump tracy-light"><span class="tracy-dump-string" title="7 characters"><span>'</span>luciano<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>VSCODE_GIT_IPC_HANDLE</th>
+							<td><pre class="tracy-dump tracy-light"
+><span class="tracy-dump-string" title="41 characters"><span>'</span>/run/user/1000/vscode-git-ac54a25907.sock<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>CLUTTER_DISABLE_MIPMAPPED_TEXT</th>
+							<td><pre class="tracy-dump tracy-light"><span class="tracy-dump-string"><span>'</span>1<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>DISPLAY</th>
+							<td><pre class="tracy-dump tracy-light"><span class="tracy-dump-string" title="2 characters"><span>'</span>:0<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>SHLVL</th>
+							<td><pre class="tracy-dump tracy-light"><span class="tracy-dump-string"><span>'</span>2<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>NVM_CD_FLAGS</th>
+							<td><pre class="tracy-dump tracy-light"><span class="tracy-dump-string"><span>'</span><span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>GSM_SKIP_SSH_AGENT_WORKAROUND</th>
+							<td><pre class="tracy-dump tracy-light"><span class="tracy-dump-string" title="4 characters"><span>'</span>true<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>QT_IM_MODULE</th>
+							<td><pre class="tracy-dump tracy-light"><span class="tracy-dump-string" title="4 characters"><span>'</span>ibus<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>npm_config_user_agent</th>
+							<td><pre class="tracy-dump tracy-light"
+><span class="tracy-dump-string" title="53 characters"><span>'</span>npm/undefined node/v26.3.0 linux x64 workspaces/false<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>FC_FONTATIONS</th>
+							<td><pre class="tracy-dump tracy-light"><span class="tracy-dump-string"><span>'</span>1<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>XDG_RUNTIME_DIR</th>
+							<td><pre class="tracy-dump tracy-light"
+><span class="tracy-dump-string" title="14 characters"><span>'</span>/run/user/1000<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>DEBUGINFOD_URLS</th>
+							<td><pre class="tracy-dump tracy-light"
+><span class="tracy-dump-string" title="30 characters"><span>'</span>https://debuginfod.ubuntu.com <span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>FONTCONFIG_FILE</th>
+							<td><pre class="tracy-dump tracy-light"
+><span class="tracy-dump-string" title="21 characters"><span>'</span>/etc/fonts/fonts.conf<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>VSCODE_GIT_ASKPASS_MAIN</th>
+							<td><pre class="tracy-dump tracy-light"
+><span class="tracy-dump-string" title="79 characters"><span>'</span>/snap/code/283/usr/share/code/resources/app/extensions/git/dist/askpass-main.js<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>JOURNAL_STREAM</th>
+							<td><pre class="tracy-dump tracy-light"><span class="tracy-dump-string" title="8 characters"><span>'</span>10:22980<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>XDG_DATA_DIRS</th>
+							<td><pre class="tracy-dump tracy-light"
+><span class="tracy-dump-string" title="87 characters"><span>'</span>/usr/share/ubuntu:/usr/share/gnome:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>PATH</th>
+							<td><pre class="tracy-dump tracy-light" data-tracy-dump='{"string":"/home/luciano/Android/Sdk/cmdline-tools/latest/bin:/home/luciano/Android/Sdk/platform-tools:/usr/lib/jvm/java-17-openjdk-amd64/bin:/home/luciano/.loca <span>…</span> pilot-shim","length":592}'></pre>
+</td>
+						</tr>
+						<tr>
+							<th>GDMSESSION</th>
+							<td><pre class="tracy-dump tracy-light"><span class="tracy-dump-string" title="6 characters"><span>'</span>ubuntu<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>DBUS_SESSION_BUS_ADDRESS</th>
+							<td><pre class="tracy-dump tracy-light"
+><span class="tracy-dump-string" title="28 characters"><span>'</span>unix:path=/run/user/1000/bus<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>NVM_BIN</th>
+							<td><pre class="tracy-dump tracy-light"
+><span class="tracy-dump-string" title="45 characters"><span>'</span>/home/luciano/.nvm/versions/node/v22.23.3/bin<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>GIO_LAUNCHED_DESKTOP_FILE_PID</th>
+							<td><pre class="tracy-dump tracy-light"><span class="tracy-dump-string" title="4 characters"><span>'</span>5164<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>GIO_LAUNCHED_DESKTOP_FILE</th>
+							<td><pre class="tracy-dump tracy-light"
+><span class="tracy-dump-string" title="53 characters"><span>'</span>/var/lib/snapd/desktop/applications/code_code.desktop<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>OLDPWD</th>
+							<td><pre class="tracy-dump tracy-light"
+><span class="tracy-dump-string" title="76 characters"><span>'</span>/home/luciano/Documents/S5/mr_ROJO/binome/Projet_Binomes_ETU003881-ETU004302<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>TERM_PROGRAM</th>
+							<td><pre class="tracy-dump tracy-light"><span class="tracy-dump-string" title="6 characters"><span>'</span>vscode<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>_</th>
+							<td><pre class="tracy-dump tracy-light"
+><span class="tracy-dump-string" title="12 characters"><span>'</span>/usr/bin/php<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>PHP_SELF</th>
+							<td><pre class="tracy-dump tracy-light"
+><span class="tracy-dump-string" title="19 characters"><span>'</span>Standard input code<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>SCRIPT_NAME</th>
+							<td><pre class="tracy-dump tracy-light"><span class="tracy-dump-string" title="10 characters"><span>'</span>/index.php<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>SCRIPT_FILENAME</th>
+							<td><pre class="tracy-dump tracy-light"><span class="tracy-dump-string"><span>'</span><span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>PATH_TRANSLATED</th>
+							<td><pre class="tracy-dump tracy-light"><span class="tracy-dump-string"><span>'</span><span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>DOCUMENT_ROOT</th>
+							<td><pre class="tracy-dump tracy-light"><span class="tracy-dump-string"><span>'</span><span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>REQUEST_TIME_FLOAT</th>
+							<td><pre class="tracy-dump tracy-light"><span class="tracy-dump-number">1796715761.519183</span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>REQUEST_TIME</th>
+							<td><pre class="tracy-dump tracy-light"><span class="tracy-dump-number">1796715761</span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>argv</th>
+							<td><pre class="tracy-dump tracy-light" data-tracy-dump='[[0,"Standard input code"]]'></pre>
+</td>
+						</tr>
+						<tr>
+							<th>argc</th>
+							<td><pre class="tracy-dump tracy-light"><span class="tracy-dump-number">1</span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>REQUEST_METHOD</th>
+							<td><pre class="tracy-dump tracy-light"><span class="tracy-dump-string" title="3 characters"><span>'</span>GET<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>REQUEST_URI</th>
+							<td><pre class="tracy-dump tracy-light"><span class="tracy-dump-string"><span>'</span>/<span>'</span></span></pre>
+</td>
+						</tr>
+						<tr>
+							<th>HTTP_HOST</th>
+							<td><pre class="tracy-dump tracy-light"
+><span class="tracy-dump-string" title="14 characters"><span>'</span>127.0.0.1:8012<span>'</span></span></pre>
+</td>
+						</tr>
+					</table>
+				</div>
+
+
+
+				<div class="tracy-tab-panel">
+<pre class="tracy-dump tracy-light">phpinfo()
+
+
+ _______________________________________________________________________
+
+
+Configuration
+
+calendar
+
+Calendar support =&gt; enabled
+
+Core
+
+PHP Version =&gt; 8.3.6
+
+Directive =&gt; Local Value =&gt; Master Value
+allow_url_fopen =&gt; On =&gt; On
+allow_url_include =&gt; Off =&gt; Off
+arg_separator.input =&gt; &amp; =&gt; &amp;
+arg_separator.output =&gt; &amp; =&gt; &amp;
+auto_append_file =&gt; no value =&gt; no value
+auto_globals_jit =&gt; On =&gt; On
+auto_prepend_file =&gt; no value =&gt; no value
+browscap =&gt; no value =&gt; no value
+default_charset =&gt; UTF-8 =&gt; UTF-8
+default_mimetype =&gt; text/html =&gt; text/html
+disable_classes =&gt; no value =&gt; no value
+disable_functions =&gt; no value =&gt; no value
+display_errors =&gt; Off =&gt; Off
+display_startup_errors =&gt; Off =&gt; Off
+doc_root =&gt; no value =&gt; no value
+docref_ext =&gt; no value =&gt; no value
+docref_root =&gt; no value =&gt; no value
+enable_dl =&gt; Off =&gt; Off
+enable_post_data_reading =&gt; On =&gt; On
+error_append_string =&gt; no value =&gt; no value
+error_log =&gt; no value =&gt; no value
+error_log_mode =&gt; 0644 =&gt; 0644
+error_prepend_string =&gt; no value =&gt; no value
+error_reporting =&gt; 32767 =&gt; 22527
+expose_php =&gt; On =&gt; On
+extension_dir =&gt; /usr/lib/php/20230831 =&gt; /usr/lib/php/20230831
+fiber.stack_size =&gt; no value =&gt; no value
+file_uploads =&gt; On =&gt; On
+hard_timeout =&gt; 2 =&gt; 2
+highlight.comment =&gt; &lt;font style=&quot;color: #FF8000&quot;&gt;#FF8000&lt;/font&gt; =&gt; &lt;font style=&quot;color: #FF8000&quot;&gt;#FF8000&lt;/font&gt;
+highlight.default =&gt; &lt;font style=&quot;color: #0000BB&quot;&gt;#0000BB&lt;/font&gt; =&gt; &lt;font style=&quot;color: #0000BB&quot;&gt;#0000BB&lt;/font&gt;
+highlight.html =&gt; &lt;font style=&quot;color: #000000&quot;&gt;#000000&lt;/font&gt; =&gt; &lt;font style=&quot;color: #000000&quot;&gt;#000000&lt;/font&gt;
+highlight.keyword =&gt; &lt;font style=&quot;color: #007700&quot;&gt;#007700&lt;/font&gt; =&gt; &lt;font style=&quot;color: #007700&quot;&gt;#007700&lt;/font&gt;
+highlight.string =&gt; &lt;font style=&quot;color: #DD0000&quot;&gt;#DD0000&lt;/font&gt; =&gt; &lt;font style=&quot;color: #DD0000&quot;&gt;#DD0000&lt;/font&gt;
+html_errors =&gt; Off =&gt; Off
+ignore_repeated_errors =&gt; Off =&gt; Off
+ignore_repeated_source =&gt; Off =&gt; Off
+ignore_user_abort =&gt; Off =&gt; Off
+implicit_flush =&gt; On =&gt; On
+include_path =&gt; .:/usr/share/php =&gt; .:/usr/share/php
+input_encoding =&gt; no value =&gt; no value
+internal_encoding =&gt; no value =&gt; no value
+log_errors =&gt; Off =&gt; On
+mail.add_x_header =&gt; Off =&gt; Off
+mail.force_extra_parameters =&gt; no value =&gt; no value
+mail.log =&gt; no value =&gt; no value
+mail.mixed_lf_and_crlf =&gt; Off =&gt; Off
+max_execution_time =&gt; 0 =&gt; 0
+max_file_uploads =&gt; 20 =&gt; 20
+max_input_nesting_level =&gt; 64 =&gt; 64
+max_input_time =&gt; -1 =&gt; -1
+max_input_vars =&gt; 1000 =&gt; 1000
+max_multipart_body_parts =&gt; -1 =&gt; -1
+memory_hard_limit_percent =&gt; no value =&gt; no value
+memory_limit =&gt; -1 =&gt; -1
+open_basedir =&gt; no value =&gt; no value
+output_buffering =&gt; 0 =&gt; 0
+output_encoding =&gt; no value =&gt; no value
+output_handler =&gt; no value =&gt; no value
+post_max_size =&gt; 8M =&gt; 8M
+precision =&gt; 14 =&gt; 14
+realpath_cache_size =&gt; 4096K =&gt; 4096K
+realpath_cache_ttl =&gt; 120 =&gt; 120
+register_argc_argv =&gt; On =&gt; On
+report_memleaks =&gt; On =&gt; On
+report_zend_debug =&gt; Off =&gt; Off
+request_order =&gt; GP =&gt; GP
+sendmail_from =&gt; no value =&gt; no value
+sendmail_path =&gt; /usr/sbin/sendmail -t -i =&gt; /usr/sbin/sendmail -t -i
+serialize_precision =&gt; -1 =&gt; -1
+short_open_tag =&gt; Off =&gt; Off
+SMTP =&gt; localhost =&gt; localhost
+smtp_port =&gt; 25 =&gt; 25
+sys_temp_dir =&gt; no value =&gt; no value
+syslog.facility =&gt; LOG_USER =&gt; LOG_USER
+syslog.filter =&gt; no-ctrl =&gt; no-ctrl
+syslog.ident =&gt; php =&gt; php
+unserialize_callback_func =&gt; no value =&gt; no value
+upload_max_filesize =&gt; 2M =&gt; 2M
+upload_tmp_dir =&gt; no value =&gt; no value
+user_dir =&gt; no value =&gt; no value
+user_ini.cache_ttl =&gt; 300 =&gt; 300
+user_ini.filename =&gt; .user.ini =&gt; .user.ini
+variables_order =&gt; GPCS =&gt; GPCS
+xmlrpc_error_number =&gt; 0 =&gt; 0
+xmlrpc_errors =&gt; Off =&gt; Off
+zend.assertions =&gt; -1 =&gt; -1
+zend.detect_unicode =&gt; On =&gt; On
+zend.enable_gc =&gt; On =&gt; On
+zend.exception_ignore_args =&gt; Off =&gt; On
+zend.exception_string_param_max_len =&gt; 0 =&gt; 0
+zend.max_allowed_stack_size =&gt; 0 =&gt; 0
+zend.multibyte =&gt; Off =&gt; Off
+zend.reserved_stack_size =&gt; 0 =&gt; 0
+zend.script_encoding =&gt; no value =&gt; no value
+zend.signal_check =&gt; Off =&gt; Off
+
+ctype
+
+ctype functions =&gt; enabled
+
+curl
+
+cURL support =&gt; enabled
+cURL Information =&gt; 8.5.0
+Age =&gt; 10
+Features
+AsynchDNS =&gt; Yes
+CharConv =&gt; No
+Debug =&gt; No
+GSS-Negotiate =&gt; No
+IDN =&gt; Yes
+IPv6 =&gt; Yes
+krb4 =&gt; No
+Largefile =&gt; Yes
+libz =&gt; Yes
+NTLM =&gt; Yes
+NTLMWB =&gt; No
+SPNEGO =&gt; Yes
+SSL =&gt; Yes
+SSPI =&gt; No
+TLS-SRP =&gt; Yes
+HTTP2 =&gt; Yes
+GSSAPI =&gt; Yes
+KERBEROS5 =&gt; Yes
+UNIX_SOCKETS =&gt; Yes
+PSL =&gt; Yes
+HTTPS_PROXY =&gt; Yes
+MULTI_SSL =&gt; No
+BROTLI =&gt; Yes
+ALTSVC =&gt; Yes
+HTTP3 =&gt; No
+UNICODE =&gt; No
+ZSTD =&gt; Yes
+HSTS =&gt; Yes
+GSASL =&gt; No
+Protocols =&gt; dict, file, ftp, ftps, gopher, gophers, http, https, imap, imaps, ldap, ldaps, mqtt, pop3, pop3s, rtmp, rtmpe, rtmps, rtmpt, rtmpte, rtmpts, rtsp, scp, sftp, smb, smbs, smtp, smtps, telnet, tftp
+Host =&gt; x86_64-pc-linux-gnu
+SSL Version =&gt; OpenSSL/3.0.13
+ZLib Version =&gt; 1.3
+libSSH Version =&gt; libssh/0.10.6/openssl/zlib
+
+Directive =&gt; Local Value =&gt; Master Value
+curl.cainfo =&gt; no value =&gt; no value
+
+date
+
+date/time support =&gt; enabled
+timelib version =&gt; 2022.10
+&quot;Olson&quot; Timezone Database Version =&gt; 0.system
+Timezone Database =&gt; internal
+Default timezone =&gt; UTC
+
+Directive =&gt; Local Value =&gt; Master Value
+date.default_latitude =&gt; 31.7667 =&gt; 31.7667
+date.default_longitude =&gt; 35.2333 =&gt; 35.2333
+date.sunrise_zenith =&gt; 90.833333 =&gt; 90.833333
+date.sunset_zenith =&gt; 90.833333 =&gt; 90.833333
+date.timezone =&gt; UTC =&gt; UTC
+
+dom
+
+DOM/XML =&gt; enabled
+DOM/XML API Version =&gt; 20031129
+libxml Version =&gt; 2.9.14
+HTML Support =&gt; enabled
+XPath Support =&gt; enabled
+XPointer Support =&gt; enabled
+Schema Support =&gt; enabled
+RelaxNG Support =&gt; enabled
+
+exif
+
+EXIF Support =&gt; enabled
+Supported EXIF Version =&gt; 0220
+Supported filetypes =&gt; JPEG, TIFF
+Multibyte decoding support using mbstring =&gt; enabled
+Extended EXIF tag formats =&gt; Canon, Casio, Fujifilm, Nikon, Olympus, Samsung, Panasonic, DJI, Sony, Pentax, Minolta, Sigma, Foveon, Kyocera, Ricoh, AGFA, Epson
+
+Directive =&gt; Local Value =&gt; Master Value
+exif.decode_jis_intel =&gt; JIS =&gt; JIS
+exif.decode_jis_motorola =&gt; JIS =&gt; JIS
+exif.decode_unicode_intel =&gt; UCS-2LE =&gt; UCS-2LE
+exif.decode_unicode_motorola =&gt; UCS-2BE =&gt; UCS-2BE
+exif.encode_jis =&gt; no value =&gt; no value
+exif.encode_unicode =&gt; ISO-8859-15 =&gt; ISO-8859-15
+
+FFI
+
+FFI support =&gt; enabled
+
+Directive =&gt; Local Value =&gt; Master Value
+ffi.enable =&gt; preload =&gt; preload
+ffi.preload =&gt; no value =&gt; no value
+
+fileinfo
+
+fileinfo support =&gt; enabled
+libmagic =&gt; 543
+
+filter
+
+Input Validation and Filtering =&gt; enabled
+
+Directive =&gt; Local Value =&gt; Master Value
+filter.default =&gt; unsafe_raw =&gt; unsafe_raw
+filter.default_flags =&gt; no value =&gt; no value
+
+ftp
+
+FTP support =&gt; enabled
+FTPS support =&gt; enabled
+
+gettext
+
+GetText Support =&gt; enabled
+
+hash
+
+hash support =&gt; enabled
+Hashing Engines =&gt; md2 md4 md5 sha1 sha224 sha256 sha384 sha512/224 sha512/256 sha512 sha3-224 sha3-256 sha3-384 sha3-512 ripemd128 ripemd160 ripemd256 ripemd320 whirlpool tiger128,3 tiger160,3 tiger192,3 tiger128,4 tiger160,4 tiger192,4 snefru snefru256 gost gost-crypto adler32 crc32 crc32b crc32c fnv132 fnv1a32 fnv164 fnv1a64 joaat murmur3a murmur3c murmur3f xxh32 xxh64 xxh3 xxh128 haval128,3 haval160,3 haval192,3 haval224,3 haval256,3 haval128,4 haval160,4 haval192,4 haval224,4 haval256,4 haval128,5 haval160,5 haval192,5 haval224,5 haval256,5 
+
+MHASH support =&gt; Enabled
+MHASH API Version =&gt; Emulated Support
+
+iconv
+
+iconv support =&gt; enabled
+iconv implementation =&gt; glibc
+iconv library version =&gt; 2.39
+
+Directive =&gt; Local Value =&gt; Master Value
+iconv.input_encoding =&gt; no value =&gt; no value
+iconv.internal_encoding =&gt; no value =&gt; no value
+iconv.output_encoding =&gt; no value =&gt; no value
+
+intl
+
+Internationalization support =&gt; enabled
+ICU version =&gt; 74.2
+ICU Data version =&gt; 74.2
+ICU TZData version =&gt; 2023c
+ICU Unicode version =&gt; 15.1
+
+Directive =&gt; Local Value =&gt; Master Value
+intl.default_locale =&gt; no value =&gt; no value
+intl.error_level =&gt; 0 =&gt; 0
+intl.use_exceptions =&gt; Off =&gt; Off
+
+json
+
+json support =&gt; enabled
+
+libxml
+
+libXML support =&gt; active
+libXML Compiled Version =&gt; 2.9.14
+libXML Loaded Version =&gt; 20914
+libXML streams =&gt; enabled
+
+mbstring
+
+Multibyte Support =&gt; enabled
+Multibyte string engine =&gt; libmbfl
+HTTP input encoding translation =&gt; disabled
+libmbfl version =&gt; 1.3.2
+
+mbstring extension makes use of &quot;streamable kanji code filter and converter&quot;, which is distributed under the GNU Lesser General Public License version 2.1.
+
+Multibyte (japanese) regex support =&gt; enabled
+Multibyte regex (oniguruma) version =&gt; 6.9.9
+
+Directive =&gt; Local Value =&gt; Master Value
+mbstring.detect_order =&gt; no value =&gt; no value
+mbstring.encoding_translation =&gt; Off =&gt; Off
+mbstring.http_input =&gt; no value =&gt; no value
+mbstring.http_output =&gt; no value =&gt; no value
+mbstring.http_output_conv_mimetypes =&gt; ^(text/|application/xhtml\+xml) =&gt; ^(text/|application/xhtml\+xml)
+mbstring.internal_encoding =&gt; no value =&gt; no value
+mbstring.language =&gt; neutral =&gt; neutral
+mbstring.regex_retry_limit =&gt; 1000000 =&gt; 1000000
+mbstring.regex_stack_limit =&gt; 100000 =&gt; 100000
+mbstring.strict_detection =&gt; Off =&gt; Off
+mbstring.substitute_character =&gt; no value =&gt; no value
+
+mysqli
+
+MysqlI Support =&gt; enabled
+Client API library version =&gt; mysqlnd 8.3.6
+Active Persistent Links =&gt; 0
+Inactive Persistent Links =&gt; 0
+Active Links =&gt; 0
+
+Directive =&gt; Local Value =&gt; Master Value
+mysqli.allow_local_infile =&gt; Off =&gt; Off
+mysqli.allow_persistent =&gt; On =&gt; On
+mysqli.default_host =&gt; no value =&gt; no value
+mysqli.default_port =&gt; 3306 =&gt; 3306
+mysqli.default_pw =&gt; no value =&gt; no value
+mysqli.default_socket =&gt; /var/run/mysqld/mysqld.sock =&gt; /var/run/mysqld/mysqld.sock
+mysqli.default_user =&gt; no value =&gt; no value
+mysqli.local_infile_directory =&gt; no value =&gt; no value
+mysqli.max_links =&gt; Unlimited =&gt; Unlimited
+mysqli.max_persistent =&gt; Unlimited =&gt; Unlimited
+mysqli.rollback_on_cached_plink =&gt; Off =&gt; Off
+
+mysqlnd
+
+mysqlnd =&gt; enabled
+Version =&gt; mysqlnd 8.3.6
+Compression =&gt; supported
+core SSL =&gt; supported
+extended SSL =&gt; supported
+Command buffer size =&gt; 4096
+Read buffer size =&gt; 32768
+Read timeout =&gt; 86400
+Collecting statistics =&gt; Yes
+Collecting memory statistics =&gt; No
+Tracing =&gt; n/a
+Loaded plugins =&gt; mysqlnd,debug_trace,auth_plugin_mysql_native_password,auth_plugin_mysql_clear_password,auth_plugin_caching_sha2_password,auth_plugin_sha256_password
+API Extensions =&gt; mysqli,pdo_mysql
+
+openssl
+
+OpenSSL support =&gt; enabled
+OpenSSL Library Version =&gt; OpenSSL 3.0.13 30 Jan 2024
+OpenSSL Header Version =&gt; OpenSSL 3.0.13 30 Jan 2024
+Openssl default config =&gt; /usr/lib/ssl/openssl.cnf
+
+Directive =&gt; Local Value =&gt; Master Value
+openssl.cafile =&gt; no value =&gt; no value
+openssl.capath =&gt; no value =&gt; no value
+
+pcntl
+
+pcntl support =&gt; enabled
+
+pcre
+
+PCRE (Perl Compatible Regular Expressions) Support =&gt; enabled
+PCRE Library Version =&gt; 10.42 2022-12-11
+PCRE Unicode Version =&gt; 14.0.0
+PCRE JIT Support =&gt; enabled
+PCRE JIT Target =&gt; x86 64bit (little endian + unaligned)
+
+Directive =&gt; Local Value =&gt; Master Value
+pcre.backtrack_limit =&gt; 1000000 =&gt; 1000000
+pcre.jit =&gt; On =&gt; On
+pcre.recursion_limit =&gt; 100000 =&gt; 100000
+
+PDO
+
+PDO support =&gt; enabled
+PDO drivers =&gt; mysql, pgsql, sqlite
+
+pdo_mysql
+
+PDO Driver for MySQL =&gt; enabled
+Client API version =&gt; mysqlnd 8.3.6
+
+Directive =&gt; Local Value =&gt; Master Value
+pdo_mysql.default_socket =&gt; /var/run/mysqld/mysqld.sock =&gt; /var/run/mysqld/mysqld.sock
+
+pdo_pgsql
+
+PDO Driver for PostgreSQL =&gt; enabled
+PostgreSQL(libpq) Version =&gt; 16.15
+
+pdo_sqlite
+
+PDO Driver for SQLite 3.x =&gt; enabled
+SQLite Library =&gt; 3.45.1
+
+pgsql
+
+PostgreSQL Support =&gt; enabled
+PostgreSQL (libpq) Version =&gt; 16.15
+Multibyte character support =&gt; enabled
+Active Persistent Links =&gt; 0
+Active Links =&gt; 0
+
+Directive =&gt; Local Value =&gt; Master Value
+pgsql.allow_persistent =&gt; On =&gt; On
+pgsql.auto_reset_persistent =&gt; Off =&gt; Off
+pgsql.ignore_notice =&gt; Off =&gt; Off
+pgsql.log_notice =&gt; Off =&gt; Off
+pgsql.max_links =&gt; Unlimited =&gt; Unlimited
+pgsql.max_persistent =&gt; Unlimited =&gt; Unlimited
+
+Phar
+
+Phar: PHP Archive support =&gt; enabled
+Phar API version =&gt; 1.1.1
+Phar-based phar archives =&gt; enabled
+Tar-based phar archives =&gt; enabled
+ZIP-based phar archives =&gt; enabled
+gzip compression =&gt; enabled
+bzip2 compression =&gt; disabled (install ext/bz2)
+Native OpenSSL support =&gt; enabled
+
+
+Phar based on pear/PHP_Archive, original concept by Davey Shafik.
+Phar fully realized by Gregory Beaver and Marcus Boerger.
+Portions of tar implementation Copyright (c) 2003-2009 Tim Kientzle.
+Directive =&gt; Local Value =&gt; Master Value
+phar.cache_list =&gt; no value =&gt; no value
+phar.readonly =&gt; On =&gt; On
+phar.require_hash =&gt; On =&gt; On
+
+posix
+
+POSIX support =&gt; enabled
+
+random
+
+Version =&gt; 8.3.6
+
+readline
+
+Readline Support =&gt; enabled
+Readline library =&gt; EditLine wrapper
+
+Directive =&gt; Local Value =&gt; Master Value
+cli.pager =&gt; no value =&gt; no value
+cli.prompt =&gt; \b \&gt;  =&gt; \b \&gt; 
+
+Reflection
+
+Reflection =&gt; enabled
+
+session
+
+Session Support =&gt; enabled
+Registered save handlers =&gt; files user 
+Registered serializer handlers =&gt; php_serialize php php_binary 
+
+Directive =&gt; Local Value =&gt; Master Value
+session.auto_start =&gt; Off =&gt; Off
+session.cache_expire =&gt; 180 =&gt; 180
+session.cache_limiter =&gt; nocache =&gt; nocache
+session.cookie_domain =&gt; no value =&gt; no value
+session.cookie_httponly =&gt; Off =&gt; Off
+session.cookie_lifetime =&gt; 0 =&gt; 0
+session.cookie_path =&gt; / =&gt; /
+session.cookie_samesite =&gt; no value =&gt; no value
+session.cookie_secure =&gt; Off =&gt; Off
+session.gc_divisor =&gt; 1000 =&gt; 1000
+session.gc_maxlifetime =&gt; 1440 =&gt; 1440
+session.gc_probability =&gt; 0 =&gt; 0
+session.lazy_write =&gt; On =&gt; On
+session.name =&gt; PHPSESSID =&gt; PHPSESSID
+session.referer_check =&gt; no value =&gt; no value
+session.save_handler =&gt; files =&gt; files
+session.save_path =&gt; /var/lib/php/sessions =&gt; /var/lib/php/sessions
+session.serialize_handler =&gt; php =&gt; php
+session.sid_bits_per_character =&gt; 5 =&gt; 5
+session.sid_length =&gt; 26 =&gt; 26
+session.upload_progress.cleanup =&gt; On =&gt; On
+session.upload_progress.enabled =&gt; Off =&gt; Off
+session.upload_progress.freq =&gt; 1% =&gt; 1%
+session.upload_progress.min_freq =&gt; 1 =&gt; 1
+session.upload_progress.name =&gt; PHP_SESSION_UPLOAD_PROGRESS =&gt; PHP_SESSION_UPLOAD_PROGRESS
+session.upload_progress.prefix =&gt; upload_progress_ =&gt; upload_progress_
+session.use_cookies =&gt; On =&gt; On
+session.use_only_cookies =&gt; On =&gt; On
+session.use_strict_mode =&gt; Off =&gt; Off
+session.use_trans_sid =&gt; Off =&gt; Off
+
+shmop
+
+shmop support =&gt; enabled
+
+SimpleXML
+
+SimpleXML support =&gt; enabled
+Schema support =&gt; enabled
+
+sockets
+
+Sockets Support =&gt; enabled
+
+sodium
+
+sodium support =&gt; enabled
+libsodium headers version =&gt; 1.0.18
+libsodium library version =&gt; 1.0.18
+
+SPL
+
+SPL support =&gt; enabled
+Interfaces =&gt; OuterIterator, RecursiveIterator, SeekableIterator, SplObserver, SplSubject
+Classes =&gt; AppendIterator, ArrayIterator, ArrayObject, BadFunctionCallException, BadMethodCallException, CachingIterator, CallbackFilterIterator, DirectoryIterator, DomainException, EmptyIterator, FilesystemIterator, FilterIterator, GlobIterator, InfiniteIterator, InvalidArgumentException, IteratorIterator, LengthException, LimitIterator, LogicException, MultipleIterator, NoRewindIterator, OutOfBoundsException, OutOfRangeException, OverflowException, ParentIterator, RangeException, RecursiveArrayIterator, RecursiveCachingIterator, RecursiveCallbackFilterIterator, RecursiveDirectoryIterator, RecursiveFilterIterator, RecursiveIteratorIterator, RecursiveRegexIterator, RecursiveTreeIterator, RegexIterator, RuntimeException, SplDoublyLinkedList, SplFileInfo, SplFileObject, SplFixedArray, SplHeap, SplMinHeap, SplMaxHeap, SplObjectStorage, SplPriorityQueue, SplQueue, SplStack, SplTempFileObject, UnderflowException, UnexpectedValueException
+
+sqlite3
+
+SQLite3 support =&gt; enabled
+SQLite Library =&gt; 3.45.1
+
+Directive =&gt; Local Value =&gt; Master Value
+sqlite3.defensive =&gt; On =&gt; On
+sqlite3.extension_dir =&gt; no value =&gt; no value
+
+standard
+
+Dynamic Library Support =&gt; enabled
+Path to sendmail =&gt; /usr/sbin/sendmail -t -i
+
+Directive =&gt; Local Value =&gt; Master Value
+assert.active =&gt; On =&gt; On
+assert.bail =&gt; Off =&gt; Off
+assert.callback =&gt; no value =&gt; no value
+assert.exception =&gt; On =&gt; On
+assert.warning =&gt; On =&gt; On
+auto_detect_line_endings =&gt; Off =&gt; Off
+default_socket_timeout =&gt; 60 =&gt; 60
+from =&gt; no value =&gt; no value
+session.trans_sid_hosts =&gt; no value =&gt; no value
+session.trans_sid_tags =&gt; a=href,area=href,frame=src,form= =&gt; a=href,area=href,frame=src,form=
+unserialize_max_depth =&gt; 4096 =&gt; 4096
+url_rewriter.hosts =&gt; no value =&gt; no value
+url_rewriter.tags =&gt; form= =&gt; form=
+user_agent =&gt; no value =&gt; no value
+
+sysvmsg
+
+sysvmsg support =&gt; enabled
+
+sysvsem
+
+sysvsem support =&gt; enabled
+
+sysvshm
+
+sysvshm support =&gt; enabled
+
+tokenizer
+
+Tokenizer Support =&gt; enabled
+
+xml
+
+XML Support =&gt; active
+XML Namespace Support =&gt; active
+libxml2 Version =&gt; 2.9.14
+
+xmlreader
+
+XMLReader =&gt; enabled
+
+xmlwriter
+
+XMLWriter =&gt; enabled
+
+xsl
+
+XSL =&gt; enabled
+libxslt Version =&gt; 1.1.39
+libxslt compiled against libxml Version =&gt; 2.9.14
+EXSLT =&gt; enabled
+libexslt Version =&gt; 0.8.21
+
+Zend OPcache
+
+Opcode Caching =&gt; Disabled
+Optimization =&gt; Disabled
+SHM Cache =&gt; Enabled
+File Cache =&gt; Disabled
+JIT =&gt; Disabled
+Startup Failed =&gt; Opcode Caching is disabled for CLI
+
+Directive =&gt; Local Value =&gt; Master Value
+opcache.blacklist_filename =&gt; no value =&gt; no value
+opcache.dups_fix =&gt; Off =&gt; Off
+opcache.enable =&gt; On =&gt; On
+opcache.enable_cli =&gt; Off =&gt; Off
+opcache.enable_file_override =&gt; Off =&gt; Off
+opcache.error_log =&gt; no value =&gt; no value
+opcache.file_cache =&gt; no value =&gt; no value
+opcache.file_cache_consistency_checks =&gt; On =&gt; On
+opcache.file_cache_only =&gt; Off =&gt; Off
+opcache.file_update_protection =&gt; 2 =&gt; 2
+opcache.force_restart_timeout =&gt; 180 =&gt; 180
+opcache.huge_code_pages =&gt; Off =&gt; Off
+opcache.interned_strings_buffer =&gt; 8 =&gt; 8
+opcache.jit =&gt; no value =&gt; no value
+opcache.jit_bisect_limit =&gt; 0 =&gt; 0
+opcache.jit_blacklist_root_trace =&gt; 16 =&gt; 16
+opcache.jit_blacklist_side_trace =&gt; 8 =&gt; 8
+opcache.jit_buffer_size =&gt; 0 =&gt; 0
+opcache.jit_debug =&gt; 0 =&gt; 0
+opcache.jit_hot_func =&gt; 127 =&gt; 127
+opcache.jit_hot_loop =&gt; 64 =&gt; 64
+opcache.jit_hot_return =&gt; 8 =&gt; 8
+opcache.jit_hot_side_exit =&gt; 8 =&gt; 8
+opcache.jit_max_exit_counters =&gt; 8192 =&gt; 8192
+opcache.jit_max_loop_unrolls =&gt; 8 =&gt; 8
+opcache.jit_max_polymorphic_calls =&gt; 2 =&gt; 2
+opcache.jit_max_recursive_calls =&gt; 2 =&gt; 2
+opcache.jit_max_recursive_returns =&gt; 2 =&gt; 2
+opcache.jit_max_root_traces =&gt; 1024 =&gt; 1024
+opcache.jit_max_side_traces =&gt; 128 =&gt; 128
+opcache.jit_max_trace_length =&gt; 1024 =&gt; 1024
+opcache.jit_prof_threshold =&gt; 0.005 =&gt; 0.005
+opcache.lockfile_path =&gt; /tmp =&gt; /tmp
+opcache.log_verbosity_level =&gt; 1 =&gt; 1
+opcache.max_accelerated_files =&gt; 10000 =&gt; 10000
+opcache.max_file_size =&gt; 0 =&gt; 0
+opcache.max_wasted_percentage =&gt; 5 =&gt; 5
+opcache.memory_consumption =&gt; 128 =&gt; 128
+opcache.opt_debug_level =&gt; 0 =&gt; 0
+opcache.optimization_level =&gt; 0x7FFEBFFF =&gt; 0x7FFEBFFF
+opcache.preferred_memory_model =&gt; no value =&gt; no value
+opcache.preload =&gt; no value =&gt; no value
+opcache.preload_user =&gt; no value =&gt; no value
+opcache.protect_memory =&gt; Off =&gt; Off
+opcache.record_warnings =&gt; Off =&gt; Off
+opcache.restrict_api =&gt; no value =&gt; no value
+opcache.revalidate_freq =&gt; 2 =&gt; 2
+opcache.revalidate_path =&gt; Off =&gt; Off
+opcache.save_comments =&gt; On =&gt; On
+opcache.use_cwd =&gt; On =&gt; On
+opcache.validate_permission =&gt; Off =&gt; Off
+opcache.validate_root =&gt; Off =&gt; Off
+opcache.validate_timestamps =&gt; On =&gt; On
+
+zip
+
+Zip =&gt; enabled
+Zip version =&gt; 1.22.3
+Libzip version =&gt; 1.7.3
+BZIP2 compression =&gt; Yes
+XZ compression =&gt; No
+ZSTD compression =&gt; No
+AES-128 encryption =&gt; Yes
+AES-192 encryption =&gt; Yes
+AES-256 encryption =&gt; Yes
+
+zlib
+
+ZLib Support =&gt; enabled
+Stream Wrapper =&gt; compress.zlib://
+Stream Filter =&gt; zlib.inflate, zlib.deflate
+Compiled Version =&gt; 1.3
+Linked Version =&gt; 1.3
+
+Directive =&gt; Local Value =&gt; Master Value
+zlib.output_compression =&gt; Off =&gt; Off
+zlib.output_compression_level =&gt; -1 =&gt; -1
+zlib.output_handler =&gt; no value =&gt; no value
+
+Additional Modules
+
+Module Name
+</pre>				</div>
+
+				<div class="tracy-tab-panel tracy-pane">
+					<pre class="tracy-dump tracy-light"
+><span class="tracy-toggle"><span class="tracy-dump-array">array</span> (2)</span>
+<div><span class="tracy-dump-indent">   </span><span class="tracy-dump-number">0</span> => <span class="tracy-toggle"><span class="tracy-dump-array">array</span> (7)</span>
+<div><span class="tracy-dump-indent">   |  </span><span class="tracy-dump-string"><span class='tracy-dump-lq'>'</span>name<span>'</span></span> => <span class="tracy-dump-string" title="22 characters"><span>'</span>default output handler<span>'</span></span>
+<span class="tracy-dump-indent">   |  </span><span class="tracy-dump-string"><span class='tracy-dump-lq'>'</span>type<span>'</span></span> => <span class="tracy-dump-number">0</span>
+<span class="tracy-dump-indent">   |  </span><span class="tracy-dump-string"><span class='tracy-dump-lq'>'</span>flags<span>'</span></span> => <span class="tracy-dump-number">112</span>
+<span class="tracy-dump-indent">   |  </span><span class="tracy-dump-string"><span class='tracy-dump-lq'>'</span>level<span>'</span></span> => <span class="tracy-dump-number">0</span>
+<span class="tracy-dump-indent">   |  </span><span class="tracy-dump-string"><span class='tracy-dump-lq'>'</span>chunk_size<span>'</span></span> => <span class="tracy-dump-number">0</span>
+<span class="tracy-dump-indent">   |  </span><span class="tracy-dump-string"><span class='tracy-dump-lq'>'</span>buffer_size<span>'</span></span> => <span class="tracy-dump-number">16384</span>
+<span class="tracy-dump-indent">   |  </span><span class="tracy-dump-string"><span class='tracy-dump-lq'>'</span>buffer_used<span>'</span></span> => <span class="tracy-dump-number">0</span>
+</div><span class="tracy-dump-indent">   </span><span class="tracy-dump-number">1</span> => <span class="tracy-toggle"><span class="tracy-dump-array">array</span> (7)</span>
+<div><span class="tracy-dump-indent">   |  </span><span class="tracy-dump-string"><span class='tracy-dump-lq'>'</span>name<span>'</span></span> => <span class="tracy-dump-string" title="22 characters"><span>'</span>default output handler<span>'</span></span>
+<span class="tracy-dump-indent">   |  </span><span class="tracy-dump-string"><span class='tracy-dump-lq'>'</span>type<span>'</span></span> => <span class="tracy-dump-number">0</span>
+<span class="tracy-dump-indent">   |  </span><span class="tracy-dump-string"><span class='tracy-dump-lq'>'</span>flags<span>'</span></span> => <span class="tracy-dump-number">112</span>
+<span class="tracy-dump-indent">   |  </span><span class="tracy-dump-string"><span class='tracy-dump-lq'>'</span>level<span>'</span></span> => <span class="tracy-dump-number">1</span>
+<span class="tracy-dump-indent">   |  </span><span class="tracy-dump-string"><span class='tracy-dump-lq'>'</span>chunk_size<span>'</span></span> => <span class="tracy-dump-number">0</span>
+<span class="tracy-dump-indent">   |  </span><span class="tracy-dump-string"><span class='tracy-dump-lq'>'</span>buffer_size<span>'</span></span> => <span class="tracy-dump-number">16384</span>
+<span class="tracy-dump-indent">   |  </span><span class="tracy-dump-string"><span class='tracy-dump-lq'>'</span>buffer_used<span>'</span></span> => <span class="tracy-dump-number">0</span>
+</div></div></pre>
+
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+
+<section class="tracy-section">
+	<h2 class="tracy-section-label">
+		<a href="#" data-tracy-ref="^+" class="tracy-toggle tracy-collapsed">CLI request</a>
+	</h2>
+
+	<div class="tracy-section-panel tracy-collapsed">
+		<h3>Process ID 43738</h3>
+
+		<pre>php &apos;Standard input code&apos;</pre>
+
+		<h3>Arguments</h3>
+
+		<div class="tracy-pane">
+			<table>
+				<tr>
+					<th>0</th>
+					<td><pre class="tracy-dump tracy-light"
+><span class="tracy-dump-string" title="19 characters"><span>'</span>Standard input code<span>'</span></span></pre>
+</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+</section>
+
+
+
+		<footer>
+			<ul>
+				<li><b><a href="https://github.com/sponsors/dg" target="_blank" rel="noreferrer noopener">Please support Tracy via a donation 💙️</a></b></li>
+				<li>Report generated at 2026/12/08 07:42:41</li>
+				<li>PHP 8.3.6</li>
+				<li>Tracy 2.12.3</li>
+			</ul>
+
+			<div class="tracy-footer-logo"><a href="https://tracy.nette.org" rel="noreferrer"></a></div>
+		</footer>
+	</div>
+
+	<meta itemprop=tracy-snapshot content='{"110":{"object":"ErrorException","items":[["severity",1,1],["message",{"string":"Uncaught Exception: Template file not found: /home/luciano/Documents/S5/mr_ROJO/binome/Projet_Binomes_ETU003881-ETU004302/app/config/../views/welcome. <span>…</span> }<i>\\n</i>\n  thrown","length":2483},1],["string","","Exception"],["code",0,1],["file","/home/luciano/Documents/S5/mr_ROJO/binome/Projet_Binomes_ETU003881-ETU004302/vendor/flightphp/core/flight/template/View.php",1],["line",123,1],["trace",{"text":"***** (array)"},"Exception"],["previous",null,"Exception"]]}}'>
+</tracy-div>
+
+<script>
+'use strict';
+(function(){const MOVE_THRESHOLD=100;class Toggle{static init(){let start;document.documentElement.addEventListener('mousedown',(e)=>{start=[e.clientX,e.clientY];});document.documentElement.addEventListener('click',(e)=>{let el;if(!e.shiftKey&&!e.ctrlKey&&!e.metaKey&&(el=e.target.closest('.tracy-toggle'))&&(!start||Math.pow(start[0]-e.clientX,2)+Math.pow(start[1]-e.clientY,2)<MOVE_THRESHOLD)){Toggle.toggle(el,undefined,e);e.preventDefault();e.stopImmediatePropagation();}});Toggle.init=function(){};}static toggle(el,expand,e){let collapsed=el.classList.contains('tracy-collapsed'),ref=el.getAttribute('data-tracy-ref')||el.getAttribute('href'),dest=el;if(typeof expand==='undefined'){expand=collapsed;}el.dispatchEvent(new CustomEvent('tracy-beforetoggle',{bubbles:true,detail:{collapsed:!expand,originalEvent:e},}));if(!ref||ref==='#'){ref='+';}else if(ref.substr(0,1)==='#'){dest=document;}ref=ref.match(/(\^\s*([^+\s]*)\s*)?(\+\s*(\S*)\s*)?(.*)/);dest=ref[1]?dest.parentNode:dest;dest=ref[2]?dest.closest(ref[2]):dest;dest=ref[3]?Toggle.nextElement(dest.nextElementSibling,ref[4]):dest;dest=ref[5]?dest.querySelector(ref[5]):dest;el.classList.toggle('tracy-collapsed',!expand);dest.classList.toggle('tracy-collapsed',!expand);el.dispatchEvent(new CustomEvent('tracy-toggle',{bubbles:true,detail:{relatedTarget:dest,collapsed:!expand,originalEvent:e},}));}static persist(baseEl,restore){let saved=[];baseEl.addEventListener('tracy-toggle',(e)=>{if(saved.indexOf(e.target)<0){saved.push(e.target);}});let toggles;try{toggles=JSON.parse(sessionStorage.getItem('tracy-toggles-'+baseEl.id));}catch{}if(toggles&&restore!==false){toggles.forEach((item)=>{let el=baseEl;for(let i in item.path){if(!(el=el.children[item.path[i]])){return;}}if(el.textContent===item.text){Toggle.toggle(el,item.expand);}});}window.addEventListener('pagehide',()=>{toggles=saved.map((el)=>{let item={path:[],text:el.textContent,expand:!el.classList.contains('tracy-collapsed')};do{item.path.unshift(Array.from(el.parentNode.children).indexOf(el));el=el.parentNode;}while(el&&el!==baseEl);return item;});sessionStorage.setItem('tracy-toggles-'+baseEl.id,JSON.stringify(toggles));});}static nextElement(el,selector){while(el&&selector&&!el.matches(selector)){el=el.nextElementSibling;}return el;}}let Tracy=window.Tracy=window.Tracy||{};Tracy.Toggle=Tracy.Toggle||Toggle;})();(function(){class TableSort{static init(){document.documentElement.addEventListener('click',(e)=>{if((window.getSelection().type!=='Range')&&e.target.matches('.tracy-sortable > :first-child > tr:first-child *')){TableSort.sort(e.target.closest('td,th'));}});TableSort.init=function(){};}static sort(tcell){let tbody=tcell.closest('table').tBodies[0];let preserveFirst=!tcell.closest('thead')&&!tcell.parentNode.querySelectorAll('td').length;let asc=!(tbody.tracyAsc===tcell.cellIndex);tbody.tracyAsc=asc?tcell.cellIndex:null;let getText=(cell)=>cell?(cell.getAttribute('data-order')||cell.innerText):'';Array.from(tbody.children).slice(preserveFirst?1:0).sort((a,b)=>(function(v1,v2){return v1!==''&&v2!==''&&!isNaN(v1)&&!isNaN(v2)?v1-v2:v1.toString().localeCompare(v2,undefined,{numeric:true,sensitivity:'base'});}(getText((asc?a:b).children[tcell.cellIndex]),getText((asc?b:a).children[tcell.cellIndex])))).forEach((tr)=>{tbody.appendChild(tr);});}}let Tracy=window.Tracy=window.Tracy||{};Tracy.TableSort=Tracy.TableSort||TableSort;})();(function(){class Tabs{static init(){document.documentElement.addEventListener('click',(e)=>{let label,context;if(!e.shiftKey&&!e.ctrlKey&&!e.metaKey&&(label=e.target.closest('.tracy-tab-label'))&&(context=e.target.closest('.tracy-tabs'))){Tabs.toggle(context,label);e.preventDefault();e.stopImmediatePropagation();}});Tabs.init=function(){};}static toggle(context,label){let labels=context.querySelector('.tracy-tab-label').parentNode.querySelectorAll('.tracy-tab-label'),panels=context.querySelector('.tracy-tab-panel').parentNode.querySelectorAll(':scope > .tracy-tab-panel');for(let i=0;i<labels.length;i++){labels[i].classList.toggle('tracy-active',labels[i]===label);}for(let i=0;i<panels.length;i++){panels[i].classList.toggle('tracy-active',labels[i]===label);}}}let Tracy=window.Tracy=window.Tracy||{};Tracy.Tabs=Tracy.Tabs||Tabs;})();(function(){function init(){if(navigator.userAgent.includes('OPR/')){document.addEventListener('click',(e)=>{e.target.closest('a[href^="editor:"]')?.setAttribute('target','_blank');},true,);}}let Tracy=window.Tracy=window.Tracy||{};if(!Tracy.helpers){init();Tracy.helpers=true;}})();(function(){const COLLAPSE_COUNT=7,COLLAPSE_COUNT_TOP=14,TYPE_ARRAY='a',TYPE_OBJECT='o',TYPE_RESOURCE='r',PROP_VIRTUAL=4,PROP_PRIVATE=2;const HINT_CTRL='Ctrl-Click to open in editor',HINT_ALT='Alt-Click to expand/collapse all child nodes';class Dumper{static init(context){(context||document).querySelectorAll('[data-tracy-snapshot][data-tracy-dump]').forEach((pre)=>{try{let snapshot=JSON.parse(pre.getAttribute('data-tracy-snapshot'));pre.removeAttribute('data-tracy-snapshot');pre.appendChild(build(JSON.parse(pre.getAttribute('data-tracy-dump')),snapshot,pre.classList.contains('tracy-collapsed')));pre.removeAttribute('data-tracy-dump');pre.classList.remove('tracy-collapsed');}catch{}});(context||document).querySelectorAll('meta[itemprop=tracy-snapshot]').forEach((meta)=>{let snapshot=JSON.parse(meta.getAttribute('content'));meta.parentElement.querySelectorAll('[data-tracy-dump]').forEach((pre)=>{try{if(pre.closest('[data-tracy-snapshot]')){return;}pre.appendChild(build(JSON.parse(pre.getAttribute('data-tracy-dump')),snapshot,pre.classList.contains('tracy-collapsed')));pre.removeAttribute('data-tracy-dump');pre.classList.remove('tracy-collapsed');}catch{}});});if(Dumper.inited){return;}Dumper.inited=true;document.documentElement.addEventListener('click',(e)=>{let el;if((e.ctrlKey||e.metaKey)&&(el=e.target.closest('[data-tracy-href]'))){location.href=el.getAttribute('data-tracy-href');return false;}});document.documentElement.addEventListener('tracy-beforetoggle',(e)=>{let el;if((el=e.target.closest('[data-tracy-snapshot]'))){let snapshot=JSON.parse(el.getAttribute('data-tracy-snapshot'));el.removeAttribute('data-tracy-snapshot');el.querySelectorAll('[data-tracy-dump]').forEach((toggler)=>{if(!toggler.nextSibling){toggler.after(document.createTextNode('\n'));}toggler.nextSibling.after(buildStruct(JSON.parse(toggler.getAttribute('data-tracy-dump')),snapshot,toggler,true,[]));toggler.removeAttribute('data-tracy-dump');});}});document.documentElement.addEventListener('tracy-toggle',(e)=>{if(!e.target.matches('.tracy-dump *')){return;}let cont=e.detail.relatedTarget;let origE=e.detail.originalEvent;if(origE&&origE.usedIds){toggleChildren(cont,origE.usedIds);return;}else if(origE&&origE.altKey&&cont.querySelector('.tracy-toggle')){if(e.detail.collapsed){e.target.classList.toggle('tracy-collapsed',false);cont.classList.toggle('tracy-collapsed',false);e.detail.collapsed=false;}let expand=e.target.tracyAltExpand=!e.target.tracyAltExpand;toggleChildren(cont,expand?{}:false);}cont.classList.toggle('tracy-dump-flash',!e.detail.collapsed);});document.documentElement.addEventListener('animationend',(e)=>{if(e.animationName==='tracy-dump-flash'){e.target.classList.toggle('tracy-dump-flash',false);}});document.addEventListener('mouseover',(e)=>{if(!e.target.matches('.tracy-dump *')){return;}let el;if(e.target.matches('.tracy-dump-hash')&&(el=e.target.closest('tracy-div'))){el.querySelectorAll('.tracy-dump-hash').forEach((el)=>{if(el.textContent===e.target.textContent){el.classList.add('tracy-dump-highlight');}});return;}if((el=e.target.closest('.tracy-toggle'))&&!el.title){el.title=HINT_ALT;}});document.addEventListener('mouseout',(e)=>{if(e.target.matches('.tracy-dump-hash')){document.querySelectorAll('.tracy-dump-hash.tracy-dump-highlight').forEach((el)=>{el.classList.remove('tracy-dump-highlight');});}});Tracy.Toggle.init();}}function build(data,repository,collapsed,parentIds,keyType){let id,type=data===null?'null':typeof data,collapseCount=collapsed===null?COLLAPSE_COUNT:COLLAPSE_COUNT_TOP;if(type==='null'||type==='number'||type==='boolean'){return createEl(null,null,[createEl('span',{class:'tracy-dump-'+type.replace('ean','')},[data+''],),]);}else if(type==='string'){data={string:data.replace(/&/g,'&amp;').replace(/</g,'&lt;'),length:[...data].length,};}else if(Array.isArray(data)){data={array:null,items:data};}else if(data.ref){id=data.ref;data=repository[id];if(!data){throw new UnknownEntityException;}}if(data.string!==undefined||data.bin!==undefined){let s=data.string===undefined?data.bin:data.string;if(keyType===TYPE_ARRAY){return createEl(null,null,[createEl('span',{class:'tracy-dump-string'},{html:'<span class="tracy-dump-lq">\'<\/span>'+s+'<span>\'<\/span>'},),]);}else if(keyType!==undefined){if(type!=='string'){s='<span class="tracy-dump-lq">\'<\/span>'+s+'<span>\'<\/span>';}const classes=['tracy-dump-public','tracy-dump-protected','tracy-dump-private','tracy-dump-dynamic','tracy-dump-virtual',];return createEl(null,null,[createEl('span',{class:classes[typeof keyType==='string'?PROP_PRIVATE:keyType],title:typeof keyType==='string'?'declared in '+keyType:null,},{html:s},),]);}let count=(s.match(/\n/g)||[]).length;if(count){let collapsed=count>=COLLAPSE_COUNT;return createEl(null,null,[createEl('span',{class:collapsed?'tracy-toggle tracy-collapsed':'tracy-toggle'},['string']),'\n',createEl('div',{class:'tracy-dump-string'+(collapsed?' tracy-collapsed':''),title:data.length+(data.bin?' bytes':' characters'),},{html:'<span class="tracy-dump-lq">\'<\/span>'+s+'<span>\'<\/span>'},),]);}return createEl(null,null,[createEl('span',{class:'tracy-dump-string',title:data.length+(data.bin?' bytes':' characters'),},{html:'<span>\'<\/span>'+s+'<span>\'<\/span>'},),]);}else if(data.number){return createEl(null,null,[createEl('span',{class:'tracy-dump-number'},[data.number]),]);}else if(data.text!==undefined){return createEl(null,null,[createEl('span',{class:'tracy-dump-virtual'},[data.text]),]);}else{let pos,nameEl;nameEl=data.object&&(pos=data.object.lastIndexOf('\\'))>0?[data.object.substr(0,pos+1),createEl('b',null,[data.object.substr(pos+1)])]:[data.object||data.resource];let span=data.array!==undefined?[createEl('span',{class:'tracy-dump-array'},['array']),' ('+(data.length||data.items.length)+')',]:[createEl('span',{'class':data.object?'tracy-dump-object':'tracy-dump-resource','title':data.editor?'Declared in file '+data.editor.file+' on line '+data.editor.line+(data.editor.url?'\n'+HINT_CTRL:'')+'\n'+HINT_ALT:null,'data-tracy-href':data.editor?data.editor.url:null,},nameEl),...(id?[' ',createEl('span',{class:'tracy-dump-hash'},[data.resource?'@'+id.substr(1):'#'+id])]:[]),];parentIds=parentIds?parentIds.slice():[];let recursive=id&&parentIds.indexOf(id)>-1;parentIds.push(id);if(recursive||!data.items||!data.items.length){span.push(recursive?' RECURSION':(!data.items||data.items.length?' …':''));return createEl(null,null,span);}collapsed=collapsed===true||data.collapsed||(data.items&&data.items.length>=collapseCount);let toggle=createEl('span',{class:collapsed?'tracy-toggle tracy-collapsed':'tracy-toggle'},span);return createEl(null,null,[toggle,'\n',buildStruct(data,repository,toggle,collapsed,parentIds),]);}}function buildStruct(data,repository,toggle,collapsed,parentIds){if(Array.isArray(data)){data={items:data};}else if(data.ref){parentIds=parentIds.slice();parentIds.push(data.ref);data=repository[data.ref];}let cut=data.items&&data.length>data.items.length;let type=data.object?TYPE_OBJECT:data.resource?TYPE_RESOURCE:TYPE_ARRAY;let div=createEl('div',{class:collapsed?'tracy-collapsed':null});if(collapsed){let handler;toggle.addEventListener('tracy-toggle',handler=function(){toggle.removeEventListener('tracy-toggle',handler);createItems(div,data.items,type,repository,parentIds,null);if(cut){createEl(div,null,['…\n']);}});}else{createItems(div,data.items,type,repository,parentIds,true);if(cut){createEl(div,null,['…\n']);}}return div;}function createEl(el,attrs,content){if(!(el instanceof Node)){el=el?document.createElement(el):document.createDocumentFragment();}for(let id in attrs||{}){if(attrs[id]!==null){el.setAttribute(id,attrs[id]);}}if(content&&content.html!==undefined){el.innerHTML=content.html;return el;}content=content||[];el.append(...content.filter((child)=>(child!==null)));return el;}function createItems(el,items,type,repository,parentIds,collapsed){let key,val,vis,ref,i,tmp;for(i=0;i<items.length;i++){if(type===TYPE_ARRAY){[key,val,ref]=items[i];}else{[key,val,vis=PROP_VIRTUAL,ref]=items[i];}createEl(el,null,[build(key,null,null,null,type===TYPE_ARRAY?TYPE_ARRAY:vis),type===TYPE_ARRAY?' => ':': ',...(ref?[createEl('span',{class:'tracy-dump-hash'},['&'+ref]),' ']:[]),tmp=build(val,repository,collapsed,parentIds),tmp.lastElementChild.tagName==='DIV'?'':'\n',]);}}function toggleChildren(cont,usedIds){let hashEl,id;cont.querySelectorAll(':scope > .tracy-toggle').forEach((el)=>{hashEl=(el.querySelector('.tracy-dump-hash')||el.previousElementSibling);id=hashEl&&hashEl.matches('.tracy-dump-hash')?hashEl.textContent:null;if(!usedIds||(id&&usedIds[id])){Tracy.Toggle.toggle(el,false);}else{usedIds[id]=true;Tracy.Toggle.toggle(el,true,{usedIds:usedIds});}});}function UnknownEntityException(){}let Tracy=window.Tracy=window.Tracy||{};Tracy.Dumper=Tracy.Dumper||Dumper;function init(){Tracy.Dumper.init();}if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}})();(function(){class BlueScreen{static init(ajax){BlueScreen.globalInit();let blueScreen=document.getElementById('tracy-bs');document.documentElement.classList.add('tracy-bs-visible');if(navigator.userAgent.includes('Mac')){blueScreen.classList.add('tracy-mac');}blueScreen.addEventListener('tracy-toggle',(e)=>{if(e.target.matches('#tracy-bs-toggle')){document.documentElement.classList.toggle('tracy-bs-visible',!e.detail.collapsed);}else if(!e.target.matches('.tracy-dump *')&&e.detail.originalEvent){e.detail.relatedTarget.classList.toggle('tracy-panel-fadein',!e.detail.collapsed);}});if(!ajax){document.body.appendChild(blueScreen);let id=location.href+document.querySelector('.tracy-section--error').textContent;Tracy.Toggle.persist(blueScreen,sessionStorage.getItem('tracy-toggles-bskey')===id);sessionStorage.setItem('tracy-toggles-bskey',id);}(new ResizeObserver(stickyFooter)).observe(blueScreen);if(document.documentElement.classList.contains('tracy-bs-visible')){blueScreen.scrollIntoView();}}static globalInit(){document.addEventListener('keyup',(e)=>{if(e.key==='Escape'&&!e.shiftKey&&!e.altKey&&!e.ctrlKey&&!e.metaKey){Tracy.Toggle.toggle(document.getElementById('tracy-bs-toggle'));}});Tracy.TableSort.init();Tracy.Tabs.init();window.addEventListener('scroll',stickyFooter);BlueScreen.globalInit=function(){};}static loadAjax(content){let ajaxBs=document.getElementById('tracy-bs');if(ajaxBs){ajaxBs.remove();}document.body.insertAdjacentHTML('beforeend',content);ajaxBs=document.getElementById('tracy-bs');Tracy.Dumper.init(ajaxBs);BlueScreen.init(true);}}function stickyFooter(){let footer=document.querySelector('#tracy-bs footer');footer.classList.toggle('tracy-footer--sticky',false);footer.classList.toggle('tracy-footer--sticky',footer.offsetHeight+footer.offsetTop-window.innerHeight-document.documentElement.scrollTop<0);}let Tracy=window.Tracy=window.Tracy||{};Tracy.BlueScreen=Tracy.BlueScreen||BlueScreen;})();
+Tracy.BlueScreen.init();
+
+</script>
+</body>
+</html>

@@ -9,6 +9,7 @@
  */
 
 use App\Controller\AuthController;
+use App\Controller\CustomerController;
 use App\Controller\HomeController;
 use App\Controller\PostController;
 use App\Middleware\RequireAdminMiddleware;
@@ -30,6 +31,16 @@ $router->group('', function (Router $router) use ($config) {
 
     // Posts demo requires SimplePdo (PostController). Skip when DB is disabled.
     if (DatabaseFactory::isEnabled($config)) {
+        // Voyageurs (CRUD)
+        $router->get('/voyageurs', [CustomerController::class, 'index']);
+        $router->get('/voyageurs/nouveau', [CustomerController::class, 'createForm']);
+        $router->post('/voyageurs', [CustomerController::class, 'store']);
+        $router->get('/voyageurs/@id:[0-9]+', [CustomerController::class, 'show']);
+        $router->get('/voyageurs/@id:[0-9]+/modifier', [CustomerController::class, 'editForm']);
+        $router->post('/voyageurs/@id:[0-9]+', [CustomerController::class, 'update']);
+        $router->get('/voyageurs/@id:[0-9]+/supprimer', [CustomerController::class, 'confirmDelete']);
+        $router->post('/voyageurs/@id:[0-9]+/supprimer', [CustomerController::class, 'destroy']);
+
         $router->get('/posts', [PostController::class, 'index'])->addMiddleware([RequireRoleMiddleware::class]);
         $router->get('/posts/@id:[0-9]+', [PostController::class, 'show'])->addMiddleware([RequireRoleMiddleware::class]);
 

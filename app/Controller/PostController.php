@@ -35,6 +35,7 @@ class PostController
         $posts = $post->orderByColumn('id', 'DESC')->findAll();
 
         $this->app->render('posts/index', [
+            'title' => "Posts — RideM'lamina",
             'posts' => $posts,
         ]);
     }
@@ -53,6 +54,7 @@ class PostController
         }
 
         $this->app->render('posts/show', [
+            'title' => $post->title . " — RideM'lamina",
             'post' => $post,
         ]);
     }

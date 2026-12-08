@@ -32,6 +32,7 @@ class HomeController
     public function index(): void
     {
         $this->app->render('welcome', [
+            'title' => "Accueil — RideM'lamina",
             'message' => 'You are gonna do great things!',
             'env' => $this->config->env(),
             'debug' => $this->config->isDebug(),
