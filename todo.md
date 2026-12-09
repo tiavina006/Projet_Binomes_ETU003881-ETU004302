@@ -117,15 +117,15 @@ Chaque membre travaille sur ses propres fichiers et branches Git afin de limiter
 
 ### Gestion des réservations
 
-- [ ] Développer la création d'une réservation avec plusieurs lignes dans une transaction SQL.
-- [ ] Contrôler les places disponibles et empêcher le stock de devenir négatif.
-- [ ] Mettre à jour le nombre de places disponibles après chaque réservation.
-- [ ] Développer la liste des réservations avec pagination.
-- [ ] Ajouter le tri, la recherche et les filtres par statut et date.
-- [ ] Créer la fiche détaillée d'une réservation.
-- [ ] Gérer le cas d'un identifiant de réservation inexistant avec une erreur 404.
-- [ ] Développer l'annulation et la suppression avec confirmation.
-- [ ] Protéger les formulaires contre le double envoi.
+- [x] Développer la création d'une réservation avec plusieurs lignes dans une transaction SQL.
+- [x] Contrôler les places disponibles et empêcher le stock de devenir négatif.
+- [x] Mettre à jour le nombre de places disponibles après chaque réservation.
+- [x] Développer la liste des réservations avec pagination.
+- [x] Ajouter le tri, la recherche et les filtres par statut et date.
+- [x] Créer la fiche détaillée d'une réservation.
+- [x] Gérer le cas d'un identifiant de réservation inexistant avec une erreur 404.
+- [x] Développer l'annulation et la suppression avec confirmation.
+- [x] Protéger les formulaires contre le double envoi.
 
 ### Tableau de bord
 

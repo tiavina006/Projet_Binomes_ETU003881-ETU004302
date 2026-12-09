@@ -27,6 +27,7 @@ $statusLabels = [
             <p class="muted" style="margin:0;">Fiche voyageur #<?= $e((string) $id) ?></p>
         </div>
         <div class="actions">
+            <a class="btn btn-primary" href="<?= $e($base . 'reservations/nouveau?' . http_build_query(['client_id' => $id])) ?>">Nouvelle réservation</a>
             <a class="btn btn-secondary" href="<?= $e($base . 'voyageurs/' . $id . '/modifier' . $returnParam) ?>">Modifier</a>
             <a class="btn btn-danger" href="<?= $e($base . 'voyageurs/' . $id . '/supprimer' . $returnParam) ?>">Supprimer</a>
         </div>
@@ -85,7 +86,7 @@ $statusLabels = [
                             $notes = (string) ($r['notes'] ?? '');
                         ?>
                         <tr>
-                            <td>#<?= $e((string) $rid) ?></td>
+                            <td><a href="<?= $e($base . 'reservations/' . $rid) ?>">#<?= $e((string) $rid) ?></a></td>
                             <td><?= $e($statutLabel) ?></td>
                             <td><?= $e($montantFmt) ?></td>
                             <td><?= $e((string) $nbLignes) ?></td>

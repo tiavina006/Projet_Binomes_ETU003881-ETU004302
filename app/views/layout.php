@@ -137,6 +137,7 @@ $flashData = (isset($flash) && is_array($flash)) ? $flash : null;
             <nav class="main-nav" aria-label="Navigation principale">
                 <a href="<?= $e($base) ?>">Accueil</a>
                 <a href="<?= $e($base) ?>voyageurs">Voyageurs</a>
+                <a href="<?= $e($base) ?>reservations">Réservations</a>
                 <a href="<?= $e($base) ?>trajets">Trajets</a>
                 <?php if (!empty($authData['authenticated'])): ?>
                     <?php if (in_array(($authData['role'] ?? ''), ['gestionnaire', 'administrateur'], true)): ?>
