@@ -12,9 +12,11 @@ use App\Controller\AccountController;
 use App\Controller\AuthController;
 use App\Controller\CategoryController;
 use App\Controller\CustomerController;
+use App\Controller\DashboardController;
 use App\Controller\HomeController;
 use App\Controller\PostController;
 use App\Controller\ProfileController;
+use App\Controller\ReservationController;
 use App\Controller\TripController;
 use App\Middleware\RequireAdminMiddleware;
 use App\Middleware\RequireManagerMiddleware;
@@ -45,6 +47,19 @@ $router->group('', function (Router $router) use ($config) {
         $router->post('/voyageurs/@id:[0-9]+', [CustomerController::class, 'update'])->addMiddleware([RequireRoleMiddleware::class]);
         $router->get('/voyageurs/@id:[0-9]+/supprimer', [CustomerController::class, 'confirmDelete'])->addMiddleware([RequireRoleMiddleware::class]);
         $router->post('/voyageurs/@id:[0-9]+/supprimer', [CustomerController::class, 'destroy'])->addMiddleware([RequireRoleMiddleware::class]);
+
+        // Reservations — accessibles aux utilisateurs connectes
+        $router->get('/reservations', [ReservationController::class, 'index'])->addMiddleware([RequireRoleMiddleware::class]);
+        $router->get('/reservations/nouveau', [ReservationController::class, 'createForm'])->addMiddleware([RequireRoleMiddleware::class]);
+        $router->post('/reservations', [ReservationController::class, 'store'])->addMiddleware([RequireRoleMiddleware::class]);
+        $router->get('/reservations/@id:[0-9]+', [ReservationController::class, 'show'])->addMiddleware([RequireRoleMiddleware::class]);
+        $router->get('/reservations/@id:[0-9]+/annuler', [ReservationController::class, 'confirmCancel'])->addMiddleware([RequireRoleMiddleware::class]);
+        $router->post('/reservations/@id:[0-9]+/annuler', [ReservationController::class, 'cancel'])->addMiddleware([RequireRoleMiddleware::class]);
+        $router->get('/reservations/@id:[0-9]+/supprimer', [ReservationController::class, 'confirmDelete'])->addMiddleware([RequireRoleMiddleware::class]);
+        $router->post('/reservations/@id:[0-9]+/supprimer', [ReservationController::class, 'destroy'])->addMiddleware([RequireRoleMiddleware::class]);
+
+        // Tableau de bord — gestionnaire/administrateur
+        $router->get('/tableau-de-bord', [DashboardController::class, 'index'])->addMiddleware([RequireManagerMiddleware::class]);
 
         // Trajets — consultation pour tout utilisateur connecte
         $router->get('/trajets', [TripController::class, 'index'])->addMiddleware([RequireRoleMiddleware::class]);

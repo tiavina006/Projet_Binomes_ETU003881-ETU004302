@@ -111,31 +111,31 @@ Chaque membre travaille sur ses propres fichiers et branches Git afin de limiter
 
 ### Gestion avancée des voyageurs
 
-- [ ] Ajouter la pagination côté serveur à la liste des voyageurs.
-- [ ] Ajouter le tri et la recherche.
-- [ ] Ajouter les filtres et conserver les paramètres au retour sur la liste.
+- [x] Ajouter la pagination côté serveur à la liste des voyageurs.
+- [x] Ajouter le tri et la recherche.
+- [x] Ajouter les filtres et conserver les paramètres au retour sur la liste.
 
 ### Gestion des réservations
 
-- [ ] Développer la création d'une réservation avec plusieurs lignes dans une transaction SQL.
-- [ ] Contrôler les places disponibles et empêcher le stock de devenir négatif.
-- [ ] Mettre à jour le nombre de places disponibles après chaque réservation.
-- [ ] Développer la liste des réservations avec pagination.
-- [ ] Ajouter le tri, la recherche et les filtres par statut et date.
-- [ ] Créer la fiche détaillée d'une réservation.
-- [ ] Gérer le cas d'un identifiant de réservation inexistant avec une erreur 404.
-- [ ] Développer l'annulation et la suppression avec confirmation.
-- [ ] Protéger les formulaires contre le double envoi.
+- [x] Développer la création d'une réservation avec plusieurs lignes dans une transaction SQL.
+- [x] Contrôler les places disponibles et empêcher le stock de devenir négatif.
+- [x] Mettre à jour le nombre de places disponibles après chaque réservation.
+- [x] Développer la liste des réservations avec pagination.
+- [x] Ajouter le tri, la recherche et les filtres par statut et date.
+- [x] Créer la fiche détaillée d'une réservation.
+- [x] Gérer le cas d'un identifiant de réservation inexistant avec une erreur 404.
+- [x] Développer l'annulation et la suppression avec confirmation.
+- [x] Protéger les formulaires contre le double envoi.
 
 ### Tableau de bord
 
-- [ ] Développer le tableau de bord pour les rôles Gestionnaire et Administrateur.
-- [ ] Afficher le nombre de réservations du jour.
-- [ ] Afficher le taux de remplissage.
-- [ ] Afficher les recettes.
-- [ ] Ajouter un graphique avec Chart.js.
-- [ ] Afficher la date de calcul des statistiques.
-- [ ] Vérifier que les totaux du tableau de bord correspondent à ceux des listes.
+- [x] Développer le tableau de bord pour les rôles Gestionnaire et Administrateur.
+- [x] Afficher le nombre de réservations du jour.
+- [x] Afficher le taux de remplissage.
+- [x] Afficher les recettes.
+- [x] Ajouter un graphique avec Chart.js.
+- [x] Afficher la date de calcul des statistiques.
+- [x] Vérifier que les totaux du tableau de bord correspondent à ceux des listes.
 
 ### Données de test
 
