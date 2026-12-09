@@ -10,6 +10,12 @@ $errs = (isset($errors) && is_array($errors)) ? $errors : [];
 $action = isset($formAction) ? (string) $formAction : ($base . 'voyageurs');
 $csrf = isset($csrf_token) ? (string) $csrf_token : '';
 $title = $isEdit ? "Modifier le voyageur — RideM'lamina" : "Nouveau voyageur — RideM'lamina";
+$returnTo = isset($returnTo) ? (string) $returnTo : '';
+$listUrl = $base . 'voyageurs' . ($returnTo !== '' ? '?' . $returnTo : '');
+$returnParam = $returnTo !== '' ? '?' . http_build_query(['return_to' => $returnTo]) : '';
+$cancelUrl = $isEdit && !empty($c['id'])
+    ? $base . 'voyageurs/' . (int) $c['id'] . $returnParam
+    : $listUrl;
 
 $field = function (string $name) use ($c): string {
     return isset($c[$name]) ? (string) $c[$name] : '';
@@ -22,7 +28,7 @@ $hasErr = function (string $name) use ($errs): bool {
 };
 ?>
 <div class="card" style="max-width: 760px;">
-    <p class="muted"><a href="<?= $e($base) ?>voyageurs">← Retour à la liste</a></p>
+    <p class="muted"><a href="<?= $e($listUrl) ?>">← Retour à la liste</a></p>
     <h1><?= $isEdit ? 'Modifier le voyageur' : 'Nouveau voyageur' ?></h1>
     <p class="muted">Les champs marqués d'un * sont obligatoires.</p>
 
@@ -35,6 +41,7 @@ $hasErr = function (string $name) use ($errs): bool {
 
     <form method="post" action="<?= $e($action) ?>" novalidate>
         <input type="hidden" name="csrf_token" value="<?= $e($csrf) ?>">
+        <input type="hidden" name="return_to" value="<?= $e($returnTo) ?>">
 
         <div class="field <?= $hasErr('prenom') ? 'has-error' : '' ?>">
             <label for="prenom">Prénom *</label>
@@ -69,7 +76,7 @@ $hasErr = function (string $name) use ($errs): bool {
 
         <div class="actions">
             <button class="btn btn-primary" type="submit"><?= $isEdit ? 'Enregistrer les modifications' : 'Créer le voyageur' ?></button>
-            <a class="btn btn-secondary" href="<?= $e($base) ?>voyageurs<?= $isEdit && !empty($c['id']) ? '/' . (int) $c['id'] : '' ?>">Annuler</a>
+            <a class="btn btn-secondary" href="<?= $e($cancelUrl) ?>">Annuler</a>
         </div>
     </form>
 </div>

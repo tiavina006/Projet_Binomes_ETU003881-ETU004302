@@ -111,9 +111,9 @@ Chaque membre travaille sur ses propres fichiers et branches Git afin de limiter
 
 ### Gestion avancée des voyageurs
 
-- [ ] Ajouter la pagination côté serveur à la liste des voyageurs.
-- [ ] Ajouter le tri et la recherche.
-- [ ] Ajouter les filtres et conserver les paramètres au retour sur la liste.
+- [x] Ajouter la pagination côté serveur à la liste des voyageurs.
+- [x] Ajouter le tri et la recherche.
+- [x] Ajouter les filtres et conserver les paramètres au retour sur la liste.
 
 ### Gestion des réservations
 
