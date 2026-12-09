@@ -12,6 +12,7 @@ use App\Controller\AccountController;
 use App\Controller\AuthController;
 use App\Controller\CategoryController;
 use App\Controller\CustomerController;
+use App\Controller\DashboardController;
 use App\Controller\HomeController;
 use App\Controller\PostController;
 use App\Controller\ProfileController;
@@ -56,6 +57,9 @@ $router->group('', function (Router $router) use ($config) {
         $router->post('/reservations/@id:[0-9]+/annuler', [ReservationController::class, 'cancel'])->addMiddleware([RequireRoleMiddleware::class]);
         $router->get('/reservations/@id:[0-9]+/supprimer', [ReservationController::class, 'confirmDelete'])->addMiddleware([RequireRoleMiddleware::class]);
         $router->post('/reservations/@id:[0-9]+/supprimer', [ReservationController::class, 'destroy'])->addMiddleware([RequireRoleMiddleware::class]);
+
+        // Tableau de bord — gestionnaire/administrateur
+        $router->get('/tableau-de-bord', [DashboardController::class, 'index'])->addMiddleware([RequireManagerMiddleware::class]);
 
         // Trajets — consultation pour tout utilisateur connecte
         $router->get('/trajets', [TripController::class, 'index'])->addMiddleware([RequireRoleMiddleware::class]);

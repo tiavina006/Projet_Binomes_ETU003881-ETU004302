@@ -129,13 +129,13 @@ Chaque membre travaille sur ses propres fichiers et branches Git afin de limiter
 
 ### Tableau de bord
 
-- [ ] Développer le tableau de bord pour les rôles Gestionnaire et Administrateur.
-- [ ] Afficher le nombre de réservations du jour.
-- [ ] Afficher le taux de remplissage.
-- [ ] Afficher les recettes.
-- [ ] Ajouter un graphique avec Chart.js.
-- [ ] Afficher la date de calcul des statistiques.
-- [ ] Vérifier que les totaux du tableau de bord correspondent à ceux des listes.
+- [x] Développer le tableau de bord pour les rôles Gestionnaire et Administrateur.
+- [x] Afficher le nombre de réservations du jour.
+- [x] Afficher le taux de remplissage.
+- [x] Afficher les recettes.
+- [x] Ajouter un graphique avec Chart.js.
+- [x] Afficher la date de calcul des statistiques.
+- [x] Vérifier que les totaux du tableau de bord correspondent à ceux des listes.
 
 ### Données de test
 
