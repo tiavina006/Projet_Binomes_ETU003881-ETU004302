@@ -14,8 +14,11 @@
  * the raw array and no $app. Skip full wiring in that CLI context.
  */
 
+use App\Utils\AuditLog;
 use App\Utils\Config;
 use App\Utils\DatabaseFactory;
+use App\Utils\Mailer;
+use App\Utils\MailerInterface;
 use Dice\Dice;
 use flight\database\SimplePdo;
 use flight\debug\tracy\TracyExtensionLoader;
@@ -89,6 +92,16 @@ if (PHP_SAPI === 'cli') {
 
 $session = new Session($sessionOptions);
 
+// ---------------------------------------------------------------------------
+// Transactional e-mail + audit journal
+// ---------------------------------------------------------------------------
+$mailer = new Mailer($config);
+
+$auditLog = null;
+if ($db instanceof SimplePdo) {
+    $auditLog = new AuditLog($app, $db, $session);
+}
+
 $auth = [
     'authenticated' => $session->get('auth.user_id') !== null,
     'name' => (string) $session->get('auth.name', ''),
@@ -143,10 +156,15 @@ $substitutions = [
     Engine::class => $app,
     Config::class => $config,
     Session::class => $session,
+    MailerInterface::class => $mailer,
 ];
 
 if ($db instanceof SimplePdo) {
     $substitutions[SimplePdo::class] = $db;
+}
+
+if ($auditLog instanceof AuditLog) {
+    $substitutions[AuditLog::class] = $auditLog;
 }
 
 $container = $container->addRule('*', [

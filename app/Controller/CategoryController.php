@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Utils\AuditLog;
 use flight\database\SimplePdo;
 use flight\Engine;
 use flight\Session;
@@ -11,12 +12,14 @@ use flight\Session;
 class CategoryController extends BaseController
 {
     private SimplePdo $db;
+    private ?AuditLog $auditLog;
 
     /** @param Engine $app */
-    public function __construct(Engine $app, SimplePdo $db, Session $session)
+    public function __construct(Engine $app, SimplePdo $db, Session $session, ?AuditLog $auditLog = null)
     {
         parent::__construct($app, $session);
         $this->db = $db;
+        $this->auditLog = $auditLog;
     }
 
     public function index(): void
@@ -212,8 +215,21 @@ class CategoryController extends BaseController
             return;
         }
 
+        $this->audit('category.deleted', $id, ['nom' => (string) ($category['nom'] ?? '')]);
+
         $this->flash('success', 'Catégorie supprimée avec succès.');
         $this->redirectTo('categories');
+    }
+
+    /**
+     * @param array<string,mixed> $details
+     */
+    private function audit(string $action, int $entityId, array $details = []): void
+    {
+        if ($this->auditLog === null) {
+            return;
+        }
+        $this->auditLog->record($action, 'categorie', $entityId, $details);
     }
 
     /**

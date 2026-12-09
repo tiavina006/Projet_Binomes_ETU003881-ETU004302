@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Utils\AuditLog;
 use flight\database\SimplePdo;
 use flight\Engine;
 use flight\Session;
@@ -13,12 +14,14 @@ class AccountController extends BaseController
     private const ROLES = ['guichetier', 'gestionnaire', 'administrateur'];
 
     private SimplePdo $db;
+    private ?AuditLog $auditLog;
 
     /** @param Engine $app */
-    public function __construct(Engine $app, SimplePdo $db, Session $session)
+    public function __construct(Engine $app, SimplePdo $db, Session $session, ?AuditLog $auditLog = null)
     {
         parent::__construct($app, $session);
         $this->db = $db;
+        $this->auditLog = $auditLog;
     }
 
     public function index(): void
@@ -137,6 +140,12 @@ class AccountController extends BaseController
             [$role, $id]
         );
 
+        $this->audit('account.role_changed', $id, [
+            'email' => (string) ($account['email'] ?? ''),
+            'ancien_role' => (string) ($account['role'] ?? ''),
+            'nouveau_role' => $role,
+        ]);
+
         $this->flash('success', 'Le rôle de ' . $account['nom'] . ' a été mis à jour.');
         $this->redirectTo('comptes');
     }
@@ -175,6 +184,11 @@ class AccountController extends BaseController
             [$newStatus, $id]
         );
 
+        $this->audit($newStatus === 1 ? 'account.activated' : 'account.deactivated', $id, [
+            'email' => (string) ($account['email'] ?? ''),
+            'actif' => $newStatus,
+        ]);
+
         $this->flash(
             'success',
             $isActive
@@ -196,5 +210,16 @@ class AccountController extends BaseController
         );
 
         return $this->rowOr404($row, "Le compte demandé n'existe pas.");
+    }
+
+    /**
+     * @param array<string,mixed> $details
+     */
+    private function audit(string $action, int $entityId, array $details = []): void
+    {
+        if ($this->auditLog === null) {
+            return;
+        }
+        $this->auditLog->record($action, 'utilisateur', $entityId, $details);
     }
 }

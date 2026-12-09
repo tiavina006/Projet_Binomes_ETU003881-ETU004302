@@ -39,6 +39,19 @@ return [
         'lifetime' => 7200,
         'cookie_secure' => false,
     ],
+    'mail' => [
+        // "log" writes messages to app/log/mail.log (local development).
+        // Use "mail" in production (configure PHP's mail transport / MTA).
+        'transport' => 'log',
+        'from_address' => 'no-reply@ridemlamina.local',
+        'from_name' => "RideM'lamina",
+    ],
+    'security' => [
+        // Lifetime of a single-use password reset link, in minutes.
+        'password_reset_ttl' => 60,
+        // Lifetime of an e-mail verification link, in hours.
+        'email_verification_ttl' => 24,
+    ],
     'runway' => [
         'index_root' => 'public/index.php',
         'app_root' => 'app/',

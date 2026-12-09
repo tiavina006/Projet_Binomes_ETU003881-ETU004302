@@ -9,6 +9,7 @@
  */
 
 use App\Controller\AccountController;
+use App\Controller\AuditLogController;
 use App\Controller\AuthController;
 use App\Controller\CategoryController;
 use App\Controller\CustomerController;
@@ -33,6 +34,13 @@ $router->group('', function (Router $router) use ($config) {
     $router->post('/login', [AuthController::class, 'login']);
     $router->post('/logout', [AuthController::class, 'logout']);
     $router->get('/acces-refuse', [AuthController::class, 'forbidden']);
+
+    // Mot de passe oublié / vérification d'adresse e-mail (jetons à usage unique)
+    $router->get('/mot-de-passe-oublie', [AuthController::class, 'forgotPasswordForm']);
+    $router->post('/mot-de-passe-oublie', [AuthController::class, 'sendResetLink']);
+    $router->get('/reinitialiser-mot-de-passe/@token', [AuthController::class, 'resetPasswordForm']);
+    $router->post('/reinitialiser-mot-de-passe', [AuthController::class, 'resetPassword']);
+    $router->get('/verifier-email/@token', [AuthController::class, 'verifyEmail']);
 
     // Posts demo requires SimplePdo (PostController). Skip when DB is disabled.
     if (DatabaseFactory::isEnabled($config)) {
@@ -75,6 +83,9 @@ $router->group('', function (Router $router) use ($config) {
         $router->get('/comptes', [AccountController::class, 'index'])->addMiddleware([RequireAdminMiddleware::class]);
         $router->post('/comptes/@id:[0-9]+/role', [AccountController::class, 'updateRole'])->addMiddleware([RequireAdminMiddleware::class]);
         $router->post('/comptes/@id:[0-9]+/statut', [AccountController::class, 'toggleStatus'])->addMiddleware([RequireAdminMiddleware::class]);
+
+        // Journal des actions — administrateur uniquement
+        $router->get('/journal', [AuditLogController::class, 'index'])->addMiddleware([RequireAdminMiddleware::class]);
 
         $router->get('/posts', [PostController::class, 'index'])->addMiddleware([RequireRoleMiddleware::class]);
         $router->get('/posts/@id:[0-9]+', [PostController::class, 'show'])->addMiddleware([RequireRoleMiddleware::class]);

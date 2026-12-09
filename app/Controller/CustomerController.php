@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Utils\AuditLog;
 use flight\database\SimplePdo;
 use flight\Engine;
 use flight\Session;
@@ -14,13 +15,15 @@ class CustomerController
     private $app;
     private SimplePdo $db;
     private Session $session;
+    private ?AuditLog $auditLog;
 
     /** @param Engine $app */
-    public function __construct(Engine $app, SimplePdo $db, Session $session)
+    public function __construct(Engine $app, SimplePdo $db, Session $session, ?AuditLog $auditLog = null)
     {
         $this->app = $app;
         $this->db = $db;
         $this->session = $session;
+        $this->auditLog = $auditLog;
     }
 
     public function index(): void
@@ -220,6 +223,12 @@ class CustomerController
             return;
         }
 
+        $this->audit('customer.deleted', $id, [
+            'prenom' => (string) ($customer['prenom'] ?? ''),
+            'nom' => (string) ($customer['nom'] ?? ''),
+            'telephone' => (string) ($customer['telephone'] ?? ''),
+        ]);
+
         $this->flash('success', 'Voyageur supprimé avec succès.');
         $this->app->redirect($this->baseUrl() . 'voyageurs');
     }
@@ -396,5 +405,16 @@ class CustomerController
     {
         $base = (string) $this->app->get('flight.base_url');
         return rtrim($base, '/') . '/';
+    }
+
+    /**
+     * @param array<string,mixed> $details
+     */
+    private function audit(string $action, int $entityId, array $details = []): void
+    {
+        if ($this->auditLog === null) {
+            return;
+        }
+        $this->auditLog->record($action, 'client', $entityId, $details);
     }
 }
