@@ -10,12 +10,12 @@ use flight\Session;
 
 class CustomerController
 {
-    /** @var Engine<object> */
+    /** @var Engine */
     private $app;
     private SimplePdo $db;
     private Session $session;
 
-    /** @param Engine<object> $app */
+    /** @param Engine $app */
     public function __construct(Engine $app, SimplePdo $db, Session $session)
     {
         $this->app = $app;
@@ -357,7 +357,6 @@ class CustomerController
      */
     private function render(string $template, array $data = [], int $status = 200): void
     {
-        $this->ensureAuthForDev();
         if ($status !== 200) {
             $this->app->response()->status($status);
         }
@@ -365,17 +364,6 @@ class CustomerController
         $data['csrf_token'] = $this->csrfToken();
         $data['base_url'] = $this->baseUrl();
         $this->app->render($template, $data);
-    }
-
-    private function ensureAuthForDev(): void
-    {
-        if ($this->session->get('auth.user_id') !== null) {
-            return;
-        }
-        // Faux utilisateur codé en dur en attendant la livraison de require_role().
-        $this->session->set('auth.user_id', 0);
-        $this->session->set('auth.name', 'Utilisateur test');
-        $this->session->set('auth.role', 'gestionnaire');
     }
 
     /**

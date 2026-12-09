@@ -10,13 +10,13 @@ use flight\Session;
 
 class AuthController
 {
-    /** @var Engine<object> */
+    /** @var Engine */
     private $app;
 
     private SimplePdo $db;
     private Session $session;
 
-    /** @param Engine<object> $app */
+    /** @param Engine $app */
     public function __construct(Engine $app, SimplePdo $db, Session $session)
     {
         $this->app = $app;
@@ -36,11 +36,11 @@ class AuthController
     public function register(): void
     {
         $request = $this->app->request();
-        $nom = trim((string) $request->data->nom);
-        $email = strtolower(trim((string) $request->data->email));
-        $password = (string) $request->data->password;
+        $nom = trim((string) $request->data['nom']);
+        $email = strtolower(trim((string) $request->data['email']));
+        $password = (string) $request->data['password'];
 
-        if (!$this->validCsrf((string) $request->data->csrf_token)) {
+        if (!$this->validCsrf((string) $request->data['csrf_token'])) {
             $this->renderAuth('auth/register', 'Inscription', 'Votre session a expiré. Veuillez réessayer.', ['nom' => $nom, 'email' => $email]);
             return;
         }
@@ -77,10 +77,10 @@ class AuthController
     public function login(): void
     {
         $request = $this->app->request();
-        $email = strtolower(trim((string) $request->data->email));
-        $password = (string) $request->data->password;
+        $email = strtolower(trim((string) $request->data['email']));
+        $password = (string) $request->data['password'];
 
-        if (!$this->validCsrf((string) $request->data->csrf_token)) {
+        if (!$this->validCsrf((string) $request->data['csrf_token'])) {
             $this->renderAuth('auth/login', 'Connexion', 'Votre session a expiré. Veuillez réessayer.', ['email' => $email]);
             return;
         }
@@ -117,7 +117,7 @@ class AuthController
     public function logout(): void
     {
         $request = $this->app->request();
-        if (!$this->validCsrf((string) $request->data->csrf_token)) {
+        if (!$this->validCsrf((string) $request->data['csrf_token'])) {
             $this->session->set('flash', ['type' => 'error', 'message' => 'Impossible de terminer la déconnexion.']);
             $this->app->redirect($this->baseUrl());
             return;
@@ -135,6 +135,7 @@ class AuthController
         $this->app->render('auth/forbidden', ['title' => 'Accès refusé']);
     }
 
+    /** @param array<string,string> $values */
     private function renderAuth(string $template, string $title, string $error = '', array $values = []): void
     {
         $token = (string) $this->session->get('csrf_token', '');
@@ -157,6 +158,7 @@ class AuthController
         return $stored !== '' && hash_equals($stored, $submitted);
     }
 
+    /** @return array<string,mixed> */
     private function authViewData(): array
     {
         $userId = $this->session->get('auth.user_id');

@@ -9,14 +9,14 @@ use flight\Session;
 
 class RequireRoleMiddleware
 {
-    /** @var Engine<object> */
+    /** @var Engine */
     private $app;
     private Session $session;
 
     /** @var array<int,string> */
     private array $roles = [];
 
-    /** @param Engine<object> $app */
+    /** @param Engine $app */
     public function __construct(Engine $app, Session $session)
     {
         $this->app = $app;

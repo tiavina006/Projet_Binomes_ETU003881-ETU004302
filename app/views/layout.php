@@ -97,6 +97,31 @@ $flashData = (isset($flash) && is_array($flash)) ? $flash : null;
         tr:hover td { background: #fafcfe; }
         .empty-state { padding: var(--space-4); text-align: center; color: var(--muted); border: 1px dashed var(--border); border-radius: var(--radius); background: #fcfdff; }
 
+        .page-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-3); flex-wrap: wrap; margin-bottom: var(--space-3); }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-3); }
+        .filters { display: flex; gap: var(--space-3); align-items: flex-end; flex-wrap: wrap; margin-bottom: var(--space-3); padding: var(--space-3); background: var(--surface-alt); border: 1px solid var(--border); border-radius: var(--radius); }
+        .filters .field { flex: 1 1 180px; margin-bottom: 0; }
+        .filters-grid { flex-wrap: wrap; }
+        .filters-actions { flex: 0 0 auto; }
+        .detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-3); }
+        .detail-label { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; }
+        .detail-hint { font-size: 0.9rem; margin-top: 2px; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--space-3); margin-bottom: var(--space-3); }
+        .stat { padding: var(--space-3); background: var(--surface-alt); border: 1px solid var(--border); border-radius: var(--radius); }
+        .stat-value { font-size: 1.35rem; font-weight: 700; color: var(--primary-strong); }
+        .stat-label { color: var(--muted); font-size: 0.9rem; }
+
+        .badge { display: inline-block; padding: 0.2rem 0.55rem; border-radius: 999px; font-size: 0.82rem; font-weight: 600; }
+        .badge-success { background: var(--success-bg); color: #155b39; }
+        .badge-danger { background: var(--danger-bg); color: #8d2431; }
+        .badge-muted { background: var(--surface-alt); color: var(--muted); }
+
+        .pagination-bar { display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); flex-wrap: wrap; margin-top: var(--space-3); }
+        .pagination-summary { margin: 0; }
+        .pagination { display: flex; gap: var(--space-1); flex-wrap: wrap; align-items: center; }
+        .pagination-gap { padding: 0 var(--space-1); }
+        .btn-small { padding: 0.35rem 0.7rem; font-size: 0.9rem; }
+
         .site-footer { border-top: 1px solid var(--border); background: var(--surface); color: var(--muted); padding: var(--space-3) 0; font-size: 0.9rem; }
         .site-footer .container { display: flex; justify-content: space-between; gap: var(--space-2); flex-wrap: wrap; }
         code { background: #f0f4f8; padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.92em; }
@@ -112,9 +137,16 @@ $flashData = (isset($flash) && is_array($flash)) ? $flash : null;
             <nav class="main-nav" aria-label="Navigation principale">
                 <a href="<?= $e($base) ?>">Accueil</a>
                 <a href="<?= $e($base) ?>voyageurs">Voyageurs</a>
+                <a href="<?= $e($base) ?>trajets">Trajets</a>
                 <?php if (!empty($authData['authenticated'])): ?>
-                    <a href="<?= $e($base) ?>posts">Démo posts</a>
-                    <?php if (($authData['role'] ?? '') === 'administrateur'): ?><a href="<?= $e($base) ?>api/posts">API</a><?php endif; ?>
+                    <?php if (in_array(($authData['role'] ?? ''), ['gestionnaire', 'administrateur'], true)): ?>
+                        <a href="<?= $e($base) ?>categories">Catégories</a>
+                    <?php endif; ?>
+                    <?php if (($authData['role'] ?? '') === 'administrateur'): ?>
+                        <a href="<?= $e($base) ?>comptes">Comptes</a>
+                        <a href="<?= $e($base) ?>api/posts">API</a>
+                    <?php endif; ?>
+                    <a href="<?= $e($base) ?>profil">Mon profil</a>
                     <span class="muted"><?= $e($authData['name'] ?? '') ?> (<?= $e($authData['role'] ?? '') ?>)</span>
                     <form method="post" action="<?= $e($base) ?>logout" style="display:inline">
                         <input type="hidden" name="csrf_token" value="<?= $e($csrf) ?>">

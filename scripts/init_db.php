@@ -103,6 +103,14 @@ try {
             }
         }
 
+        if ($base === 'seed_trips.sql') {
+            $count = (int) $pdo->query('SELECT COUNT(*) FROM trajets')->fetchColumn();
+            if ($count > 0) {
+                out('Seed ignore (trajets deja presents): ' . $base);
+                continue;
+            }
+        }
+
         $pdo->exec($seedSql);
         out('Seed applique: ' . $base);
         $appliedSeeds++;
