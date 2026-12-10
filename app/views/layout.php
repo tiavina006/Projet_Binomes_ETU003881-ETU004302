@@ -146,6 +146,7 @@ $flashData = (isset($flash) && is_array($flash)) ? $flash : null;
                     <?php endif; ?>
                     <?php if (($authData['role'] ?? '') === 'administrateur'): ?>
                         <a href="<?= $e($base) ?>comptes">Comptes</a>
+                        <a href="<?= $e($base) ?>journal">Journal</a>
                         <a href="<?= $e($base) ?>api/posts">API</a>
                     <?php endif; ?>
                     <a href="<?= $e($base) ?>profil">Mon profil</a>

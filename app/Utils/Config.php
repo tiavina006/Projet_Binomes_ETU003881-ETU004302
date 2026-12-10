@@ -33,6 +33,11 @@ final class Config
         'DB_USERNAME' => 'database.user',
         'DB_PASSWORD' => 'database.password',
         'DB_SQLITE_PATH' => 'database.file_path',
+        'MAIL_TRANSPORT' => 'mail.transport',
+        'MAIL_FROM_ADDRESS' => 'mail.from_address',
+        'MAIL_FROM_NAME' => 'mail.from_name',
+        'PASSWORD_RESET_TTL' => 'security.password_reset_ttl',
+        'EMAIL_VERIFICATION_TTL' => 'security.email_verification_ttl',
     ];
 
     /**

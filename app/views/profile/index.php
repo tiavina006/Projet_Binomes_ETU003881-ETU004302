@@ -23,6 +23,7 @@ $roleLabels = [
 $role = (string) ($user['role'] ?? '');
 $roleLabel = $roleLabels[$role] ?? $role;
 $isActive = (int) ($user['actif'] ?? 0) === 1;
+$emailVerified = (int) ($user['email_verifie'] ?? 1) === 1;
 $title = "Mon profil — RideM'lamina";
 
 $hasError = function (array $errors, string $name): bool {
@@ -54,6 +55,16 @@ $errorText = function (array $errors, string $name): string {
         <div>
             <div class="muted detail-label">Compte créé le</div>
             <div><?= $e((string) ($user['cree_le'] ?? '—')) ?></div>
+        </div>
+        <div>
+            <div class="muted detail-label">Adresse e-mail</div>
+            <div>
+                <?php if ($emailVerified): ?>
+                    <span class="badge badge-success">Vérifiée</span>
+                <?php else: ?>
+                    <span class="badge badge-muted">Non vérifiée</span>
+                <?php endif; ?>
+            </div>
         </div>
     </div>
 </div>
@@ -89,8 +100,8 @@ $errorText = function (array $errors, string $name): string {
     <h2>Adresse e-mail</h2>
     <p class="muted">
         Le changement d'adresse e-mail est une opération sensible : il est demandé de confirmer
-        votre mot de passe actuel. Une vérification par e-mail (lien de confirmation) est
-        <strong>un point ouvert</strong> du projet et pourra être ajoutée ultérieurement.
+        votre mot de passe actuel. La vérification par e-mail est proposée à l'inscription ;
+        après un changement d'adresse, celle-ci est marquée « non vérifiée ».
     </p>
 
     <?php if (count($emailErrors) > 0): ?>

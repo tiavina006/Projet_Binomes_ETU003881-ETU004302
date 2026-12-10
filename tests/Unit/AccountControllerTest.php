@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Unit;
 
 use App\Controller\AccountController;
+use App\Utils\AuditLog;
 use Tests\Support\AppTestCase;
 
 class AccountControllerTest extends AppTestCase
@@ -28,6 +29,19 @@ class AccountControllerTest extends AppTestCase
                 actif INTEGER NOT NULL DEFAULT 1,
                 cree_le TEXT NOT NULL DEFAULT (datetime('now')),
                 modifie_le TEXT NOT NULL DEFAULT (datetime('now'))
+            );
+            CREATE TABLE audit_logs (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                utilisateur_id INTEGER,
+                utilisateur_nom TEXT,
+                utilisateur_role TEXT,
+                action TEXT NOT NULL,
+                entite TEXT,
+                entite_id INTEGER,
+                details TEXT,
+                ip TEXT,
+                user_agent TEXT,
+                cree_le TEXT NOT NULL DEFAULT (datetime('now'))
             )"
         );
 
@@ -72,13 +86,28 @@ class AccountControllerTest extends AppTestCase
             'form_token' => 'token',
         ]);
 
-        $controller = new AccountController($this->app, $this->db, $this->session);
+        $controller = new AccountController(
+            $this->app,
+            $this->db,
+            $this->session,
+            new AuditLog($this->app, $this->db, $this->session)
+        );
         $controller->updateRole($this->otherId);
 
         $this->assertSame(['/comptes'], $this->redirects);
         $this->assertSame(
             'gestionnaire',
             (string) $this->db->fetchField('SELECT role FROM utilisateurs WHERE id = ?', [$this->otherId])
+        );
+
+        $audit = $this->db->fetchRow(
+            "SELECT action, entite_id, details FROM audit_logs WHERE action = 'account.role_changed'"
+        );
+        $this->assertNotNull($audit);
+        $this->assertSame($this->otherId, (int) $audit['entite_id']);
+        $this->assertSame(
+            ['email' => 'guichet@example.test', 'ancien_role' => 'guichetier', 'nouveau_role' => 'gestionnaire'],
+            json_decode((string) $audit['details'], true)
         );
     }
 

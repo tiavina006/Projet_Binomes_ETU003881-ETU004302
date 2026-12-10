@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Utils\AuditLog;
 use flight\database\SimplePdo;
 use flight\Engine;
 use flight\Session;
@@ -11,12 +12,14 @@ use flight\Session;
 class TripController extends BaseController
 {
     private SimplePdo $db;
+    private ?AuditLog $auditLog;
 
     /** @param Engine $app */
-    public function __construct(Engine $app, SimplePdo $db, Session $session)
+    public function __construct(Engine $app, SimplePdo $db, Session $session, ?AuditLog $auditLog = null)
     {
         parent::__construct($app, $session);
         $this->db = $db;
+        $this->auditLog = $auditLog;
     }
 
     public function index(): void
@@ -319,8 +322,25 @@ class TripController extends BaseController
             return;
         }
 
+        $this->audit('trip.deleted', $id, [
+            'origine' => (string) ($trip['origine'] ?? ''),
+            'destination' => (string) ($trip['destination'] ?? ''),
+            'date_depart' => (string) ($trip['date_depart'] ?? ''),
+        ]);
+
         $this->flash('success', 'Trajet supprimé avec succès.');
         $this->redirectTo('trajets');
+    }
+
+    /**
+     * @param array<string,mixed> $details
+     */
+    private function audit(string $action, int $entityId, array $details = []): void
+    {
+        if ($this->auditLog === null) {
+            return;
+        }
+        $this->auditLog->record($action, 'trajet', $entityId, $details);
     }
 
     /**

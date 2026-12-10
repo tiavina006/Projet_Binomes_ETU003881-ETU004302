@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Unit;
 
 use App\Controller\TripController;
+use App\Utils\AuditLog;
 use Tests\Support\AppTestCase;
 
 class TripControllerTest extends AppTestCase
@@ -57,6 +58,19 @@ class TripControllerTest extends AppTestCase
                 total_ligne_centimes INTEGER NOT NULL DEFAULT 0,
                 cree_le TEXT NOT NULL DEFAULT (datetime('now')),
                 modifie_le TEXT NOT NULL DEFAULT (datetime('now'))
+            );
+            CREATE TABLE audit_logs (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                utilisateur_id INTEGER,
+                utilisateur_nom TEXT,
+                utilisateur_role TEXT,
+                action TEXT NOT NULL,
+                entite TEXT,
+                entite_id INTEGER,
+                details TEXT,
+                ip TEXT,
+                user_agent TEXT,
+                cree_le TEXT NOT NULL DEFAULT (datetime('now'))
             );"
         );
 
@@ -229,5 +243,35 @@ class TripControllerTest extends AppTestCase
         $data = $this->lastRenderedData();
         $this->assertArrayHasKey('places_total', $data['errors']);
         $this->assertStringContainsString('3 place', (string) $data['errors']['places_total']);
+    }
+
+    public function testDestroyDeletesTripAndAudits(): void
+    {
+        $tripId = (int) $this->db->fetchField('SELECT MIN(id) FROM trajets');
+
+        $this->withSession(['csrf_token' => 'csrf', 'form_tokens' => ['trip_delete_' . $tripId => 'token']]);
+        $this->withRequest([], ['csrf_token' => 'csrf', 'form_token' => 'token']);
+
+        $controller = new TripController(
+            $this->app,
+            $this->db,
+            $this->session,
+            new AuditLog($this->app, $this->db, $this->session)
+        );
+        $controller->destroy($tripId);
+
+        $this->assertSame(['/trajets'], $this->redirects);
+        $this->assertSame(14, (int) $this->db->fetchField('SELECT COUNT(*) FROM trajets'));
+
+        $audit = $this->db->fetchRow(
+            "SELECT action, entite, entite_id, details FROM audit_logs WHERE action = 'trip.deleted'"
+        );
+        $this->assertNotNull($audit);
+        $this->assertSame('trajet', (string) $audit['entite']);
+        $this->assertSame($tripId, (int) $audit['entite_id']);
+        $details = json_decode((string) $audit['details'], true);
+        $this->assertIsArray($details);
+        $this->assertSame('Antananarivo', $details['origine']);
+        $this->assertSame('Mahajanga', $details['destination']);
     }
 }
