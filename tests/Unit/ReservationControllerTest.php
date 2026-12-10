@@ -21,7 +21,8 @@ class ReservationControllerTest extends AppTestCase
                 courriel TEXT,
                 adresse TEXT,
                 cree_le TEXT NOT NULL DEFAULT (datetime('now')),
-                modifie_le TEXT NOT NULL DEFAULT (datetime('now'))
+                modifie_le TEXT NOT NULL DEFAULT (datetime('now')),
+                deleted_at TEXT
             );
             CREATE TABLE trajets (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -42,7 +43,8 @@ class ReservationControllerTest extends AppTestCase
                 montant_total_centimes INTEGER NOT NULL DEFAULT 0 CHECK (montant_total_centimes >= 0),
                 notes TEXT,
                 cree_le TEXT NOT NULL DEFAULT (datetime('now')),
-                modifie_le TEXT NOT NULL DEFAULT (datetime('now'))
+                modifie_le TEXT NOT NULL DEFAULT (datetime('now')),
+                deleted_at TEXT
             );
             CREATE TABLE lignes_reservation (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -53,6 +55,19 @@ class ReservationControllerTest extends AppTestCase
                 total_ligne_centimes INTEGER NOT NULL DEFAULT 0,
                 cree_le TEXT NOT NULL DEFAULT (datetime('now')),
                 modifie_le TEXT NOT NULL DEFAULT (datetime('now'))
+            );
+            CREATE TABLE utilisateurs (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                nom TEXT NOT NULL
+            );
+            CREATE TABLE historique_reservations (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                reservation_id INTEGER NOT NULL REFERENCES reservations(id) ON DELETE CASCADE,
+                ancien_statut TEXT,
+                nouveau_statut TEXT NOT NULL,
+                utilisateur_id INTEGER,
+                commentaire TEXT,
+                cree_le TEXT NOT NULL DEFAULT (datetime('now'))
             );"
         );
     }
@@ -429,7 +444,7 @@ class ReservationControllerTest extends AppTestCase
         );
     }
 
-    public function testDestroyRemovesReservationAndRestoresSeats(): void
+    public function testDestroyMovesReservationToTrashAndRestoresSeats(): void
     {
         $clientId = $this->seedClient('Alice', 'Martin', '0341111111');
         $tripId = $this->seedTrip('Antananarivo', 'Antsirabe', 2500000, 10, 10);
@@ -438,6 +453,7 @@ class ReservationControllerTest extends AppTestCase
         $this->withSession([
             'csrf_token' => 'csrf',
             'form_tokens' => ['reservation_delete_' . $reservationId => 'token'],
+            'auth.user_id' => 7,
         ]);
         $this->withRequest([], ['csrf_token' => 'csrf', 'form_token' => 'token']);
 
@@ -445,12 +461,19 @@ class ReservationControllerTest extends AppTestCase
         $controller->destroy($reservationId);
 
         $this->assertSame(['/reservations'], $this->redirects);
-        $this->assertSame(0, (int) $this->db->fetchField('SELECT COUNT(*) FROM reservations'));
-        $this->assertSame(0, (int) $this->db->fetchField('SELECT COUNT(*) FROM lignes_reservation'));
-        $this->assertSame(
-            10,
-            (int) $this->db->fetchField('SELECT places_disponibles FROM trajets WHERE id = ?', [$tripId])
+        $this->assertSame(1, (int) $this->db->fetchField('SELECT COUNT(*) FROM reservations'));
+        $this->assertNotSame('', (string) $this->db->fetchField('SELECT deleted_at FROM reservations WHERE id = ?', [$reservationId]));
+        $this->assertSame('annulee', (string) $this->db->fetchField('SELECT statut FROM reservations WHERE id = ?', [$reservationId]));
+        $this->assertSame(1, (int) $this->db->fetchField('SELECT COUNT(*) FROM lignes_reservation WHERE reservation_id = ?', [$reservationId]));
+        $this->assertSame(10, (int) $this->db->fetchField('SELECT places_disponibles FROM trajets WHERE id = ?', [$tripId]));
+
+        $history = $this->db->fetchAll(
+            'SELECT ancien_statut, nouveau_statut, commentaire FROM historique_reservations WHERE reservation_id = ? ORDER BY id ASC',
+            [$reservationId]
         );
+        $this->assertCount(1, $history);
+        $this->assertSame('en_attente', (string) $history[0]['ancien_statut']);
+        $this->assertSame('annulee', (string) $history[0]['nouveau_statut']);
     }
 
     public function testDestroyOfCancelledReservationDoesNotRestoreSeatsTwice(): void
@@ -469,11 +492,9 @@ class ReservationControllerTest extends AppTestCase
         $controller = new ReservationController($this->app, $this->db, $this->session);
         $controller->destroy($reservationId);
 
-        $this->assertSame(0, (int) $this->db->fetchField('SELECT COUNT(*) FROM reservations'));
-        $this->assertSame(
-            10,
-            (int) $this->db->fetchField('SELECT places_disponibles FROM trajets WHERE id = ?', [$tripId])
-        );
+        $this->assertSame(1, (int) $this->db->fetchField('SELECT COUNT(*) FROM reservations'));
+        $this->assertNotSame('', (string) $this->db->fetchField('SELECT deleted_at FROM reservations WHERE id = ?', [$reservationId]));
+        $this->assertSame(10, (int) $this->db->fetchField('SELECT places_disponibles FROM trajets WHERE id = ?', [$tripId]));
     }
 
     public function testReturnToCannotRedirectSomewhereElse(): void
@@ -496,5 +517,49 @@ class ReservationControllerTest extends AppTestCase
         $controller->destroy($reservationId);
 
         $this->assertSame(['/reservations'], $this->redirects);
+    }
+
+    public function testRestoreMovesReservationOutOfTrashAndConsumesSeats(): void
+    {
+        $clientId = $this->seedClient('Alice', 'Martin', '0341111111');
+        $tripId = $this->seedTrip('Antananarivo', 'Antsirabe', 2500000, 10, 10);
+        $reservationId = $this->seedReservation($clientId, [[$tripId, 2]]);
+        $this->db->runQuery("UPDATE reservations SET statut = 'annulee', deleted_at = datetime('now') WHERE id = ?", [$reservationId]);
+        $this->db->runQuery('UPDATE trajets SET places_disponibles = 10 WHERE id = ?', [$tripId]);
+
+        $this->withSession(['csrf_token' => 'csrf', 'auth.user_id' => 3]);
+        $this->withRequest([], ['csrf_token' => 'csrf']);
+
+        $controller = new ReservationController($this->app, $this->db, $this->session);
+        $controller->restore($reservationId);
+
+        $this->assertSame(['/reservations/' . $reservationId], $this->redirects);
+        $this->assertSame('', (string) ($this->db->fetchField('SELECT deleted_at FROM reservations WHERE id = ?', [$reservationId]) ?? ''));
+        $this->assertSame('en_attente', (string) $this->db->fetchField('SELECT statut FROM reservations WHERE id = ?', [$reservationId]));
+        $this->assertSame(8, (int) $this->db->fetchField('SELECT places_disponibles FROM trajets WHERE id = ?', [$tripId]));
+
+        $history = $this->db->fetchAll('SELECT ancien_statut, nouveau_statut, commentaire FROM historique_reservations WHERE reservation_id = ? ORDER BY id DESC LIMIT 1', [$reservationId]);
+        $this->assertSame('annulee', (string) $history[0]['ancien_statut']);
+        $this->assertSame('en_attente', (string) $history[0]['nouveau_statut']);
+    }
+
+    public function testRestoreFailsWhenSeatsAreNoLongerAvailable(): void
+    {
+        $clientId = $this->seedClient('Alice', 'Martin', '0341111111');
+        $tripId = $this->seedTrip('Antananarivo', 'Antsirabe', 2500000, 10, 10);
+        $reservationId = $this->seedReservation($clientId, [[$tripId, 2]], 'annulee');
+        $this->db->runQuery("UPDATE reservations SET deleted_at = datetime('now') WHERE id = ?", [$reservationId]);
+        $this->db->runQuery("UPDATE trajets SET places_disponibles = 1 WHERE id = ?", [$tripId]);
+
+        $this->withSession(['csrf_token' => 'csrf']);
+        $this->withRequest([], ['csrf_token' => 'csrf']);
+
+        $controller = new ReservationController($this->app, $this->db, $this->session);
+        $controller->restore($reservationId);
+
+        $this->assertSame(['/reservations/corbeille'], $this->redirects);
+        $this->assertNotSame('', (string) $this->db->fetchField('SELECT deleted_at FROM reservations WHERE id = ?', [$reservationId]));
+        $this->assertSame(1, (int) $this->db->fetchField('SELECT places_disponibles FROM trajets WHERE id = ?', [$tripId]));
+        $this->assertStringContainsString('Restauration impossible', (string) $this->session->get('flash')['message']);
     }
 }

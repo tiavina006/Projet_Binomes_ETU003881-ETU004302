@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Utils\AuditLog;
 use flight\database\SimplePdo;
 use flight\Engine;
 use flight\Session;
@@ -30,12 +31,14 @@ class ReservationController extends BaseController
     private const DEFAULT_DIR = 'desc';
 
     private SimplePdo $db;
+    private ?AuditLog $auditLog;
 
     /** @param Engine $app */
-    public function __construct(Engine $app, SimplePdo $db, Session $session)
+    public function __construct(Engine $app, SimplePdo $db, Session $session, ?AuditLog $auditLog = null)
     {
         parent::__construct($app, $session);
         $this->db = $db;
+        $this->auditLog = $auditLog;
     }
 
     public function index(): void
@@ -58,7 +61,7 @@ class ReservationController extends BaseController
         $page = max(1, (int) $this->queryParam('page', '1'));
         $perPage = 10;
 
-        $clauses = [];
+        $clauses = ['r.deleted_at IS NULL'];
         $params = [];
         if ($search !== '') {
             $like = '%' . $search . '%';
@@ -76,7 +79,7 @@ class ReservationController extends BaseController
             $clauses[] = 'substr(r.cree_le, 1, 10) = ?';
             $params[] = $date;
         }
-        $where = $clauses === [] ? '' : 'WHERE ' . implode(' AND ', $clauses);
+        $where = 'WHERE ' . implode(' AND ', $clauses);
 
         $total = (int) $this->db->fetchField(
             'SELECT COUNT(*)
@@ -121,6 +124,7 @@ class ReservationController extends BaseController
             'paginationBase' => $this->baseUrl() . 'reservations',
             'paginationQuery' => $listParams,
             'returnTo' => $returnTo,
+            'trashCount' => $this->trashCount(),
         ]);
     }
 
@@ -146,6 +150,7 @@ class ReservationController extends BaseController
             'lines' => $lines,
             'seats' => $seats,
             'computedTotal' => $total,
+            'history' => $this->reservationHistory($id),
             'returnTo' => $this->returnQuery(),
         ]);
     }
@@ -256,6 +261,8 @@ class ReservationController extends BaseController
                     );
                 }
 
+                $this->recordStatusChange($db, $reservationId, null, 'en_attente', 'Création de la réservation');
+
                 return $reservationId;
             });
         } catch (\DomainException $e) {
@@ -324,11 +331,12 @@ class ReservationController extends BaseController
         }
 
         try {
-            $this->db->transaction(function (SimplePdo $db) use ($id): void {
+            $this->db->transaction(function (SimplePdo $db) use ($id, $reservation): void {
+                $oldStatus = (string) ($reservation['statut'] ?? '');
                 $updated = $db->runQuery(
                     "UPDATE reservations
                      SET statut = 'annulee', modifie_le = datetime('now')
-                     WHERE id = ? AND statut <> 'annulee'",
+                     WHERE id = ? AND statut <> 'annulee' AND deleted_at IS NULL",
                     [$id]
                 );
                 if ($updated->rowCount() < 1) {
@@ -343,6 +351,8 @@ class ReservationController extends BaseController
                         (int) ($line['quantite'] ?? 0)
                     );
                 }
+
+                $this->recordStatusChange($db, $id, $oldStatus, 'annulee', 'Annulation de la réservation');
             });
         } catch (\DomainException $e) {
             $this->flash('error', $e->getMessage());
@@ -399,12 +409,18 @@ class ReservationController extends BaseController
 
         try {
             $this->db->transaction(function (SimplePdo $db) use ($id): void {
-                $row = $db->fetchRow('SELECT statut FROM reservations WHERE id = ?', [$id]);
+                $row = $db->fetchRow('SELECT statut, deleted_at FROM reservations WHERE id = ?', [$id]);
                 if ($row === null) {
                     throw new \DomainException("La réservation demandée n'existe plus.");
                 }
+                if ((string) ($row['deleted_at'] ?? '') !== '') {
+                    throw new \DomainException('Cette réservation est déjà dans la corbeille.');
+                }
 
-                if ((string) ($row['statut'] ?? '') !== 'annulee') {
+                $oldStatus = (string) ($row['statut'] ?? '');
+                $newStatus = $oldStatus === 'annulee' ? $oldStatus : 'annulee';
+
+                if ($oldStatus !== 'annulee') {
                     $lines = $db->fetchAll(
                         'SELECT trajet_id, quantite FROM lignes_reservation WHERE reservation_id = ?',
                         [$id]
@@ -418,8 +434,22 @@ class ReservationController extends BaseController
                     }
                 }
 
-                $db->runQuery('DELETE FROM lignes_reservation WHERE reservation_id = ?', [$id]);
-                $db->runQuery('DELETE FROM reservations WHERE id = ?', [$id]);
+                $db->runQuery(
+                    "UPDATE reservations
+                     SET statut = ?, deleted_at = datetime('now'), modifie_le = datetime('now')
+                     WHERE id = ? AND deleted_at IS NULL",
+                    [$newStatus, $id]
+                );
+
+                $this->recordStatusChange(
+                    $db,
+                    $id,
+                    $oldStatus,
+                    $newStatus,
+                    $oldStatus === 'annulee'
+                        ? 'Mise en corbeille de la réservation'
+                        : 'Annulation et mise en corbeille de la réservation'
+                );
             });
         } catch (\DomainException $e) {
             $this->flash('error', $e->getMessage());
@@ -431,7 +461,8 @@ class ReservationController extends BaseController
             return;
         }
 
-        $this->flash('success', 'Réservation supprimée avec succès.');
+        $this->audit('reservation.soft_deleted', $id);
+        $this->flash('success', 'Réservation déplacée dans la corbeille.');
         $this->redirectTo($this->listPath($returnTo));
     }
 
@@ -443,7 +474,7 @@ class ReservationController extends BaseController
     private function renderForm(array $reservation, array $lines, array $errors, int $status): void
     {
         $clientRows = $this->db->fetchAll(
-            'SELECT id, prenom, nom, telephone FROM clients ORDER BY nom ASC, prenom ASC'
+            'SELECT id, prenom, nom, telephone FROM clients WHERE deleted_at IS NULL ORDER BY nom ASC, prenom ASC'
         );
         $tripRows = $this->db->fetchAll(
             'SELECT id, origine, destination, date_depart, prix_centimes, places_total, places_disponibles
@@ -487,28 +518,227 @@ class ReservationController extends BaseController
         );
     }
 
+    public function trash(): void
+    {
+        $page = max(1, (int) $this->queryParam('page', '1'));
+        $perPage = 10;
+        $total = (int) $this->db->fetchField('SELECT COUNT(*) FROM reservations WHERE deleted_at IS NOT NULL');
+        $pagination = $this->paginationData($total, $page, $perPage);
+
+        $rows = $this->db->fetchAll(
+            'SELECT r.id, r.client_id, r.statut, r.montant_total_centimes, r.deleted_at, r.cree_le,
+                    cl.prenom AS client_prenom, cl.nom AS client_nom, cl.telephone AS client_telephone,
+                    COALESCE(SUM(lr.quantite), 0) AS places
+             FROM reservations r
+             LEFT JOIN clients cl ON cl.id = r.client_id
+             LEFT JOIN lignes_reservation lr ON lr.reservation_id = r.id
+             WHERE r.deleted_at IS NOT NULL
+             GROUP BY r.id, r.client_id, r.statut, r.montant_total_centimes, r.deleted_at, r.cree_le,
+                      cl.prenom, cl.nom, cl.telephone
+             ORDER BY r.deleted_at DESC, r.id DESC
+             LIMIT ? OFFSET ?',
+            [$pagination['perPage'], ($pagination['page'] - 1) * $pagination['perPage']]
+        );
+        $reservations = array_map(fn ($row): array => $this->rowToArray($row), $rows);
+
+        $this->renderPage('reservations/trash', [
+            'title' => "Corbeille réservations — RideM'lamina",
+            'reservations' => $reservations,
+            'pagination' => $pagination,
+            'paginationBase' => $this->baseUrl() . 'reservations/corbeille',
+            'paginationQuery' => [],
+        ]);
+    }
+
+    public function restore(int|string $id): void
+    {
+        $id = (int) $id;
+        $reservation = $this->findReservationRow($id, true);
+        if ($reservation === null) {
+            $this->notFoundPage("La réservation demandée n'existe pas ou a été supprimée.");
+            return;
+        }
+
+        if (!$this->validCsrf()) {
+            $this->flash('error', 'Votre session a expiré. Veuillez réessayer.');
+            $this->redirectTo('reservations/corbeille');
+            return;
+        }
+
+        if ((string) ($reservation['deleted_at'] ?? '') === '') {
+            $this->flash('error', "Cette réservation n'est pas dans la corbeille.");
+            $this->redirectTo('reservations/' . $id);
+            return;
+        }
+
+        try {
+            $this->db->transaction(function (SimplePdo $db) use ($id, $reservation): void {
+                $row = $db->fetchRow(
+                    'SELECT id, statut, deleted_at FROM reservations WHERE id = ?',
+                    [$id]
+                );
+                if ($row === null || (string) ($row['deleted_at'] ?? '') === '') {
+                    throw new \DomainException("Cette réservation n'est pas dans la corbeille.");
+                }
+
+                $lines = $db->fetchAll('SELECT trajet_id, quantite FROM lignes_reservation WHERE reservation_id = ?', [$id]);
+                foreach ($lines as $line) {
+                    $trajetId = (int) ($line['trajet_id'] ?? 0);
+                    $quantity = (int) ($line['quantite'] ?? 0);
+                    if ($trajetId <= 0 || $quantity <= 0) {
+                        continue;
+                    }
+                    $updated = $db->runQuery(
+                        "UPDATE trajets
+                         SET places_disponibles = places_disponibles - ?, modifie_le = datetime('now')
+                         WHERE id = ? AND places_disponibles >= ?",
+                        [$quantity, $trajetId, $quantity]
+                    );
+                    if ($updated->rowCount() < 1) {
+                        $trip = $db->fetchRow('SELECT origine, destination, places_disponibles FROM trajets WHERE id = ?', [$trajetId]);
+                        $label = trim((string) ($trip['origine'] ?? '') . ' → ' . (string) ($trip['destination'] ?? ''));
+                        $available = (int) ($trip['places_disponibles'] ?? 0);
+                        throw new \DomainException(
+                            'Restauration impossible : places insuffisantes pour le trajet '
+                            . ($label !== '' ? $label : '#' . $trajetId)
+                            . ' (' . $available . ' disponible(s), ' . $quantity . ' demandé(s)).'
+                        );
+                    }
+                }
+
+                $oldStatus = (string) ($reservation['statut'] ?? 'en_attente');
+                $newStatus = $oldStatus === 'annulee' ? 'en_attente' : $oldStatus;
+
+                $db->runQuery(
+                    "UPDATE reservations
+                     SET deleted_at = NULL, statut = ?, modifie_le = datetime('now')
+                     WHERE id = ? AND deleted_at IS NOT NULL",
+                    [$newStatus, $id]
+                );
+
+                $this->recordStatusChange(
+                    $db,
+                    $id,
+                    $oldStatus,
+                    $newStatus,
+                    $oldStatus === 'annulee'
+                        ? 'Restauration depuis la corbeille (réouverture en attente)'
+                        : 'Restauration depuis la corbeille'
+                );
+            });
+        } catch (\DomainException $e) {
+            $this->flash('error', $e->getMessage());
+            $this->redirectTo('reservations/corbeille');
+            return;
+        } catch (\Throwable $e) {
+            $this->flash('error', 'La restauration a échoué. Veuillez réessayer.');
+            $this->redirectTo('reservations/corbeille');
+            return;
+        }
+
+        $this->audit('reservation.restored', $id);
+        $this->flash('success', 'Réservation restaurée avec succès.');
+        $this->redirectTo('reservations/' . $id);
+    }
+
     /**
      * @return array<string,mixed>|null
      */
     private function findReservationOr404(int $id): ?array
     {
-        $row = $this->db->fetchRow(
-            'SELECT r.id, r.client_id, r.utilisateur_id, r.statut, r.montant_total_centimes,
-                    r.notes, r.cree_le, r.modifie_le,
-                    cl.prenom AS client_prenom, cl.nom AS client_nom,
-                    cl.telephone AS client_telephone, cl.courriel AS client_courriel
-             FROM reservations r
-             LEFT JOIN clients cl ON cl.id = r.client_id
-             WHERE r.id = ?',
-            [$id]
-        );
+        $row = $this->findReservationRow($id, false);
 
         if ($row === null) {
             $this->notFoundPage("La réservation demandée n'existe pas ou a été supprimée.");
             return null;
         }
 
-        return $this->rowToArray($row);
+        return $row;
+    }
+
+    /**
+     * @return array<string,mixed>|null
+     */
+    private function findReservationRow(int $id, bool $includeDeleted): ?array
+    {
+        $where = $includeDeleted ? 'WHERE r.id = ?' : 'WHERE r.id = ? AND r.deleted_at IS NULL';
+        $row = $this->db->fetchRow(
+            'SELECT r.id, r.client_id, r.utilisateur_id, r.statut, r.montant_total_centimes,
+                    r.notes, r.cree_le, r.modifie_le, r.deleted_at,
+                    cl.prenom AS client_prenom, cl.nom AS client_nom,
+                    cl.telephone AS client_telephone, cl.courriel AS client_courriel
+             FROM reservations r
+             LEFT JOIN clients cl ON cl.id = r.client_id
+             ' . $where,
+            [$id]
+        );
+
+        return $row === null ? null : $this->rowToArray($row);
+    }
+
+    private function trashCount(): int
+    {
+        $count = $this->db->fetchField('SELECT COUNT(*) FROM reservations WHERE deleted_at IS NOT NULL');
+        return is_numeric($count) ? (int) $count : 0;
+    }
+
+    /**
+     * @return array<int,array<string,mixed>>
+     */
+    private function reservationHistory(int $reservationId): array
+    {
+        $rows = $this->db->fetchAll(
+            'SELECT h.id, h.ancien_statut, h.nouveau_statut, h.utilisateur_id, h.commentaire, h.cree_le,
+                    u.nom AS utilisateur_nom
+             FROM historique_reservations h
+             LEFT JOIN utilisateurs u ON u.id = h.utilisateur_id
+             WHERE h.reservation_id = ?
+             ORDER BY h.cree_le DESC, h.id DESC',
+            [$reservationId]
+        );
+
+        return array_map(fn ($row): array => $this->rowToArray($row), $rows);
+    }
+
+    private function recordStatusChange(
+        SimplePdo $db,
+        int $reservationId,
+        ?string $oldStatus,
+        string $newStatus,
+        string $comment
+    ): void {
+        $userId = $this->session->get('auth.user_id');
+        $db->runQuery(
+            "INSERT INTO historique_reservations
+                (reservation_id, ancien_statut, nouveau_statut, utilisateur_id, commentaire, cree_le)
+             VALUES (?, ?, ?, ?, ?, datetime('now'))",
+            [
+                $reservationId,
+                $oldStatus,
+                $newStatus,
+                is_numeric($userId) ? (int) $userId : null,
+                $comment,
+            ]
+        );
+
+        if ($this->auditLog !== null) {
+            $this->auditLog->record('reservation.status_changed', 'reservation', $reservationId, [
+                'ancien_statut' => $oldStatus,
+                'nouveau_statut' => $newStatus,
+                'commentaire' => $comment,
+            ]);
+        }
+    }
+
+    /**
+     * @param array<string,mixed> $details
+     */
+    private function audit(string $action, int $entityId, array $details = []): void
+    {
+        if ($this->auditLog === null) {
+            return;
+        }
+        $this->auditLog->record($action, 'reservation', $entityId, $details);
     }
 
     /**
@@ -587,7 +817,7 @@ class ReservationController extends BaseController
         $clientId = (int) ($reservation['client_id'] ?? 0);
         if ($clientId <= 0) {
             $errors['client_id'] = 'Sélectionnez un voyageur.';
-        } elseif ($this->db->fetchField('SELECT id FROM clients WHERE id = ?', [$clientId]) === false) {
+        } elseif ($this->db->fetchField('SELECT id FROM clients WHERE id = ? AND deleted_at IS NULL', [$clientId]) === false) {
             $errors['client_id'] = "Le voyageur sélectionné n'existe pas.";
         }
 

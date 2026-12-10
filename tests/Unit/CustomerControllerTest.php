@@ -21,13 +21,16 @@ class CustomerControllerTest extends AppTestCase
                 courriel TEXT,
                 adresse TEXT,
                 cree_le TEXT NOT NULL DEFAULT (datetime('now')),
-                modifie_le TEXT NOT NULL DEFAULT (datetime('now'))
+                modifie_le TEXT NOT NULL DEFAULT (datetime('now')),
+                deleted_at TEXT
             )"
         );
         $this->createSchema(
             'CREATE TABLE reservations (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
-                client_id INTEGER NOT NULL
+                client_id INTEGER NOT NULL,
+                statut TEXT NOT NULL DEFAULT \'en_attente\',
+                deleted_at TEXT
             )'
         );
     }
@@ -157,7 +160,8 @@ class CustomerControllerTest extends AppTestCase
         $controller->destroy($id);
 
         $this->assertSame(['/voyageurs?q=Ali&contact=avec&sort=nom&dir=desc&page=2'], $this->redirects);
-        $this->assertSame(0, (int) $this->db->fetchField('SELECT COUNT(*) FROM clients'));
+        $this->assertSame(1, (int) $this->db->fetchField('SELECT COUNT(*) FROM clients'));
+        $this->assertNotSame('', (string) $this->db->fetchField('SELECT deleted_at FROM clients WHERE id = ?', [$id]));
     }
 
     public function testReturnToCannotRedirectSomewhereElse(): void

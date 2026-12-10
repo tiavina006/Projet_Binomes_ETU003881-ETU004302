@@ -31,7 +31,7 @@ class DashboardController extends BaseController
         $chartDays = 7;
 
         $reservationsToday = (int) $this->db->fetchField(
-            'SELECT COUNT(*) FROM reservations WHERE substr(cree_le, 1, 10) = ?',
+            'SELECT COUNT(*) FROM reservations WHERE deleted_at IS NULL AND substr(cree_le, 1, 10) = ?',
             [$today]
         );
 
@@ -39,7 +39,7 @@ class DashboardController extends BaseController
         $revenueCents = (int) $this->db->fetchField(
             "SELECT COALESCE(SUM(montant_total_centimes), 0)
              FROM reservations
-             WHERE statut = 'payee'"
+             WHERE deleted_at IS NULL AND statut = 'payee'"
         );
 
         $capacity = $this->rowToArray($this->db->fetchRow(
@@ -57,7 +57,7 @@ class DashboardController extends BaseController
         $chartRows = $this->db->fetchAll(
             'SELECT substr(cree_le, 1, 10) AS jour, COUNT(*) AS total
              FROM reservations
-             WHERE substr(cree_le, 1, 10) >= ? AND substr(cree_le, 1, 10) <= ?
+             WHERE deleted_at IS NULL AND substr(cree_le, 1, 10) >= ? AND substr(cree_le, 1, 10) <= ?
              GROUP BY jour',
             [$firstDay, $today]
         );
