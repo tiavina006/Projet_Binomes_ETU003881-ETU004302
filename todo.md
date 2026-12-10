@@ -147,11 +147,11 @@ Chaque membre travaille sur ses propres fichiers et branches Git afin de limiter
 
 ## Ismael — Sécurité et traçabilité
 
-- [ ] Développer la fonctionnalité de mot de passe oublié par e-mail.
-- [ ] Générer un jeton à durée limitée et à usage unique.
-- [ ] Développer le journal des actions (`AuditLog`).
-- [ ] Enregistrer les connexions, changements de rôle et suppressions.
-- [ ] Ajouter la vérification de l'adresse e-mail lors de l'inscription (facultatif).
+- [x] Développer la fonctionnalité de mot de passe oublié par e-mail.
+- [x] Générer un jeton à durée limitée et à usage unique.
+- [x] Développer le journal des actions (`AuditLog`).
+- [x] Enregistrer les connexions, changements de rôle et suppressions.
+- [x] Ajouter la vérification de l'adresse e-mail lors de l'inscription (facultatif).
 
 ## Luciano — Gestion avancée des réservations et voyageurs
 

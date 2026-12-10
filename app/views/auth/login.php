@@ -18,5 +18,6 @@ $email = isset($valuesData['email']) ? (string) $valuesData['email'] : '';
     <div class="field"><label for="password">Mot de passe</label><input id="password" name="password" type="password" autocomplete="current-password" required></div>
     <button class="btn btn-primary" type="submit">Se connecter</button>
   </form>
+  <p class="muted"><a href="<?= $e($base) ?>mot-de-passe-oublie">Mot de passe oublié ?</a></p>
   <p class="muted">Pas encore de compte ? <a href="<?= $e($base) ?>register">Créer un compte</a></p>
 </div>

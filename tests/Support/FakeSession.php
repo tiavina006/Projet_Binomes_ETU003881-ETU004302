@@ -47,6 +47,12 @@ final class FakeSession extends Session
         return $this;
     }
 
+    public function destroy($id): bool
+    {
+        $this->values = [];
+        return true;
+    }
+
     /** @return array<string,mixed> */
     public function all(): array
     {

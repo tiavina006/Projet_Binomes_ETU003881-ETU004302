@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Utils\AuditLog;
 use flight\database\SimplePdo;
 use flight\Engine;
 use flight\Session;
@@ -11,12 +12,14 @@ use flight\Session;
 class ProfileController extends BaseController
 {
     private SimplePdo $db;
+    private ?AuditLog $auditLog;
 
     /** @param Engine $app */
-    public function __construct(Engine $app, SimplePdo $db, Session $session)
+    public function __construct(Engine $app, SimplePdo $db, Session $session, ?AuditLog $auditLog = null)
     {
         parent::__construct($app, $session);
         $this->db = $db;
+        $this->auditLog = $auditLog;
     }
 
     public function index(): void
@@ -69,6 +72,7 @@ class ProfileController extends BaseController
         );
 
         $this->session->set('auth.name', $nom);
+        $this->audit('profile.updated', (int) $user['id'], ['nom' => $nom]);
         $this->flash('success', 'Vos informations ont été mises à jour.');
         $this->redirectTo('profil');
     }
@@ -122,12 +126,27 @@ class ProfileController extends BaseController
             return;
         }
 
+        $emailChanged = strcasecmp($email, (string) ($user['email'] ?? '')) !== 0;
+
+        if (!$emailChanged) {
+            $this->flash('success', 'Votre adresse e-mail est inchangée.');
+            $this->redirectTo('profil');
+            return;
+        }
+
         $this->db->runQuery(
-            "UPDATE utilisateurs SET email = ?, modifie_le = datetime('now') WHERE id = ?",
+            "UPDATE utilisateurs
+             SET email = ?, email_verifie = 0, email_verifie_le = NULL, modifie_le = datetime('now')
+             WHERE id = ?",
             [$email, (int) $user['id']]
         );
 
-        $this->flash('success', 'Votre adresse e-mail a été mise à jour.');
+        $this->audit('account.email_changed', (int) $user['id'], [
+            'ancien_email' => (string) ($user['email'] ?? ''),
+            'nouvel_email' => $email,
+        ]);
+
+        $this->flash('success', 'Votre adresse e-mail a été mise à jour. Elle doit maintenant être vérifiée à nouveau.');
         $this->redirectTo('profil');
     }
 
@@ -186,6 +205,7 @@ class ProfileController extends BaseController
         // Privilege-adjacent change: rotate the session id, then keep the user logged in.
         $this->session->regenerate(true);
 
+        $this->audit('account.password_changed', (int) $user['id']);
         $this->flash('success', 'Votre mot de passe a été modifié.');
         $this->redirectTo('profil');
     }
@@ -235,7 +255,7 @@ class ProfileController extends BaseController
         }
 
         $row = $this->db->fetchRow(
-            'SELECT id, nom, email, mot_de_passe, role, actif, cree_le, modifie_le
+            'SELECT id, nom, email, mot_de_passe, role, actif, email_verifie, email_verifie_le, cree_le, modifie_le
              FROM utilisateurs WHERE id = ?',
             [$userId]
         );
@@ -252,5 +272,16 @@ class ProfileController extends BaseController
         }
 
         return $user;
+    }
+
+    /**
+     * @param array<string,mixed> $details
+     */
+    private function audit(string $action, int $entityId, array $details = []): void
+    {
+        if ($this->auditLog === null) {
+            return;
+        }
+        $this->auditLog->record($action, 'utilisateur', $entityId, $details);
     }
 }
