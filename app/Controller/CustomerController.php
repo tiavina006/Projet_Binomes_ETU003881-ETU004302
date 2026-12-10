@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Utils\AuditLog;
 use flight\database\SimplePdo;
 use flight\Engine;
 use flight\Session;
@@ -17,12 +18,14 @@ class CustomerController extends BaseController
     private const SORTS = ['nom', 'prenom', 'telephone', 'courriel', 'adresse', 'cree_le'];
 
     private SimplePdo $db;
+    private ?AuditLog $auditLog;
 
     /** @param Engine $app */
-    public function __construct(Engine $app, SimplePdo $db, Session $session)
+    public function __construct(Engine $app, SimplePdo $db, Session $session, ?AuditLog $auditLog = null)
     {
         parent::__construct($app, $session);
         $this->db = $db;
+        $this->auditLog = $auditLog;
     }
 
     public function index(): void
@@ -294,6 +297,12 @@ class CustomerController extends BaseController
             return;
         }
 
+        $this->audit('customer.deleted', $id, [
+            'prenom' => (string) ($customer['prenom'] ?? ''),
+            'nom' => (string) ($customer['nom'] ?? ''),
+            'telephone' => (string) ($customer['telephone'] ?? ''),
+        ]);
+
         $this->flash('success', 'Voyageur supprimé avec succès.');
         $this->redirectTo($this->listPath($returnTo));
     }
@@ -495,5 +504,16 @@ class CustomerController extends BaseController
         }
 
         return http_build_query($clean);
+    }
+
+    /**
+     * @param array<string,mixed> $details
+     */
+    private function audit(string $action, int $entityId, array $details = []): void
+    {
+        if ($this->auditLog === null) {
+            return;
+        }
+        $this->auditLog->record($action, 'client', $entityId, $details);
     }
 }

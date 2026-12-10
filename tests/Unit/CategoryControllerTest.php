@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Unit;
 
 use App\Controller\CategoryController;
+use App\Utils\AuditLog;
 use Tests\Support\AppTestCase;
 
 class CategoryControllerTest extends AppTestCase
@@ -31,6 +32,19 @@ class CategoryControllerTest extends AppTestCase
                 places_disponibles INTEGER NOT NULL DEFAULT 0,
                 cree_le TEXT NOT NULL DEFAULT (datetime('now')),
                 modifie_le TEXT NOT NULL DEFAULT (datetime('now'))
+            );
+            CREATE TABLE audit_logs (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                utilisateur_id INTEGER,
+                utilisateur_nom TEXT,
+                utilisateur_role TEXT,
+                action TEXT NOT NULL,
+                entite TEXT,
+                entite_id INTEGER,
+                details TEXT,
+                ip TEXT,
+                user_agent TEXT,
+                cree_le TEXT NOT NULL DEFAULT (datetime('now'))
             );"
         );
     }
@@ -106,5 +120,34 @@ class CategoryControllerTest extends AppTestCase
 
         $this->assertSame(['/categories/1/supprimer'], $this->redirects);
         $this->assertSame(1, (int) $this->db->fetchField('SELECT COUNT(*) FROM categories'));
+    }
+
+    public function testDestroyDeletesCategoryAndAudits(): void
+    {
+        $this->db->runQuery("INSERT INTO categories (id, nom) VALUES (1, 'RN7')");
+
+        $this->withSession(
+            ['csrf_token' => 'csrf', 'form_tokens' => ['category_delete_1' => 'token']]
+        );
+        $this->withRequest([], ['csrf_token' => 'csrf', 'form_token' => 'token']);
+
+        $controller = new CategoryController(
+            $this->app,
+            $this->db,
+            $this->session,
+            new AuditLog($this->app, $this->db, $this->session)
+        );
+        $controller->destroy(1);
+
+        $this->assertSame(['/categories'], $this->redirects);
+        $this->assertSame(0, (int) $this->db->fetchField('SELECT COUNT(*) FROM categories'));
+
+        $audit = $this->db->fetchRow(
+            "SELECT action, entite, entite_id, details FROM audit_logs WHERE action = 'category.deleted'"
+        );
+        $this->assertNotNull($audit);
+        $this->assertSame('categorie', (string) $audit['entite']);
+        $this->assertSame(1, (int) $audit['entite_id']);
+        $this->assertSame(['nom' => 'RN7'], json_decode((string) $audit['details'], true));
     }
 }

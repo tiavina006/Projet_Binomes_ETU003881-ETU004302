@@ -23,6 +23,8 @@ class ProfileControllerTest extends AppTestCase
                 mot_de_passe TEXT NOT NULL,
                 role TEXT NOT NULL DEFAULT 'guichetier',
                 actif INTEGER NOT NULL DEFAULT 1,
+                email_verifie INTEGER NOT NULL DEFAULT 1,
+                email_verifie_le TEXT,
                 cree_le TEXT NOT NULL DEFAULT (datetime('now')),
                 modifie_le TEXT NOT NULL DEFAULT (datetime('now'))
             )"
@@ -135,6 +137,39 @@ class ProfileControllerTest extends AppTestCase
         $data = $this->lastRenderedData();
         $this->assertArrayHasKey('current_password', $data['emailErrors']);
         $this->assertSame('ismael@example.test', (string) $this->db->fetchField('SELECT email FROM utilisateurs WHERE id = ?', [$this->userId]));
+    }
+
+    public function testEmailChangeMarksAddressAsUnverified(): void
+    {
+        $this->db->runQuery(
+            "UPDATE utilisateurs SET email_verifie = 1, email_verifie_le = datetime('now') WHERE id = ?",
+            [$this->userId]
+        );
+
+        $this->withSession([
+            'auth.user_id' => $this->userId,
+            'csrf_token' => 'csrf',
+            'form_tokens' => ['profile_email' => 'token'],
+        ]);
+        $this->withRequest([], [
+            'email' => 'nouveau@example.test',
+            'current_password' => 'ancien-mot-de-passe',
+            'csrf_token' => 'csrf',
+            'form_token' => 'token',
+        ]);
+
+        $controller = new ProfileController($this->app, $this->db, $this->session);
+        $controller->updateEmail();
+
+        $this->assertSame(['/profil'], $this->redirects);
+        $row = $this->db->fetchRow(
+            'SELECT email, email_verifie, email_verifie_le FROM utilisateurs WHERE id = ?',
+            [$this->userId]
+        );
+        $this->assertNotNull($row);
+        $this->assertSame('nouveau@example.test', (string) $row['email']);
+        $this->assertSame(0, (int) $row['email_verifie']);
+        $this->assertNull($row['email_verifie_le']);
     }
 
     public function testDeactivatedUserLosesSession(): void
