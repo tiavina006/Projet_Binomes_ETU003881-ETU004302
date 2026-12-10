@@ -12,3 +12,4 @@ CREATE TABLE IF NOT EXISTS utilisateurs (
 );
 
 CREATE INDEX IF NOT EXISTS idx_utilisateurs_role ON utilisateurs(role);
+ 
