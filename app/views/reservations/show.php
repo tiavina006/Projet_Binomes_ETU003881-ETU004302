@@ -170,3 +170,47 @@ $formatMoney = function (int $cents): string {
         </div>
     <?php endif; ?>
 </div>
+
+<div class="card">
+    <h2>Historique des statuts</h2>
+    <?php $history = (isset($history) && is_array($history)) ? $history : []; ?>
+    <?php if (count($history) === 0): ?>
+        <div class="empty-state">
+            <p style="margin:0;"><strong>Aucun historique pour cette réservation.</strong></p>
+        </div>
+    <?php else: ?>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Ancien statut</th>
+                        <th>Nouveau statut</th>
+                        <th>Utilisateur</th>
+                        <th>Commentaire</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php foreach ($history as $h): ?>
+                        <?php
+                        $oldStatus = (string) ($h['ancien_statut'] ?? '');
+                        $newStatus = (string) ($h['nouveau_statut'] ?? '');
+                        $oldLabel = $oldStatus === '' ? '—' : ($statusLabels[$oldStatus] ?? $oldStatus);
+                        $newLabel = $statusLabels[$newStatus] ?? $newStatus;
+                        $userName = (string) ($h['utilisateur_nom'] ?? '');
+                        $comment = (string) ($h['commentaire'] ?? '');
+                        $createdAt = (string) ($h['cree_le'] ?? '');
+                        ?>
+                        <tr>
+                            <td><?= $e($formatDate($createdAt)) ?></td>
+                            <td><?= $e($oldLabel) ?></td>
+                            <td><span class="badge <?= $e($statusClasses[$newStatus] ?? 'badge-muted') ?>"><?= $e($newLabel) ?></span></td>
+                            <td><?= $userName !== '' ? $e($userName) : '<span class="muted">—</span>' ?></td>
+                            <td><?= $comment !== '' ? $e($comment) : '<span class="muted">—</span>' ?></td>
+                        </tr>
+                    <?php endforeach; ?>
+                </tbody>
+            </table>
+        </div>
+    <?php endif; ?>
+</div>

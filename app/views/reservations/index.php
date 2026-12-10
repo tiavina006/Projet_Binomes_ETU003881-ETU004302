@@ -68,7 +68,10 @@ $paginationQuery = $listParams;
             <h1 style="margin-bottom:4px;">Réservations</h1>
             <p class="muted" style="margin:0;">Recherchez, filtrez et suivez les réservations des voyageurs.</p>
         </div>
-        <a class="btn btn-primary" href="<?= $e($withReturn($base . 'reservations/nouveau')) ?>">Nouvelle réservation</a>
+        <div class="actions">
+            <a class="btn btn-secondary" href="<?= $e($base) ?>reservations/corbeille">Corbeille<?php if (!empty($trashCount)): ?> (<?= $e((string) ((int) $trashCount)) ?>)<?php endif; ?></a>
+            <a class="btn btn-primary" href="<?= $e($withReturn($base . 'reservations/nouveau')) ?>">Nouvelle réservation</a>
+        </div>
     </div>
 
     <form method="get" action="<?= $e($base) ?>reservations" class="filters filters-grid" role="search">

@@ -16,6 +16,7 @@ CREATE TABLE IF NOT EXISTS clients (
     adresse TEXT,
     cree_le TEXT NOT NULL DEFAULT (datetime('now')),
     modifie_le TEXT NOT NULL DEFAULT (datetime('now')),
+    deleted_at TEXT,
     CONSTRAINT uq_clients_telephone UNIQUE (telephone)
 );
 
@@ -28,6 +29,7 @@ CREATE TABLE IF NOT EXISTS reservations (
     notes TEXT,
     cree_le TEXT NOT NULL DEFAULT (datetime('now')),
     modifie_le TEXT NOT NULL DEFAULT (datetime('now')),
+    deleted_at TEXT,
     CONSTRAINT fk_reservations_client
         FOREIGN KEY (client_id) REFERENCES clients(id)
         ON DELETE RESTRICT ON UPDATE CASCADE,
@@ -134,8 +136,25 @@ CREATE TABLE IF NOT EXISTS trajets (
         ON DELETE RESTRICT ON UPDATE CASCADE
 );
 
+CREATE TABLE IF NOT EXISTS historique_reservations (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    reservation_id INTEGER NOT NULL,
+    ancien_statut TEXT,
+    nouveau_statut TEXT NOT NULL,
+    utilisateur_id INTEGER,
+    commentaire TEXT,
+    cree_le TEXT NOT NULL DEFAULT (datetime('now')),
+    CONSTRAINT fk_historique_reservation
+        FOREIGN KEY (reservation_id) REFERENCES reservations(id)
+        ON DELETE CASCADE ON UPDATE CASCADE
+);
+
 CREATE INDEX IF NOT EXISTS idx_reservations_client_id ON reservations(client_id);
 CREATE INDEX IF NOT EXISTS idx_reservations_statut ON reservations(statut);
+CREATE INDEX IF NOT EXISTS idx_clients_deleted_at ON clients(deleted_at);
+CREATE INDEX IF NOT EXISTS idx_reservations_deleted_at ON reservations(deleted_at);
+CREATE INDEX IF NOT EXISTS idx_historique_reservations_reservation_id ON historique_reservations(reservation_id);
+CREATE INDEX IF NOT EXISTS idx_historique_reservations_cree_le ON historique_reservations(cree_le);
 CREATE INDEX IF NOT EXISTS idx_lignes_reservation_reservation_id ON lignes_reservation(reservation_id);
 CREATE INDEX IF NOT EXISTS idx_lignes_reservation_trajet_id ON lignes_reservation(trajet_id);
 CREATE INDEX IF NOT EXISTS idx_utilisateurs_role ON utilisateurs(role);

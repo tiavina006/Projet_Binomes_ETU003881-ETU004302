@@ -23,7 +23,7 @@ $showUrl = $base . 'voyageurs/' . $id . $returnParam;
     <?php if ($count > 0): ?>
         <div class="flash flash-error" role="alert">
             <span class="flash-title">Suppression impossible :</span>
-            <span class="flash-message">ce voyageur possède <?= $e((string) $count) ?> réservation(s). Supprimez ou réaffectez ses réservations avant de pouvoir le supprimer.</span>
+            <span class="flash-message">ce voyageur possède <?= $e((string) $count) ?> réservation(s) active(s). Annulez ou placez ses réservations en corbeille avant de pouvoir le supprimer.</span>
         </div>
         <div class="actions">
             <a class="btn btn-secondary" href="<?= $e($showUrl) ?>">Retour à la fiche</a>
@@ -31,7 +31,7 @@ $showUrl = $base . 'voyageurs/' . $id . $returnParam;
     <?php else: ?>
         <div class="flash flash-error" role="alert">
             <span class="flash-title">Attention :</span>
-            <span class="flash-message">cette action est définitive. Le voyageur sera supprimé de manière permanente.</span>
+            <span class="flash-message">le voyageur sera déplacé dans la corbeille (suppression logique) et pourra être restauré.</span>
         </div>
 
         <form method="post" action="<?= $e($base . 'voyageurs/' . $id . '/supprimer') ?>">

@@ -39,9 +39,9 @@ $formatMoney = function (int $cents): string {
     <div class="flash flash-error" role="alert">
         <span class="flash-title">Attention :</span>
         <span class="flash-message">
-            cette action est définitive et supprime aussi les lignes de la réservation.
+            la réservation sera déplacée dans la corbeille (suppression logique) et restera restaurable.
             <?php if (!$isCancelled): ?>
-                Les places seront remises à disposition sur les trajets concernés.
+                Les places seront remises à disposition sur les trajets concernés et le statut passera à « Annulée ».
             <?php else: ?>
                 Cette réservation étant déjà annulée, aucune place ne sera remise à disposition.
             <?php endif; ?>
