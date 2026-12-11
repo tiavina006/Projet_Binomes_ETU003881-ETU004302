@@ -48,7 +48,7 @@ class CustomerController extends BaseController
         $page = max(1, (int) $this->queryParam('page', '1'));
         $perPage = 10;
 
-        $clauses = [];
+        $clauses = ['deleted_at IS NULL'];
         $params = [];
         if ($search !== '') {
             $clauses[] = '(prenom LIKE ? OR nom LIKE ? OR telephone LIKE ? OR courriel LIKE ? OR adresse LIKE ?)';
@@ -69,7 +69,7 @@ class CustomerController extends BaseController
         } elseif ($adresse === 'sans') {
             $clauses[] = "TRIM(COALESCE(adresse, '')) = ''";
         }
-        $where = $clauses === [] ? '' : 'WHERE ' . implode(' AND ', $clauses);
+        $where = 'WHERE ' . implode(' AND ', $clauses);
 
         $total = (int) $this->db->fetchField('SELECT COUNT(*) FROM clients ' . $where, $params);
         $pagination = $this->paginationData($total, $page, $perPage);
@@ -99,6 +99,7 @@ class CustomerController extends BaseController
             'paginationBase' => $this->baseUrl() . 'voyageurs',
             'paginationQuery' => $listParams,
             'returnTo' => $returnTo,
+            'trashCount' => $this->trashCount(),
         ]);
     }
 
@@ -115,7 +116,7 @@ class CustomerController extends BaseController
                     COUNT(lr.id) AS nb_lignes
              FROM reservations r
              LEFT JOIN lignes_reservation lr ON lr.reservation_id = r.id
-             WHERE r.client_id = ?
+             WHERE r.client_id = ? AND r.deleted_at IS NULL
              GROUP BY r.id, r.statut, r.montant_total_centimes, r.notes, r.cree_le
              ORDER BY r.cree_le DESC, r.id DESC',
             [$id]
@@ -256,7 +257,7 @@ class CustomerController extends BaseController
             return;
         }
 
-        $reservationCount = $this->countReservations($id);
+        $reservationCount = $this->countActiveReservations($id);
 
         $this->renderPage('customers/delete', [
             'title' => 'Supprimer le voyageur — RideM\'lamina',
@@ -282,29 +283,105 @@ class CustomerController extends BaseController
             return;
         }
 
-        $reservationCount = $this->countReservations($id);
-        if ($reservationCount > 0) {
-            $this->flash('error', 'Suppression impossible : ce voyageur possède des réservations existantes. Supprimez ou réaffectez ses réservations avant de le supprimer.');
+        $activeReservationCount = $this->countActiveReservations($id);
+        if ($activeReservationCount > 0) {
+            $this->flash('error', 'Suppression impossible : ce voyageur possède des réservations actives. Annulez ou placez ses réservations en corbeille avant de le supprimer.');
             $this->redirectTo($this->deletePath($id, $returnTo));
             return;
         }
 
         try {
-            $this->db->runQuery('DELETE FROM clients WHERE id = ?', [$id]);
+            $this->db->runQuery(
+                "UPDATE clients
+                 SET deleted_at = datetime('now'), modifie_le = datetime('now')
+                 WHERE id = ? AND deleted_at IS NULL",
+                [$id]
+            );
         } catch (\Throwable $e) {
             $this->flash('error', 'La suppression a échoué. Veuillez réessayer.');
             $this->redirectTo($this->deletePath($id, $returnTo));
             return;
         }
 
-        $this->audit('customer.deleted', $id, [
+        $this->audit('customer.soft_deleted', $id, [
             'prenom' => (string) ($customer['prenom'] ?? ''),
             'nom' => (string) ($customer['nom'] ?? ''),
             'telephone' => (string) ($customer['telephone'] ?? ''),
         ]);
 
-        $this->flash('success', 'Voyageur supprimé avec succès.');
+        $this->flash('success', 'Voyageur déplacé dans la corbeille.');
         $this->redirectTo($this->listPath($returnTo));
+    }
+
+    public function trash(): void
+    {
+        $page = max(1, (int) $this->queryParam('page', '1'));
+        $perPage = 10;
+        $total = (int) $this->db->fetchField('SELECT COUNT(*) FROM clients WHERE deleted_at IS NOT NULL');
+        $pagination = $this->paginationData($total, $page, $perPage);
+
+        $rows = $this->db->fetchAll(
+            'SELECT c.id, c.prenom, c.nom, c.telephone, c.courriel, c.deleted_at,
+                    (SELECT COUNT(*) FROM reservations r WHERE r.client_id = c.id AND r.deleted_at IS NULL) AS reservations_actives
+             FROM clients c
+             WHERE c.deleted_at IS NOT NULL
+             ORDER BY c.deleted_at DESC, c.nom ASC, c.prenom ASC
+             LIMIT ? OFFSET ?',
+            [$pagination['perPage'], ($pagination['page'] - 1) * $pagination['perPage']]
+        );
+        $customers = array_map(fn ($row): array => $this->rowToArray($row), $rows);
+
+        $this->renderPage('customers/trash', [
+            'title' => "Corbeille voyageurs — RideM'lamina",
+            'customers' => $customers,
+            'pagination' => $pagination,
+            'paginationBase' => $this->baseUrl() . 'voyageurs/corbeille',
+            'paginationQuery' => [],
+        ]);
+    }
+
+    public function restore(int|string $id): void
+    {
+        $id = (int) $id;
+        $customer = $this->findCustomerRow($id, true);
+        if ($customer === null) {
+            $this->notFoundPage("Le voyageur demandé n'existe pas ou a été supprimé.");
+            return;
+        }
+
+        if (!$this->validCsrf()) {
+            $this->flash('error', 'Votre session a expiré. Veuillez réessayer.');
+            $this->redirectTo('voyageurs/corbeille');
+            return;
+        }
+
+        if ((string) ($customer['deleted_at'] ?? '') === '') {
+            $this->flash('error', "Ce voyageur n'est pas dans la corbeille.");
+            $this->redirectTo('voyageurs/' . $id);
+            return;
+        }
+
+        $phoneOwner = $this->db->fetchRow(
+            'SELECT id FROM clients WHERE telephone = ? AND id <> ? AND deleted_at IS NULL',
+            [(string) ($customer['telephone'] ?? ''), $id]
+        );
+        if ($phoneOwner !== null) {
+            $this->flash('error', 'Restauration impossible : ce numéro de téléphone est déjà utilisé par un autre voyageur actif.');
+            $this->redirectTo('voyageurs/corbeille');
+            return;
+        }
+
+        $this->db->runQuery(
+            "UPDATE clients SET deleted_at = NULL, modifie_le = datetime('now') WHERE id = ? AND deleted_at IS NOT NULL",
+            [$id]
+        );
+
+        $this->audit('customer.restored', $id, [
+            'prenom' => (string) ($customer['prenom'] ?? ''),
+            'nom' => (string) ($customer['nom'] ?? ''),
+        ]);
+        $this->flash('success', 'Voyageur restauré avec succès.');
+        $this->redirectTo('voyageurs/' . $id);
     }
 
     /**
@@ -312,11 +389,7 @@ class CustomerController extends BaseController
      */
     private function findCustomerOr404(int $id): ?array
     {
-        $row = $this->db->fetchRow(
-            'SELECT id, prenom, nom, telephone, courriel, adresse, cree_le, modifie_le
-             FROM clients WHERE id = ?',
-            [$id]
-        );
+        $row = $this->findCustomerRow($id, false);
         if ($row === null) {
             $this->app->response()->status(404);
             $this->renderPage('auth/not_found', [
@@ -326,12 +399,35 @@ class CustomerController extends BaseController
             return null;
         }
 
-        return $this->rowToArray($row);
+        return $row;
     }
 
-    private function countReservations(int $customerId): int
+    /**
+     * @return array<string,mixed>|null
+     */
+    private function findCustomerRow(int $id, bool $includeDeleted): ?array
     {
-        $count = $this->db->fetchField('SELECT COUNT(*) FROM reservations WHERE client_id = ?', [$customerId]);
+        $where = $includeDeleted ? 'WHERE id = ?' : 'WHERE id = ? AND deleted_at IS NULL';
+        $row = $this->db->fetchRow(
+            'SELECT id, prenom, nom, telephone, courriel, adresse, cree_le, modifie_le, deleted_at
+             FROM clients ' . $where,
+            [$id]
+        );
+        return $row === null ? null : $this->rowToArray($row);
+    }
+
+    private function countActiveReservations(int $customerId): int
+    {
+        $count = $this->db->fetchField(
+            "SELECT COUNT(*) FROM reservations WHERE client_id = ? AND deleted_at IS NULL AND statut <> 'annulee'",
+            [$customerId]
+        );
+        return is_numeric($count) ? (int) $count : 0;
+    }
+
+    private function trashCount(): int
+    {
+        $count = $this->db->fetchField('SELECT COUNT(*) FROM clients WHERE deleted_at IS NOT NULL');
         return is_numeric($count) ? (int) $count : 0;
     }
 
@@ -382,7 +478,7 @@ class CustomerController extends BaseController
         } elseif (!preg_match('/^[0-9+() .-]{6,30}$/', $telephone)) {
             $errors['telephone'] = 'Le format du téléphone est invalide.';
         } else {
-            $existing = $this->db->fetchRow('SELECT id FROM clients WHERE telephone = ?', [$telephone]);
+            $existing = $this->db->fetchRow('SELECT id FROM clients WHERE telephone = ? AND deleted_at IS NULL', [$telephone]);
             if ($existing !== null) {
                 $existingId = isset($existing['id']) ? (int) $existing['id'] : 0;
                 if ($ignoreId === null || $existingId !== $ignoreId) {

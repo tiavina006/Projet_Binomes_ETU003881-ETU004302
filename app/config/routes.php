@@ -50,6 +50,8 @@ $router->group('', function (Router $router) use ($config) {
         $router->get('/voyageurs', [CustomerController::class, 'index'])->addMiddleware([RequireRoleMiddleware::class]);
         $router->get('/voyageurs/nouveau', [CustomerController::class, 'createForm'])->addMiddleware([RequireRoleMiddleware::class]);
         $router->post('/voyageurs', [CustomerController::class, 'store'])->addMiddleware([RequireRoleMiddleware::class]);
+        $router->get('/voyageurs/corbeille', [CustomerController::class, 'trash'])->addMiddleware([RequireRoleMiddleware::class]);
+        $router->post('/voyageurs/@id:[0-9]+/restaurer', [CustomerController::class, 'restore'])->addMiddleware([RequireRoleMiddleware::class]);
         $router->get('/voyageurs/@id:[0-9]+', [CustomerController::class, 'show'])->addMiddleware([RequireRoleMiddleware::class]);
         $router->get('/voyageurs/@id:[0-9]+/modifier', [CustomerController::class, 'editForm'])->addMiddleware([RequireRoleMiddleware::class]);
         $router->post('/voyageurs/@id:[0-9]+', [CustomerController::class, 'update'])->addMiddleware([RequireRoleMiddleware::class]);
@@ -60,6 +62,8 @@ $router->group('', function (Router $router) use ($config) {
         $router->get('/reservations', [ReservationController::class, 'index'])->addMiddleware([RequireRoleMiddleware::class]);
         $router->get('/reservations/nouveau', [ReservationController::class, 'createForm'])->addMiddleware([RequireRoleMiddleware::class]);
         $router->post('/reservations', [ReservationController::class, 'store'])->addMiddleware([RequireRoleMiddleware::class]);
+        $router->get('/reservations/corbeille', [ReservationController::class, 'trash'])->addMiddleware([RequireRoleMiddleware::class]);
+        $router->post('/reservations/@id:[0-9]+/restaurer', [ReservationController::class, 'restore'])->addMiddleware([RequireRoleMiddleware::class]);
         $router->get('/reservations/@id:[0-9]+', [ReservationController::class, 'show'])->addMiddleware([RequireRoleMiddleware::class]);
         $router->get('/reservations/@id:[0-9]+/annuler', [ReservationController::class, 'confirmCancel'])->addMiddleware([RequireRoleMiddleware::class]);
         $router->post('/reservations/@id:[0-9]+/annuler', [ReservationController::class, 'cancel'])->addMiddleware([RequireRoleMiddleware::class]);

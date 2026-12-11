@@ -43,7 +43,8 @@ class DashboardControllerTest extends AppTestCase
                 montant_total_centimes INTEGER NOT NULL DEFAULT 0 CHECK (montant_total_centimes >= 0),
                 notes TEXT,
                 cree_le TEXT NOT NULL DEFAULT (datetime('now')),
-                modifie_le TEXT NOT NULL DEFAULT (datetime('now'))
+                modifie_le TEXT NOT NULL DEFAULT (datetime('now')),
+                deleted_at TEXT
             );
             CREATE TABLE lignes_reservation (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
