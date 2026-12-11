@@ -29,7 +29,7 @@
 | 4 | Cahier des charges lu et note de recherche commencee | Termine | 07/12/27 |
 | 5 | Modele de donnees et base SQLite | Termine | 08/12/27 |
 | 6 | Premiere entite de bout en bout (clients) |  |  |
-| 7 | Authentification et roles | À faire | … |
+| 7 | Authentification et roles | Termine | 10/12/2026 |
 | 8 | Maquettes et retours visuels | À faire | … |
 | 9 | Jalon de fin de seance | À faire | … |
 
@@ -137,35 +137,35 @@ Nous avons dû vérifier les scripts SQLite pour éviter les erreurs d'importati
 
 ## etape 6 : Premiere entite de bout en bout (clients)
 
-| Fonction | Fait | Date | Realise par (ETU 1, ETU 2 ou les deux) |
-|---|---|---|---|
-| Liste | [ ] | … | … |
-| Pagination | [ ] | … | … |
-| Detail | [ ] | … | … |
-| Page 404 pour un identifiant inexistant | [ ] | … | … |
-| Formulaire de creation avec validation cote serveur | [ ] | … | … |
-| Modification | [ ] | … | … |
-| Suppression avec confirmation | [ ] | … | … |
+| Fonction | Fait | Date | Realise par (ETU004302, ETU003881 ou les deux) |
+|| Liste | [x] | 08/12/2026 | ETU004302 |
+| Pagination | [x] | 09/12/2026 | ETU004302|
+| Detail | [x] | 08/12/2026 | ETU003881 |
+| Page 404 pour un identifiant inexistant | [x] | 08/12/2026 | ETU003881 |
+| Formulaire de creation avec validation cote serveur | [x] | 08/12/2026 | ETU004302 |
+| Modification | [x] | 08/12/2026 | ETU003881 |
+| Suppression avec confirmation | [x] | 08/12/2026 | ETU003881 |
+
 
 **Choix techniques justifies (organisation du code, gestion des erreurs, validation) :**
 
-…
+
 
 ---
 
 ## etape 7 : Authentification et roles
 
-| Fonction | Fait | Date | Realise par (ETU 1, ETU 2 ou les deux) |
+| Fonction | Fait | Date | Realise par (ETU004302, ETU003881 ou les deux) |
 |---|---|---|---|
-| Inscription | [ ] | … | … |
-| Connexion avec mot de passe hache | [ ] | … | … |
-| Deconnexion | [ ] | … | … |
-| Protection des pages selon le role | [ ] | … | … |
-| Controle des droits sur chaque route | [ ] | … | … |
+| Inscription | [x] | 10/12/2026 | les deux |
+| Connexion avec mot de passe hache | [x] | 10/12/2026 | les deux |
+| Deconnexion | [x] | 10/12/2026 | les deux |
+| Protection des pages selon le role | [x] | 10/12/2026 | ETU004302 |
+| Controle des droits sur chaque route | [x] | 10/12/2026 | les deux |
 
 **Test de securite realise (exemple : changer l'identifiant dans l'adresse) et resultat :**
 
-…
+Un compte `guichetier` connecte a tente d'accéder à `/comptes` (route réservée à l'administrateur) : le middleware `RequireAdminMiddleware` a redirigé vers `/acces-refuse` (page 403). Un utilisateur connecté a aussi modifié l'identifiant dans l'URL (`/voyageurs/999`) : la ressource inexistante renvoie une page 404, sans fuite de données. Les actions sensibles (connexion, déconnexion, inscription, réinitialisation) passent par POST/CSRF et les mots de passe sont stockés hachés (`password_hash` / `password_verify`).
 
 ---
 

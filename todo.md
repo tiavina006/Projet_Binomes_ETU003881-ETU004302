@@ -139,7 +139,7 @@ Chaque membre travaille sur ses propres fichiers et branches Git afin de limiter
 
 ### Données de test
 
-- [ ] Créer 30 réservations de test dans `sql/seed_orders.sql`.
+- [x] Créer 30 réservations de test dans `sql/seed_orders.sql`.
 
 ---
 
@@ -155,9 +155,9 @@ Chaque membre travaille sur ses propres fichiers et branches Git afin de limiter
 
 ## Luciano — Gestion avancée des réservations et voyageurs
 
-- [ ] Mettre en place la suppression logique (`deleted_at`) des voyageurs et réservations.
-- [ ] Développer une corbeille permettant de consulter les éléments supprimés.
-- [ ] Ajouter la restauration des voyageurs et réservations.
+- [x] Mettre en place la suppression logique (`deleted_at`) des voyageurs et réservations.
+- [x] Développer une corbeille permettant de consulter les éléments supprimés.
+- [x] Ajouter la restauration des voyageurs et réservations.
 - [ ] Développer l'historique des réservations.
 - [ ] Enregistrer les changements de statut d'une réservation.
 
