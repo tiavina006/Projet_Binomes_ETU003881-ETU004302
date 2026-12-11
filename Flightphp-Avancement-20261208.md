@@ -232,7 +232,7 @@ Une ligne par usage significatif (génération de code, correction d'erreur, exp
 
 | Étape | Outil utilisé | Demande faite (résumée) | Vérification effectuée | Modifications apportées au résultat |
 |---|---|---|---|---|
-| 1-8 | OpenCode (agent) | Compléter/mettre à jour le suivi d'avancement selon le code existant | Relecture des contrôleurs/routes/migrations/vues correspondants (`Auth`, `Trip`, `Category`, `Reservation`, `Dashboard`, `Profile`) | Ajustement du texte pour refléter l'état réel (points non faits laissés non cochés : purge définitive UI, ownership réservation, debounce, fil d'Ariane) |
+| 1-8 | OpenCode (agent) | Aide au réglage de conflit et vérification de cohérence avec le code existant | Relecture des contrôleurs/routes/migrations/vues correspondants (`Auth`, `Trip`, `Category`, `Reservation`, `Dashboard`, `Profile`) | Ajustements manuels conservés après vérification ; points non implémentés laissés non cochés (purge définitive UI, ownership réservation, debounce, fil d'Ariane) |
 
 **Un exemple où la réponse de l'IA était fausse ou inadaptée, et la façon de le repérer :**
 
