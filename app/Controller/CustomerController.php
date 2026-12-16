@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Model\Client;
 use App\Utils\AuditLog;
 use flight\database\SimplePdo;
 use flight\Engine;
@@ -28,6 +29,11 @@ class CustomerController extends BaseController
         $this->auditLog = $auditLog;
     }
 
+    private function clients(): Client
+    {
+        return new Client($this->db);
+    }
+
     public function index(): void
     {
         $search = $this->queryParam('q');
@@ -48,40 +54,10 @@ class CustomerController extends BaseController
         $page = max(1, (int) $this->queryParam('page', '1'));
         $perPage = 10;
 
-        $clauses = ['deleted_at IS NULL'];
-        $params = [];
-        if ($search !== '') {
-            $clauses[] = '(prenom LIKE ? OR nom LIKE ? OR telephone LIKE ? OR courriel LIKE ? OR adresse LIKE ?)';
-            $like = '%' . $search . '%';
-            $params[] = $like;
-            $params[] = $like;
-            $params[] = $like;
-            $params[] = $like;
-            $params[] = $like;
-        }
-        if ($contact === 'avec') {
-            $clauses[] = "TRIM(COALESCE(courriel, '')) <> ''";
-        } elseif ($contact === 'sans') {
-            $clauses[] = "TRIM(COALESCE(courriel, '')) = ''";
-        }
-        if ($adresse === 'avec') {
-            $clauses[] = "TRIM(COALESCE(adresse, '')) <> ''";
-        } elseif ($adresse === 'sans') {
-            $clauses[] = "TRIM(COALESCE(adresse, '')) = ''";
-        }
-        $where = 'WHERE ' . implode(' AND ', $clauses);
-
-        $total = (int) $this->db->fetchField('SELECT COUNT(*) FROM clients ' . $where, $params);
+        $clients = $this->clients();
+        $total = $clients->compter($search, $contact, $adresse);
         $pagination = $this->paginationData($total, $page, $perPage);
-
-        $customers = $this->db->fetchAll(
-            'SELECT id, prenom, nom, telephone, courriel, adresse, cree_le
-             FROM clients
-             ' . $where . '
-             ORDER BY ' . $sort . ' ' . $dir . ', id ASC
-             LIMIT ? OFFSET ?',
-            array_merge($params, [$pagination['perPage'], ($pagination['page'] - 1) * $pagination['perPage']])
-        );
+        $customers = $clients->lister($search, $contact, $adresse, $sort, $dir, $pagination['perPage'], ($pagination['page'] - 1) * $pagination['perPage']);
 
         $listParams = $this->listParams($search, $contact, $adresse, $sort, strtolower($dir));
         $returnTo = http_build_query(array_merge(
@@ -111,16 +87,7 @@ class CustomerController extends BaseController
             return;
         }
 
-        $reservations = $this->db->fetchAll(
-            'SELECT r.id, r.statut, r.montant_total_centimes, r.notes, r.cree_le,
-                    COUNT(lr.id) AS nb_lignes
-             FROM reservations r
-             LEFT JOIN lignes_reservation lr ON lr.reservation_id = r.id
-             WHERE r.client_id = ? AND r.deleted_at IS NULL
-             GROUP BY r.id, r.statut, r.montant_total_centimes, r.notes, r.cree_le
-             ORDER BY r.cree_le DESC, r.id DESC',
-            [$id]
-        );
+        $reservations = $this->clients()->reservationsPourClient($id);
 
         $this->renderPage('customers/show', [
             'title' => $customer['prenom'] . ' ' . $customer['nom'] . " — Voyageur",
@@ -166,17 +133,7 @@ class CustomerController extends BaseController
             return;
         }
 
-        $this->db->runQuery(
-            'INSERT INTO clients (prenom, nom, telephone, courriel, adresse, cree_le, modifie_le)
-             VALUES (?, ?, ?, ?, ?, datetime(\'now\'), datetime(\'now\'))',
-            [
-                $customer['prenom'],
-                $customer['nom'],
-                $customer['telephone'],
-                $customer['courriel'],
-                $customer['adresse'],
-            ]
-        );
+        $this->clients()->creer($customer);
 
         $this->flash('success', 'Voyageur créé avec succès.');
         $this->redirectTo($this->listPath($returnTo));
@@ -231,19 +188,13 @@ class CustomerController extends BaseController
             return;
         }
 
-        $this->db->runQuery(
-            'UPDATE clients
-             SET prenom = ?, nom = ?, telephone = ?, courriel = ?, adresse = ?, modifie_le = datetime(\'now\')
-             WHERE id = ?',
-            [
-                $customer['prenom'],
-                $customer['nom'],
-                $customer['telephone'],
-                $customer['courriel'],
-                $customer['adresse'],
-                $id,
-            ]
-        );
+        $this->clients()->modifier($id, [
+            'prenom' => (string) $customer['prenom'],
+            'nom' => (string) $customer['nom'],
+            'telephone' => (string) $customer['telephone'],
+            'courriel' => (string) $customer['courriel'],
+            'adresse' => (string) $customer['adresse'],
+        ]);
 
         $this->flash('success', 'Voyageur modifié avec succès.');
         $this->redirectTo($this->showPath($id, $returnTo));
@@ -291,12 +242,7 @@ class CustomerController extends BaseController
         }
 
         try {
-            $this->db->runQuery(
-                "UPDATE clients
-                 SET deleted_at = datetime('now'), modifie_le = datetime('now')
-                 WHERE id = ? AND deleted_at IS NULL",
-                [$id]
-            );
+            $this->clients()->supprimer($id);
         } catch (\Throwable $e) {
             $this->flash('error', 'La suppression a échoué. Veuillez réessayer.');
             $this->redirectTo($this->deletePath($id, $returnTo));
@@ -317,19 +263,10 @@ class CustomerController extends BaseController
     {
         $page = max(1, (int) $this->queryParam('page', '1'));
         $perPage = 10;
-        $total = (int) $this->db->fetchField('SELECT COUNT(*) FROM clients WHERE deleted_at IS NOT NULL');
+        $clients = $this->clients();
+        $total = $clients->compterCorbeille();
         $pagination = $this->paginationData($total, $page, $perPage);
-
-        $rows = $this->db->fetchAll(
-            'SELECT c.id, c.prenom, c.nom, c.telephone, c.courriel, c.deleted_at,
-                    (SELECT COUNT(*) FROM reservations r WHERE r.client_id = c.id AND r.deleted_at IS NULL) AS reservations_actives
-             FROM clients c
-             WHERE c.deleted_at IS NOT NULL
-             ORDER BY c.deleted_at DESC, c.nom ASC, c.prenom ASC
-             LIMIT ? OFFSET ?',
-            [$pagination['perPage'], ($pagination['page'] - 1) * $pagination['perPage']]
-        );
-        $customers = array_map(fn ($row): array => $this->rowToArray($row), $rows);
+        $customers = $clients->corbeille($pagination['perPage'], ($pagination['page'] - 1) * $pagination['perPage']);
 
         $this->renderPage('customers/trash', [
             'title' => "Corbeille voyageurs — RideM'lamina",
@@ -361,20 +298,14 @@ class CustomerController extends BaseController
             return;
         }
 
-        $phoneOwner = $this->db->fetchRow(
-            'SELECT id FROM clients WHERE telephone = ? AND id <> ? AND deleted_at IS NULL',
-            [(string) ($customer['telephone'] ?? ''), $id]
-        );
-        if ($phoneOwner !== null) {
+        $phoneOwner = $this->clients()->trouverParTelephone((string) ($customer['telephone'] ?? ''));
+        if ($phoneOwner !== null && (int) ($phoneOwner['id'] ?? 0) !== $id) {
             $this->flash('error', 'Restauration impossible : ce numéro de téléphone est déjà utilisé par un autre voyageur actif.');
             $this->redirectTo('voyageurs/corbeille');
             return;
         }
 
-        $this->db->runQuery(
-            "UPDATE clients SET deleted_at = NULL, modifie_le = datetime('now') WHERE id = ? AND deleted_at IS NOT NULL",
-            [$id]
-        );
+        $this->clients()->restaurer($id);
 
         $this->audit('customer.restored', $id, [
             'prenom' => (string) ($customer['prenom'] ?? ''),
@@ -407,28 +338,17 @@ class CustomerController extends BaseController
      */
     private function findCustomerRow(int $id, bool $includeDeleted): ?array
     {
-        $where = $includeDeleted ? 'WHERE id = ?' : 'WHERE id = ? AND deleted_at IS NULL';
-        $row = $this->db->fetchRow(
-            'SELECT id, prenom, nom, telephone, courriel, adresse, cree_le, modifie_le, deleted_at
-             FROM clients ' . $where,
-            [$id]
-        );
-        return $row === null ? null : $this->rowToArray($row);
+        return $this->clients()->trouver($id, $includeDeleted);
     }
 
     private function countActiveReservations(int $customerId): int
     {
-        $count = $this->db->fetchField(
-            "SELECT COUNT(*) FROM reservations WHERE client_id = ? AND deleted_at IS NULL AND statut <> 'annulee'",
-            [$customerId]
-        );
-        return is_numeric($count) ? (int) $count : 0;
+        return $this->clients()->compterReservationsActives($customerId);
     }
 
     private function trashCount(): int
     {
-        $count = $this->db->fetchField('SELECT COUNT(*) FROM clients WHERE deleted_at IS NOT NULL');
-        return is_numeric($count) ? (int) $count : 0;
+        return $this->clients()->compterCorbeille();
     }
 
     /**
@@ -478,7 +398,7 @@ class CustomerController extends BaseController
         } elseif (!preg_match('/^[0-9+() .-]{6,30}$/', $telephone)) {
             $errors['telephone'] = 'Le format du téléphone est invalide.';
         } else {
-            $existing = $this->db->fetchRow('SELECT id FROM clients WHERE telephone = ? AND deleted_at IS NULL', [$telephone]);
+            $existing = $this->clients()->trouverParTelephone($telephone);
             if ($existing !== null) {
                 $existingId = isset($existing['id']) ? (int) $existing['id'] : 0;
                 if ($ignoreId === null || $existingId !== $ignoreId) {
